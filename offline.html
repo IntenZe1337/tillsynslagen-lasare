@@ -130,6 +130,31 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 .catalog-sources>li{padding:.62rem .6rem;overflow-wrap:anywhere}
 .catalog-sources h3{font:650 1rem/1.35 system-ui,sans-serif;margin:.16rem 0}
 .catalog-sources li:target{background:var(--wash);border-inline-start:3px solid var(--green)}
+
+/* Jul: keep the legal pages light, with stronger seasonal colour in the masthead. */
+.theme-setting{margin:1rem 0}
+.theme-setting select{min-width:min(100%,13rem)}
+:root[data-theme=christmas]{--bg:#f4efe5;--surface:#fffaf0;--ink:#241e19;--muted:#625547;--line:#d6c6ae;--green:#204d3d;--wash:#ede5d4;--gold:#ffdf9a;--nav:#16382d}
+[data-theme=christmas] .hero{
+ background:
+   radial-gradient(ellipse at 86% 16%,#c1943f55,transparent 37%),
+   linear-gradient(116deg,#102b23 3%,#244c3c 59%,#502632 100%);
+ color:#fff6e3;
+ box-shadow:inset 0 -3px #d4ae68;
+}
+[data-theme=christmas] .hero h1{color:#f9dd9f;text-shadow:0 2px 12px #101b17a0}
+[data-theme=christmas] .hero .links a{border-color:#f6dfa87c;background:#102b2366}
+[data-theme=christmas] .hero .links a:hover{background:#102b23}
+[data-theme=christmas] .hero-art{color:#f0d99840}
+[data-theme=christmas] .hero::after{
+ content:"";position:absolute;inset:0 0 0 55%;z-index:-1;pointer-events:none;
+ background-image:
+  radial-gradient(circle at 22% 30%,#ffe8b7b0 0 1px,transparent 2.2px),
+  radial-gradient(circle at 78% 69%,#ffe8b77c 0 1.4px,transparent 2.5px),
+  radial-gradient(circle at 58% 10%,#ffe8b78c 0 .8px,transparent 2px);
+ background-size:5.7rem 5.2rem,7.3rem 6.7rem,9.1rem 4.8rem;
+}
+[data-theme=christmas] .brand b,[data-theme=christmas] .edition-option[aria-pressed=true]{background:#79343c;color:#fff8e9;border-color:#79343c}
 </style></head>
 <body><a class="skip" href="#reader">Till lagtexten</a><header><a href="#" class="brand"><b>§</b><span>Förarbetsläsaren</span></a><nav><button id="pins">Sparat <span id="pin-count"></span></button><button id="settings">Inställningar</button></nav></header>
 <section class="hero"><div><div class="eyebrow">SVENSK FÖRFATTNINGSSAMLING <span>2014:968</span></div><h1>Tillsynslagen</h1><p>Lagtext och författningskommentar, paragraf för paragraf.</p><div class="links"><a href="#K5P2">Interna modeller</a><a href="#K2P1c">Pelare 2-vägledning</a><a href="#K1aP14">Väsentliga förvärv</a></div></div><div class="hero-art" aria-hidden="true">§</div></section>
@@ -147,7 +172,7 @@ const commentLabel='Författningskommentar';
 const localVersions=new Map();
 const STORE='tillsyn-968-v1', TODAY='2026-12-04';
 let saved={}, theme='light', side=false, toast, searchValue='';
-try{const q=JSON.parse(localStorage.getItem(STORE)||'{}'); saved=q.saved||{};theme=q.theme||'light';side=!!q.side;}catch{}
+try{const q=JSON.parse(localStorage.getItem(STORE)||'{}'); saved=q.saved||{};theme=['light','dark','christmas'].includes(q.theme)?q.theme:'light';side=!!q.side;}catch{}
 document.documentElement.dataset.theme=theme;document.documentElement.dataset.side=String(side);
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({saved,theme,side}));}catch{} $('#pin-count').textContent=Object.keys(saved).length||''};
 const page=s=>s.page?'s. '+s.page+(s.end>s.page?'–'+s.end:''):'';
@@ -693,7 +718,13 @@ window.addEventListener('resize',()=>{if(euTrigger)placeEU();});
 window.addEventListener('scroll',()=>{if(euTrigger)placeEU();},{capture:true,passive:true});
 $('#dialog').addEventListener('close',()=>{if(euTrigger&&!euTrigger.getClientRects().length)closeEU();});
 $('#pins').onclick=()=>{const entries=Object.values(saved);popup('Sparade utdrag',(entries.length?'<p><button id="export">Exportera till Word</button></p><ul>'+entries.map(x=>'<li><a href="'+e(dateLink(x.id,'',x.date))+'" data-date-go>'+e(x.label)+'</a> · '+e(x.date)+(x.note?'<br>'+e(x.note):'')+'</li>').join('')+'</ul>':'<p>Inga sparade utdrag än. Använd Spara intill en paragraf.</p>'));if($('#export'))$('#export').onclick=htmlDoc};
-$('#settings').onclick=()=>{popup('Inställningar','<p><button id="toggleTheme">Växla mellan ljust och mörkt läge</button></p><p><button id="toggleSide">Växla läge sida vid sida</button></p><p>Den här kopian fungerar offline. Källornas original kräver internet.</p>');$('#toggleSide').onclick=()=>{side=!side;document.documentElement.dataset.side=String(side);save();toastText(side?'Sida vid sida på breda skärmar':'Kommentarer under lagtexten')};$('#toggleTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;save()}};
+$('#settings').onclick=()=>{
+ popup('Inställningar','<div class="theme-setting"><label for="reader-theme">Tema</label><select id="reader-theme"><option value="light">Original (ljust)</option><option value="dark">Mörkt</option><option value="christmas">Jul</option></select></div><p><button id="toggleSide">Växla läge sida vid sida</button></p><p>Den här kopian fungerar offline. Källornas original kräver internet.</p>');
+ const picker=$('#reader-theme');
+ picker.value=theme;
+ picker.onchange=()=>{theme=picker.value;document.documentElement.dataset.theme=theme;save()};
+ $('#toggleSide').onclick=()=>{side=!side;document.documentElement.dataset.side=String(side);save();toastText(side?'Sida vid sida på breda skärmar':'Kommentarer under lagtexten')};
+};
 const knownDates=Object.keys(data.dated_changes);
 dates.innerHTML='<option value="'+TODAY+'">4 december 2026 (grundvy)</option>'+
  knownDates.filter(d=>d!==TODAY).reverse().map(d=>'<option value="'+d+'">'+e(formatDate(d)+' · '+data.dated_changes[d].join(', ')+(d>TODAY?' (kommande)':''))+'</option>').join('');

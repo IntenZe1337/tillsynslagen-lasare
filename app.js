@@ -5,7 +5,7 @@ const commentLabel='Författningskommentar';
 const localVersions=new Map();
 const STORE='tillsyn-968-v1', TODAY='2026-12-04';
 let saved={}, theme='light', side=false, toast, searchValue='';
-try{const q=JSON.parse(localStorage.getItem(STORE)||'{}'); saved=q.saved||{};theme=q.theme||'light';side=!!q.side;}catch{}
+try{const q=JSON.parse(localStorage.getItem(STORE)||'{}'); saved=q.saved||{};theme=['light','dark','christmas'].includes(q.theme)?q.theme:'light';side=!!q.side;}catch{}
 document.documentElement.dataset.theme=theme;document.documentElement.dataset.side=String(side);
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({saved,theme,side}));}catch{} $('#pin-count').textContent=Object.keys(saved).length||''};
 const page=s=>s.page?'s. '+s.page+(s.end>s.page?'–'+s.end:''):'';
@@ -551,7 +551,13 @@ window.addEventListener('resize',()=>{if(euTrigger)placeEU();});
 window.addEventListener('scroll',()=>{if(euTrigger)placeEU();},{capture:true,passive:true});
 $('#dialog').addEventListener('close',()=>{if(euTrigger&&!euTrigger.getClientRects().length)closeEU();});
 $('#pins').onclick=()=>{const entries=Object.values(saved);popup('Sparade utdrag',(entries.length?'<p><button id="export">Exportera till Word</button></p><ul>'+entries.map(x=>'<li><a href="'+e(dateLink(x.id,'',x.date))+'" data-date-go>'+e(x.label)+'</a> · '+e(x.date)+(x.note?'<br>'+e(x.note):'')+'</li>').join('')+'</ul>':'<p>Inga sparade utdrag än. Använd Spara intill en paragraf.</p>'));if($('#export'))$('#export').onclick=htmlDoc};
-$('#settings').onclick=()=>{popup('Inställningar','<p><button id="toggleTheme">Växla mellan ljust och mörkt läge</button></p><p><button id="toggleSide">Växla läge sida vid sida</button></p><p><a href="offline.html" download="tillsynslagen-offline.html">Hämta hela läsaren som offlinefil</a></p>');$('#toggleSide').onclick=()=>{side=!side;document.documentElement.dataset.side=String(side);save();toastText(side?'Sida vid sida på breda skärmar':'Kommentarer under lagtexten')};$('#toggleTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;save()}};
+$('#settings').onclick=()=>{
+ popup('Inställningar','<div class="theme-setting"><label for="reader-theme">Tema</label><select id="reader-theme"><option value="light">Original (ljust)</option><option value="dark">Mörkt</option><option value="christmas">Jul</option></select></div><p><button id="toggleSide">Växla läge sida vid sida</button></p><p><a href="offline.html" download="tillsynslagen-offline.html">Hämta hela läsaren som offlinefil</a></p>');
+ const picker=$('#reader-theme');
+ picker.value=theme;
+ picker.onchange=()=>{theme=picker.value;document.documentElement.dataset.theme=theme;save()};
+ $('#toggleSide').onclick=()=>{side=!side;document.documentElement.dataset.side=String(side);save();toastText(side?'Sida vid sida på breda skärmar':'Kommentarer under lagtexten')};
+};
 const knownDates=Object.keys(data.dated_changes);
 dates.innerHTML='<option value="'+TODAY+'">4 december 2026 (grundvy)</option>'+
  knownDates.filter(d=>d!==TODAY).reverse().map(d=>'<option value="'+d+'">'+e(formatDate(d)+' · '+data.dated_changes[d].join(', ')+(d>TODAY?' (kommande)':''))+'</option>').join('');

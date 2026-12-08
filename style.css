@@ -192,3 +192,10 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 .reason-related>summary{font-size:.92rem;color:var(--green)}
 @media(max-width:470px){.law-frame{padding:.53rem .65rem .65rem}.law-frame-meta{font-size:.76rem}}
 .reading-history .reason-section blockquote{max-height:none;overflow:visible}
+
+/* Read the provenance without confusing a new link with the Government's text. */
+.prop-context{margin:.75rem 0 .45rem;border-inline-start:2px solid currentColor;padding-inline-start:.75rem}
+.prop-context>strong{display:block;font-size:.92em;margin:0 0 .25rem}
+.prop-context .prep-entry{margin:.25rem 0}
+.prop-ref-note{margin:.75rem 0;font-size:.9em}
+.prop-type{display:block;font-weight:650;font-size:.83em;letter-spacing:.015em}

@@ -182,3 +182,13 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 .reason-section .notice{font:.8rem/1.4 system-ui,sans-serif}
 .reason-section blockquote{margin:.35rem 0 0;padding:0;max-height:24rem;overflow:auto;overscroll-behavior:contain}
 .reason-section blockquote p{margin-block:.45em}
+
+/* The exact historical law stands apart from the source commentary. */
+.law-frame{margin:.65rem 0 .85rem;padding:.7rem .85rem .82rem;border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:.5rem;background:var(--wash);color:var(--ink);overflow-wrap:anywhere}
+.law-frame-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:.22rem .65rem;font:.8rem/1.45 system-ui,sans-serif;color:var(--muted);margin:0 0 .55rem}
+.law-frame-meta strong{font-weight:750;color:var(--green)}
+.law-frame>.legal{margin:0}
+.reason-related{margin:.7rem 0 0;padding:.6rem 0 0;border-top:1px solid var(--line)}
+.reason-related>summary{font-size:.92rem;color:var(--green)}
+@media(max-width:470px){.law-frame{padding:.53rem .65rem .65rem}.law-frame-meta{font-size:.76rem}}
+.reading-history .reason-section blockquote{max-height:none;overflow:visible}

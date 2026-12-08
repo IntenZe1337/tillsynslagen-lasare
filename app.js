@@ -40,6 +40,29 @@ function getComments(r,v){
    s.sfs==='2014:968'&&!s.label.startsWith('Gemensam'));
  return original?[exact,original]:[exact];
 }
+const commentSourceKeys=new WeakMap();
+for(const [key,items] of Object.entries(data.legacy_comments))for(const item of items)commentSourceKeys.set(item,key);
+const commentLawVersions=new Map();
+for(const row of data.lawrecords)for(const v of [...row.versions,...row.superseded]){
+ if(v.change==='repeal'||!v.text||!v.commentKey||v.sfs!==v.commentSfs)continue;
+ const key=v.commentKey+'/'+v.commentSfs;
+ const list=commentLawVersions.get(key)||[];
+ list.push(v);commentLawVersions.set(key,list);
+}
+function exactCommentLaw(s,v){
+ const key=commentSourceKeys.get(s);
+ if(v?.commentKey===key&&v.sfs===s.sfs&&v.change!=='repeal')return v;
+ const options=commentLawVersions.get(key+'/'+s.sfs)||[];
+ return options.length===1?options[0]:null;
+}
+function framedLaw(v){
+ if(!v)return '<p class="notice">Ingen exakt laglydelse kunde knytas till den här kommentaren.</p>';
+ const provision=label(lookup.get(v.id));
+ const date=v.change==='superseded'?'Antagen lydelse som aldrig trädde i kraft':period(v);
+ return '<section class="law-frame" aria-label="Laglydelse · '+e(provision)+'">'+
+  '<div class="law-frame-meta"><strong>Laglydelse</strong><span>'+e(provision)+' · '+orig(v.url,'SFS '+v.sfs)+'</span><span>'+e(date)+'</span></div>'+
+  '<div class="legal preserve">'+e(v.text)+'</div></section>';
+}
 function readText(t,historicalDate=''){
  return e(t).replace(/(\d+\s*[ab]?)\s+kap\.\s*(\d+\s*[a-z]?)\s+§(?!§)/g,(m,c,p,offset,body)=>{
   const tail=body.slice(offset+m.length);
@@ -136,7 +159,7 @@ function linkedComment(s){
   const ref=data.directive_previews[k],first=ref.items?.[0],source=first?data.directive_articles[first.id].url:ref.url;
   return source?[[lo,hi,'<a class="eu-cite" data-eu-ref="'+k+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(s.text.slice(lo,hi))+'</a>']]:[];
  });
- const reasons=(s.reasonRefs||[]).map(([lo,hi,keys])=>{
+ const reasons=[...(s.reasonRefs||[]),...(s.sourceRefs||[])].map(([lo,hi,keys])=>{
   const panel='comment-reason-'+ ++reasonPanelSerial;
   const tag='<button type="button" class="reason-cite" aria-expanded="false" aria-controls="'+panel+'" data-reason-panel="'+panel+'">'+e(s.text.slice(lo,hi))+'</button>';
   return [lo,hi,tag,panel,keys];
@@ -171,12 +194,36 @@ function reasonPreview(x,commentUrl){
  const guide=x.children?.length&&!excerpt?'<p class="notice">Det här är ett huvudavsnitt med flera underavsnitt. Öppna propositionen för att läsa dem i sitt sammanhang.</p>':'';
  return '<section class="reason-section"><p class="reason-label">'+e(title)+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+'</section>';
 }
+const sourcePreviewLabels={comment:'Författningskommentar',council:'Lagrådets yttrande',bill:'Lagförslag'};
+function sourcePreview(x,commentUrl){
+ const line=src=>{
+  const label=src.source||'Öppna originalkällan';
+  const pages=src.page?' · s. '+src.page+(src.end>src.page?'–'+src.end:''):'';
+  return src.url?'<div class="reason-source">'+orig(src.url,label+pages)+'</div>':(src.source?'<p class="notice">'+e(label+pages)+'</p>':'');
+ };
+ const quote=(text,extra='')=>text?'<blockquote'+(extra?' class="'+extra+'"':'')+'>'+text.split(/\n{2,}/).filter(Boolean).map(p=>'<p>'+e(p)+'</p>').join('')+'</blockquote>':'';
+ const note=x.note?'<p class="notice">'+e(x.note)+'</p>':'';
+ const base=sourcePreviewLabels[x.kind];
+ const title=x.title?.toLocaleLowerCase('sv').startsWith(base.toLocaleLowerCase('sv'))?x.title:base+(x.title?' · '+x.title:'');
+ const row=x.kind==='comment'&&x.targetLawId?lookup.get(x.targetLawId):null;
+ const law=row&&[...row.versions,...row.superseded].filter(v=>v.sfs===x.targetSfs&&v.change!=='repeal');
+ const lawBox=law?.length===1?framedLaw(law[0]):'';
+ const main='<p class="reason-label">'+e(title)+'</p>'+line(x)+note;
+ if(x.unverified)return '<section class="reason-section">'+main+(x.note?'':'<p class="notice">Hänvisningen kunde inte knytas till en exakt passage.</p>')+
+  '<p class="notice">'+orig(commentUrl,'Öppna kommentaren som hänvisar hit')+'</p></section>';
+ const answer=x.response?'<div class="reason-related"><p class="reason-label">Regeringens svar'+(x.response.title?' · '+e(x.response.title):'')+'</p>'+line(x.response)+
+  (x.response.note?'<p class="notice">'+e(x.response.note)+'</p>':'')+quote(x.response.text)+'</div>':'';
+ const enacted=x.enacted?'<details class="reason-related"><summary>Jämför med antagen lydelse</summary>'+
+  '<p class="reason-label">'+e(x.enacted.title||'Antagen lydelse')+'</p>'+line(x.enacted)+(x.enacted.note?'<p class="notice">'+e(x.enacted.note)+'</p>':'')+quote(x.enacted.text)+
+  (x.text&&x.enacted.text&&x.text!==x.enacted.text?'<details><summary>Markera skillnader i texten</summary><div class="legal preserve diff">'+diffText(x.text,x.enacted.text)+'</div></details>':'')+'</details>':'';
+ return '<section class="reason-section">'+main+lawBox+quote(x.text,x.kind==='bill'?'preserve':'')+answer+enacted+'</section>';
+}
 document.addEventListener('click',ev=>{
  const trigger=ev.target.closest('button[data-reason-panel]'); if(!trigger)return;
  const panel=document.getElementById(trigger.dataset.reasonPanel);if(!panel)return;
  const opening=panel.hidden;
  if(opening&&!panel.firstChild){
-  panel.innerHTML=JSON.parse(panel.dataset.reasonKeys).map(k=>reasonPreview(data.comment_reason_sections[k],panel.dataset.commentUrl)).join('');
+  panel.innerHTML=JSON.parse(panel.dataset.reasonKeys).map(k=>data.comment_reason_sections?.[k]?reasonPreview(data.comment_reason_sections[k],panel.dataset.commentUrl):sourcePreview(data.comment_source_entries[k],panel.dataset.commentUrl)).join('');
  }
  panel.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening));
 });
@@ -228,7 +275,7 @@ function propositionHtml(r,v){
  const original=comments[1];
  return '<div class="prep-comment">'+main+'</div>'+extras+
   (original?'<details class="prep-entry prep-earlier"><summary>Ursprunglig proposition · Prop. '+e(original.prop)+'</summary><div class="prep-entry-body">'+
-    commentBody(original,1,r.id,v)+prepNotInline(prepEntries(r,v,original.sfs).filter(prepInternal),original).map(prepEntry).join('')+'</div></details>':'');
+    framedLaw(exactCommentLaw(original,v))+commentBody(original,1,r.id,v)+prepNotInline(prepEntries(r,v,original.sfs).filter(prepInternal),original).map(prepEntry).join('')+'</div></details>':'');
 }
 function otherPrepDialog(r){
  const v=activeVersion(r);
@@ -318,9 +365,8 @@ function commentReading(r){
    const description='<h3 tabindex="-1">'+e(displayDate(v)+designation)+'</h3>'+
     '<p class="reading-source">'+orig(v.url,'SFS '+v.sfs)+'</p>';
    const old=earlier.length?'<p class="reading-reused">Redan visad vid '+earlier.map(j=>jump(j,shortDate(rows[j].v.from))).join(' ')+'</p>':'';
-   const body=fresh.map((s,j)=>'<div class="reading-quote">'+commentBody(s,j,r.id,v,false)+'</div>').join('');
-   const law=v.change==='repeal'?'':'<details class="reading-law"><summary>Visa laglydelsen</summary>'+
-    '<div class="legal preserve">'+e(v.text)+'</div></details>';
+   const body=fresh.map((s,j)=>'<div class="reading-quote">'+framedLaw(exactCommentLaw(s,v))+commentBody(s,j,r.id,v,false)+'</div>').join('');
+   const law=v.change==='repeal'||fresh.length?'':'<details class="reading-law"><summary>Visa laglydelsen</summary>'+framedLaw(v)+'</details>';
    return '<section class="reading-entry'+(fresh.length?'':' reading-brief')+'" data-reading-entry="'+i+'">'+description+body+old+
     ((!fresh.length&&!earlier.length&&v.change!=='repeal')?'<p class="notice">Ingen separat författningskommentar i läsaren.</p>':'')+law+'</section>';
   }).join('')+'</div></div>');

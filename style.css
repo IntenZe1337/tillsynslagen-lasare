@@ -135,23 +135,24 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 .theme-setting{margin:1rem 0}
 .theme-setting select{min-width:min(100%,13rem)}
 .jul-tomte{display:none}
-:root[data-theme=christmas]{--bg:#fff0ee;--surface:#fffdfb;--ink:#341a21;--muted:#67434b;--line:#dcb4b9;--green:#941131;--wash:#ffe0e4;--gold:#ffede9;--nav:#86102d}
+:root[data-theme=christmas]{--bg:#f4efe4;--surface:#fffdf6;--ink:#28251e;--muted:#5e5548;--line:#d5c9b0;--green:#264735;--wash:#ede5d3;--gold:#e4c992;--nav:#274436}
 [data-theme=christmas] .hero{
- background:radial-gradient(ellipse at 86% 30%,#ee4262 0,transparent 58%),linear-gradient(112deg,#850a28,#b7193c 75%,#9f1030);
- color:#fffdf8;
- box-shadow:inset 0 -7px #fff3ef;
+ background:radial-gradient(ellipse at 82% 50%,#76291c90,transparent 58%),linear-gradient(112deg,#571914,#7d261b 69%,#632016);
+ color:#fff9e9;
+ box-shadow:inset 0 -7px #263f31;
 }
-[data-theme=christmas] .hero h1{color:#fffdf8;text-shadow:0 2px 8px #6f092980}
-[data-theme=christmas] .hero .links a{border-color:#ffdce4;background:#7809276f}
-[data-theme=christmas] .hero .links a:hover{background:#780927}
+[data-theme=christmas] .hero h1{color:#fff9e9;text-shadow:0 2px 6px #46171066}
+[data-theme=christmas] .hero .links a{border-color:#e4c99288;background:#46171030}
+[data-theme=christmas] .hero .links a:hover{background:#461710}
 [data-theme=christmas] .hero-art{z-index:0;transform:none;display:grid;place-items:center;line-height:0}
 [data-theme=christmas] .hero-art>span{display:none}
-[data-theme=christmas] .jul-tomte{display:block;width:min(100%,17.5rem);height:auto;filter:drop-shadow(0 6px 12px #65051f55)}
-[data-theme=christmas] .hero::after{content:"";position:absolute;inset:auto 0 0;height:6px;pointer-events:none;background:repeating-linear-gradient(130deg,#fff3ef 0 11px,#a91334 11px 22px)}
-[data-theme=christmas] .brand b,[data-theme=christmas] .edition-option[aria-pressed=true]{background:#a81438;color:#fff;border-color:#a81438}
-[data-theme=christmas] article:target{border-color:#ae3150;box-shadow:0 0 0 2px #ae315050}
-[data-theme=christmas] :where(a,button,input,select,summary):focus-visible{outline-color:#a81438}
-[data-theme=christmas] .hero a:focus-visible{outline-color:#fff}
+[data-theme=christmas] .jul-tomte{display:block;width:min(100%,16rem);height:auto;filter:drop-shadow(0 6px 12px #33171044)}
+[data-theme=christmas] .hero::after{content:"";position:absolute;inset:auto 0 7px;height:1px;pointer-events:none;background:#d3b075}
+[data-theme=christmas] .brand b{background:#733024;color:#fff9e9}
+[data-theme=christmas] .edition-option[aria-pressed=true]{background:#264735;color:#fff9e9;border-color:#264735}
+[data-theme=christmas] article:target{border-color:#7b382a;box-shadow:0 0 0 2px #7b382a44}
+[data-theme=christmas] :where(a,button,input,select,summary):focus-visible{outline-color:#783225}
+[data-theme=christmas] .hero a:focus-visible{outline-color:#fff9e9}
 @media (min-width:521px) and (max-width:780px){
  [data-theme=christmas] .hero{grid-template-columns:minmax(0,1fr) minmax(0,11rem)}
  [data-theme=christmas] .hero-art{position:static}

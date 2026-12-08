@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "commit": null,
+  "underlag_sha256": {},
+  "granskare": "",
+  "datum": "",
+  "omfattning": {
+    "kapitel": [],
+    "sfs": [],
+    "material_som_inte_gick_att_kontrollera": []
+  },
+  "resultat": [
+    {
+      "kontroll": "riktighet_eller_tackning",
+      "status": "ej_granskad",
+      "paragraf": "",
+      "sfs": null,
+      "kopplings_id": null,
+      "kall_id": "",
+      "granskat_avsnitt_eller_tryckt_sida": "",
+      "original": "",
+      "lasarens_uppgift": "",
+      "vad_originalet_visar": "",
+      "foreslagen_atgard": ""
+    }
+  ]
+}

@@ -168,3 +168,17 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
  [data-theme=christmas] :where(.fragment,.legal,.sub,.metadata,.art-actions){min-width:0}
  [data-theme=christmas] .art-actions button{white-space:normal;max-width:100%}
 }
+
+/* Explicit proposition references, also usable inside the historical reader. */
+.comment-paragraph + .comment-paragraph,.reason-preview + .comment-paragraph{margin-block-start:1em}
+.reason-cite{display:inline;padding:0;border:0;border-radius:.16em;background:none;color:var(--green);font:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+.reason-cite::after{content:"";display:inline-block;width:.44em;height:.44em;margin:0 .2em .21em .31em;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg)}
+.reason-cite[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}
+.reason-cite:hover,.reason-cite[aria-expanded=true]{background:var(--wash);text-decoration-style:solid}
+.reason-preview{margin:.65em 0 1em;padding:.65rem .8rem;border-inline-start:3px solid var(--green);background:var(--bg);white-space:normal;overflow-wrap:anywhere}
+.reason-section + .reason-section{margin-top:.85rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.reason-section .reason-label{margin:.1rem 0;font:650 1rem/1.35 system-ui,sans-serif;color:var(--green)}
+.reason-source{font:.86rem/1.4 system-ui,sans-serif}
+.reason-section .notice{font:.8rem/1.4 system-ui,sans-serif}
+.reason-section blockquote{margin:.35rem 0 0;padding:0;max-height:24rem;overflow:auto;overscroll-behavior:contain}
+.reason-section blockquote p{margin-block:.45em}

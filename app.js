@@ -130,16 +130,56 @@ function render(){
  search(false);
 }
 function refText(s){return 'Prop. '+s.prop+', '+page(s)+', avsnitt '+s.section+' ('+s.heading+'). '+s.url}
+let reasonPanelSerial=0;
 function linkedComment(s){
- let html='',pos=0;
- for(const [lo,hi,k] of (s.eu||[])){
+ const eu=(s.eu||[]).flatMap(([lo,hi,k])=>{
   const ref=data.directive_previews[k],first=ref.items?.[0],source=first?data.directive_articles[first.id].url:ref.url;
-  if(lo<pos||!source)continue;
-  html+=e(s.text.slice(pos,lo))+'<a class="eu-cite" data-eu-ref="'+k+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(s.text.slice(lo,hi))+'</a>';
-  pos=hi;
+  return source?[[lo,hi,'<a class="eu-cite" data-eu-ref="'+k+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(s.text.slice(lo,hi))+'</a>']]:[];
+ });
+ const reasons=(s.reasonRefs||[]).map(([lo,hi,keys])=>{
+  const panel='comment-reason-'+ ++reasonPanelSerial;
+  const tag='<button type="button" class="reason-cite" aria-expanded="false" aria-controls="'+panel+'" data-reason-panel="'+panel+'">'+e(s.text.slice(lo,hi))+'</button>';
+  return [lo,hi,tag,panel,keys];
+ });
+ const refs=[...eu,...reasons].sort((a,b)=>a[0]-b[0]);
+ const render=(lo,hi,rs)=>{
+  let markup='',pos=lo;
+  for(const [a,b,tag] of rs){if(a<pos||b>hi)continue;markup+=e(s.text.slice(pos,a))+tag;pos=b;}
+  return markup+e(s.text.slice(pos,hi));
+ };
+ if(!reasons.length)return render(0,s.text.length,refs);
+ // Offsets are measured in the original UTF-16 string, including blank lines.
+ let pos=0,html='';
+ for(const part of s.text.matchAll(/[^]*?(?=\n{2,}|$)(?:\n{2,}|$)/g)){
+   const raw=part[0]; if(!raw)continue;
+   const content=raw.replace(/\n{2,}$/,'');const end=pos+content.length;
+   const hits=refs.filter(([lo,hi])=>lo>=pos&&hi<=end);
+   html+='<div class="comment-paragraph">'+render(pos,end,hits)+'</div>';
+   for(const [,,,panel,keys] of hits)if(panel)
+    html+='<div id="'+panel+'" class="reason-preview" hidden data-reason-keys="'+e(JSON.stringify(keys))+'" data-comment-url="'+e(s.url)+'"></div>';
+   pos+=raw.length;
  }
- return html+e(s.text.slice(pos));
+ return html;
 }
+function reasonPreview(x,commentUrl){
+ const citation='Prop. '+x.prop+' · avsnitt '+x.sec;
+ if(x.unverified)return '<section class="reason-section"><p class="reason-label">'+e(citation)+'</p><p class="notice">Avsnittsnumret står i författningskommentaren men kunde inte beläggas i den publicerade propositionen.</p>'+orig(commentUrl,'Öppna författningskommentaren i original')+'</section>';
+ const title='Avsnitt '+x.sec+' · '+x.title;
+ const pages='s. '+x.page+(x.end>x.page?'–'+x.end:'');
+ const chunks=(x.excerpt||'').split(/\n{2,}/).filter(Boolean).map(p=>'<p>'+e(p)+'</p>').join('');
+ const excerpt=chunks?'<p class="notice">'+e(x.excerptKind+(x.excerptPage&&x.excerptPage!==x.page?' · från s. '+x.excerptPage:''))+'</p><blockquote>'+chunks+(x.excerptTruncated?'<p class="notice">[Utdraget fortsätter i propositionen.]</p>':'')+'</blockquote>':'';
+ const guide=x.children?.length&&!excerpt?'<p class="notice">Det här är ett huvudavsnitt med flera underavsnitt. Öppna propositionen för att läsa dem i sitt sammanhang.</p>':'';
+ return '<section class="reason-section"><p class="reason-label">'+e(title)+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+'</section>';
+}
+document.addEventListener('click',ev=>{
+ const trigger=ev.target.closest('button[data-reason-panel]'); if(!trigger)return;
+ const panel=document.getElementById(trigger.dataset.reasonPanel);if(!panel)return;
+ const opening=panel.hidden;
+ if(opening&&!panel.firstChild){
+  panel.innerHTML=JSON.parse(panel.dataset.reasonKeys).map(k=>reasonPreview(data.comment_reason_sections[k],panel.dataset.commentUrl)).join('');
+ }
+ panel.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening));
+});
 function commentBody(s,i,k,v,withCopy=true){
  return '<div class="source-meta">'+orig(s.url,'Prop. '+s.prop+', '+page(s))+
   ' · '+(s.sfs===v.sfs?'SFS '+e(s.sfs):'Tidigare lydelse (SFS '+e(s.sfs)+')')+
@@ -155,6 +195,10 @@ function commentsHtml(r,v,withCopy=true){
 }
 const prepKind={reason:'Regeringens överväganden',council:'Lagrådets yttrande',investigation:'Utredningsbetänkande',memo:'Departementspromemoria',committee:'Utskottsbetänkande'};
 const prepInternal=x=>x.kind==='reason'||x.kind==='council';
+const prepNotInline=(items,comment)=>{
+ const shown=new Set((comment?.reasonRefs||[]).flatMap(ref=>ref[2]).map(key=>data.comment_reason_sections[key]).filter(x=>x&&!x.unverified).map(x=>x.sec));
+ return items.filter(x=>x.kind!=='reason'||x.source!=='Prop. '+comment?.prop||!shown.has(x.heading?.match(/^Avsnitt (\d+(?:\.\d+)*) · /)?.[1]));
+};
 function prepEntries(r,v,sfs){
  const ids=data.prep_index?.[(v.commentKey||r.id)+'/'+sfs]||[];
  return ids.map(id=>data.prep_material[id]);
@@ -180,11 +224,11 @@ function propositionHtml(r,v){
  const comments=getComments(r,v);
  const sections=typeof data.prep_index==='object'?prepEntries(r,v,comments[0]?.sfs||v.sfs).filter(prepInternal):[];
  const main=comments[0]?commentBody(comments[0],0,r.id,v):'<p class="notice">Ingen exakt författningskommentar har kopplats till den här lydelsen.</p>';
- const extras=sections.map(prepEntry).join('');
+ const extras=prepNotInline(sections,comments[0]).map(prepEntry).join('');
  const original=comments[1];
  return '<div class="prep-comment">'+main+'</div>'+extras+
   (original?'<details class="prep-entry prep-earlier"><summary>Ursprunglig proposition · Prop. '+e(original.prop)+'</summary><div class="prep-entry-body">'+
-    commentBody(original,1,r.id,v)+prepEntries(r,v,original.sfs).filter(prepInternal).map(prepEntry).join('')+'</div></details>':'');
+    commentBody(original,1,r.id,v)+prepNotInline(prepEntries(r,v,original.sfs).filter(prepInternal),original).map(prepEntry).join('')+'</div></details>':'');
 }
 function otherPrepDialog(r){
  const v=activeVersion(r);

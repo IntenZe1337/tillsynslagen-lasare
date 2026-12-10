@@ -69,7 +69,7 @@ const modernEUActs={
  '2017/2402':'R','2019/2033':'R','2019/2034':'L','2019/878':'L',
  '2019/879':'L','2023/2864':'L','2024/1619':'L','2024/790':'L'
 };
-const legacyNumberedActs={'716/2009/EG':'32009D0716'};
+const legacyNumberedActs={'2009/78/EG':'32009D0078','716/2009/EG':'32009D0716'};
 function actLink(reference){
  const sfs=reference.match(/^\((\d{4}):(\d+)\)$/);
  if(sfs)return ['https://data.riksdagen.se/dokument/sfs-'+sfs[1]+'-'+sfs[2]+'.html','Riksdagen · författning'];

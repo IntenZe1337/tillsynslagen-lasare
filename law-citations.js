@@ -59,7 +59,8 @@ function lawEUPreview([code,tokens,raw,date]){
   return {label,url,html:'<h4>'+e(label+(title?' · '+title:''))+'</h4>'+marks+'<p>'+orig(url,'Öppna artikeln hos EUR-Lex')+'</p>'};
  });
  const broad=/^(\d+)[–-](\d+)$/.exec(raw);
- const notes=(code==='SCE'?'<p class="eu-note">Lagtexten anger 1435/2010. Datumet och titeln i bestämmelsen motsvarar förordning (EG) nr 1435/2003. Lagtexten är återgiven oförändrad.</p>':'')+
+ const notes=(code==='FiCo'?'<p class="eu-note">Lagtexten hänvisar uttryckligen till direktivets ursprungliga lydelse. '+orig(refUrl+'02002L0087-20240109','Se även den senare konsolideringen hos EUR-Lex')+'.</p>':'')+
+  (code==='SCE'?'<p class="eu-note">Lagtexten anger 1435/2010. Datumet och titeln i bestämmelsen motsvarar förordning (EG) nr 1435/2003. Lagtexten är återgiven oförändrad.</p>':'')+
   (broad&&+broad[2]-+broad[1]>30?'<p class="eu-note">Första och sista artikelnumret visas här. '+orig(refUrl+celex,'Se hela intervallet i rättsakten')+'.</p>':'');
  return {citation:name+' · '+raw,meta:pinned?'Originalakt · '+formatDate(stamp):'EUR-Lex · '+(celex.startsWith('3')?'originalakt ':'konsolidering ')+formatDate(stamp),notes,options};
 }

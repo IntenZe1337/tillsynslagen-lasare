@@ -120,6 +120,8 @@ def extract(data, supplements, html, registry):
 
     def link(row, version, p, kind, origin, **meta):
         semantic_extra = [meta.get(k, "") for k in ("via_kommentar", "citatoverskrift", "omfang", "referenstyp")]
+        if origin == "Uttrycklig hänvisning i regeringens överväganden":
+            semantic_extra.append(meta.get("via_passage"))
         stem = stable(row, version, p, kind, origin, semantic_extra)
         ident = "k:" + stem
         item = dict(id=ident, paragraf=row, lydelse=version, passage=p,
@@ -242,6 +244,14 @@ def extract(data, supplements, html, registry):
         fail(0 <= lo < hi <= len(raw)//2, f"Hänvisning utanför kommentaren: {x['heading']} ({lo}, {hi})")
         return raw[lo*2:hi*2].decode("utf-16-le")
 
+    def reason_eu(entries, field):
+        for lo, hi, ident in entries.get("eu", []):
+            ev = data["directive_previews"][str(ident)]
+            literal = quoted({"text": entries[field], "heading": entries.get("title", "")}, lo, hi)
+            fail(literal == ev["citation"], f"EU-hänvisningen motsvarar inte originaltexten: {literal}")
+            for part in ev["items"]:
+                yield part, ev, literal
+
     for key, items in data["legacy_comments"].items():
         for x in items:
             c_key = f"{key}/{x['sfs']}"
@@ -254,6 +264,11 @@ def extract(data, supplements, html, registry):
                                       "Uttrycklig hänvisning i författningskommentaren",
                                       citatoverskrift=quoted(x, lo, hi),
                                       kalla_avvikelse=supplements["warnings"].get(c_key, {}).get(ident))
+                    for part, ev, literal in reason_eu(data["comment_reason_sections"][ident], "excerpt"):
+                        linked_to_comment(c_key, articles[part["id"]], "EU-hänvisning",
+                                          "Uttrycklig hänvisning i regeringens överväganden",
+                                          via_passage=reasons[ident], citatoverskrift=literal,
+                                          omfang=part.get("scope"), propositionens_datum=ev["date"])
             for lo, hi, ids in x.get("sourceRefs", []):
                 for ident in ids:
                     p2, related, target = mapped_sources[ident]
@@ -288,6 +303,12 @@ def extract(data, supplements, html, registry):
                 row = versions[v]["paragraf"] if v else cid
                 link(row, v, p, names[x["kind"]], "Förarbetskoppling i läsaren",
                      referens_sfs=sfs, omfang=x.get("note"))
+                if x["kind"] == "reason":
+                    for part, ev, literal in reason_eu(x, "text"):
+                        link(row, v, articles[part["id"]], "EU-hänvisning",
+                             "Uttrycklig hänvisning i regeringens överväganden",
+                             via_passage=p, citatoverskrift=literal, omfang=part.get("scope"),
+                             propositionens_datum=ev["date"])
     origins = {
         "unlinked":"Överväganden utan hänvisning i författningskommentaren",
         "chapter":"Hänvisning i kapitelinledningen",

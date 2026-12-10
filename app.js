@@ -154,22 +154,40 @@ function render(){
 }
 function refText(s){return 'Prop. '+s.prop+', '+page(s)+', avsnitt '+s.section+' ('+s.heading+'). '+s.url}
 let reasonPanelSerial=0;
-function linkedComment(s){
- const eu=(s.eu||[]).flatMap(([lo,hi,k])=>{
-  const ref=data.directive_previews[k],first=ref.items?.[0],source=first?data.directive_articles[first.id].url:ref.url;
-  return source?[[lo,hi,'<a class="eu-cite" data-eu-ref="'+k+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(s.text.slice(lo,hi))+'</a>']]:[];
+function euLinks(text,refs=[]){
+ return refs.flatMap(([lo,hi,k])=>{
+  const ref=data.directive_previews[k],first=ref?.items?.[0],source=first?data.directive_articles[first.id]?.url:ref?.url;
+  return source?[[lo,hi,'<a class="eu-cite" data-eu-ref="'+e(k)+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(text.slice(lo,hi))+'</a>']]:[];
  });
+}
+function linkedRange(text,lo,hi,refs){
+ let html='',pos=lo;
+ for(const [a,b,tag] of refs){
+  if(a<pos||b>hi||b<=a)continue;
+  html+=e(text.slice(pos,a))+tag;
+  pos=b;
+ }
+ return html+e(text.slice(pos,hi));
+}
+function linkedReasonText(text,eu){
+ const refs=euLinks(text,eu);
+ let start=0,html='';
+ for(const part of text.split(/(\n{2,})/)){
+  const end=start+part.length;
+  if(part&&!part.startsWith('\n'))html+='<p>'+linkedRange(text,start,end,refs.filter(([lo,hi])=>lo>=start&&hi<=end))+'</p>';
+  start=end;
+ }
+ return html;
+}
+function linkedComment(s){
+ const eu=euLinks(s.text,s.eu);
  const reasons=[...(s.reasonRefs||[]),...(s.sourceRefs||[])].map(([lo,hi,keys])=>{
   const panel='comment-reason-'+ ++reasonPanelSerial;
   const tag='<button type="button" class="reason-cite" aria-expanded="false" aria-controls="'+panel+'" data-reason-panel="'+panel+'">'+e(s.text.slice(lo,hi))+'</button>';
   return [lo,hi,tag,panel,keys];
  });
  const refs=[...eu,...reasons].sort((a,b)=>a[0]-b[0]);
- const render=(lo,hi,rs)=>{
-  let markup='',pos=lo;
-  for(const [a,b,tag] of rs){if(a<pos||b>hi)continue;markup+=e(s.text.slice(pos,a))+tag;pos=b;}
-  return markup+e(s.text.slice(pos,hi));
- };
+ const render=(lo,hi,rs)=>linkedRange(s.text,lo,hi,rs);
  if(!reasons.length)return render(0,s.text.length,refs);
  // Offsets are measured in the original UTF-16 string, including blank lines.
  let pos=0,html='';
@@ -189,7 +207,7 @@ function reasonPreview(x,commentUrl){
  if(x.unverified)return '<section class="reason-section"><p class="reason-label">'+e(citation)+'</p><p class="notice">Avsnittsnumret står i författningskommentaren men kunde inte beläggas i den publicerade propositionen.</p>'+orig(commentUrl,'Öppna författningskommentaren i original')+'</section>';
  const title='Avsnitt '+x.sec+' · '+x.title;
  const pages='s. '+x.page+(x.end>x.page?'–'+x.end:'');
- const chunks=(x.excerpt||'').split(/\n{2,}/).filter(Boolean).map(p=>'<p>'+e(p)+'</p>').join('');
+ const chunks=linkedReasonText(x.excerpt||'',x.eu);
  const excerpt=chunks?'<p class="notice">'+e(x.excerptKind+(x.excerptPage&&x.excerptPage!==x.page?' · från s. '+x.excerptPage:''))+'</p><blockquote>'+chunks+(x.excerptTruncated?'<p class="notice">[Utdraget fortsätter i propositionen.]</p>':'')+'</blockquote>':'';
  const guide=x.children?.length&&!excerpt?'<p class="notice">Det här är ett huvudavsnitt med flera underavsnitt. Öppna propositionen för att läsa dem i sitt sammanhang.</p>':'';
  return '<section class="reason-section"><p class="reason-label">'+e(title)+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+'</section>';
@@ -278,7 +296,7 @@ function prepEntry(x){
  const body='<div class="prep-entry-body"><p class="source-meta">'+prepSource(x)+'</p>'+
   (x.note?'<p class="notice">'+e(x.note)+'</p>':'')+
   (x.text?(x.summary?'<p class="prep-summary"><span>Sammanfattning: </span>'+e(x.text)+'</p>':
-    '<blockquote class="legal">'+x.text.split(/\n\n/).map(line=>'<p>'+e(line)+'</p>').join('')+'</blockquote>'):'')+'</div>';
+    '<blockquote class="legal">'+linkedReasonText(x.text,x.eu)+'</blockquote>'):'')+'</div>';
  return '<details class="prep-entry"><summary>'+title+'</summary>'+body+'</details>';
 }
 function propositionHtml(r,v){
@@ -614,7 +632,7 @@ function showEU(anchor,pin=false){
  '<div class="eu-meta">Prop. '+e(ref.prop)+(ref.date?' · '+e(formatDate(ref.date)):'')+'</div></div>'+
  '<button type="button" class="eu-close" aria-label="Stäng direktivtext">×</button></header>'+
  '<div class="eu-scroll">'+(ref.unverified?'<p>'+e(ref.warning||'Hänvisningen kunde inte verifieras i den historiska lydelsen. Ingen annan lydelse visas i stället.')+'</p><p>'+orig(ref.url,'Kontrollera originalet hos EUR-Lex')+'</p>':
- (ref.items.length>1?'<label>Välj artikel i intervallet<select class="eu-pick">'+ref.items.map((x,i)=>'<option value="'+i+'">Artikel '+e(x.id.split('/')[1])+'</option>').join('')+'</select></label>':'')+
+ (ref.items.length>1?'<label>Välj artikel<select class="eu-pick">'+ref.items.map((x,i)=>'<option value="'+i+'">Artikel '+e(x.id.split('/')[1])+'</option>').join('')+'</select></label>':'')+
  (ref.correction?'<p class="eu-note">'+e(ref.correction.text)+' '+orig(ref.correction.url,'Prop. 2025/26:253, bilaga 7 s. 748')+'</p>':'')+
  '<div class="eu-entry">'+euArticle(ref,0)+'</div>')+'</div>';
  if(!euPanel.matches(':popover-open'))euPanel.showPopover();

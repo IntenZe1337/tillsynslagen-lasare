@@ -38,6 +38,20 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(any(x["avsnitt"] == "101" and "20140320" in x["url"] for x in art))
         self.assertTrue(any(x["ursprung"] == "Hänvisning i kapitelinledningen" for x in self.index["kopplingar"].values() if x["lydelse"] == "K5P2/2021:481"))
 
+    def test_directives_in_5_2_reason_excerpt(self):
+        data = self.inputs
+        reason = data["comment_reason_sections"]["2013/14:228/9.8"]
+        previews = [data["directive_previews"][ident] for _, _, ident in reason["eu"]]
+        self.assertEqual([x["citation"] for x in previews],
+                         ["101.1–101.4", "101.1", "101.3", "101.4", "101.5", "101", "84", "85", "85.5"])
+        self.assertEqual({y["id"] for x in previews[:6] for y in x["items"]}, {"C14/101"})
+        self.assertEqual({y["id"] for x in previews[6:] for y in x["items"]}, {"K13/84", "K13/85"})
+        self.assertIn("artikel 366", " ".join(previews[2]["items"][0]["extract"]))
+        self.assertTrue(any(x["lydelse"] == "K5P2/2014:968" and x["citatoverskrift"] == "101.3"
+                            and x["ursprung"] == "Uttrycklig hänvisning i regeringens överväganden"
+                            and x["via_passage"] for x in self.index["kopplingar"].values()
+                            if x["kalltyp"] == "EU-hänvisning"))
+
     def test_classifies_later_independently_of_display_label(self):
         links = [x for x in self.index["kopplingar"].values() if x["kalltyp"] == "Uttalande om befintlig rätt"]
         self.assertTrue(any(x["lydelse"] == "K6P1/2026:1072" and x["referenstyp"] == "samma_proposition"

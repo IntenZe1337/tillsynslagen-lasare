@@ -301,9 +301,53 @@ function framedLaw(v){
  const date=v.change==='superseded'?'Antagen lydelse som aldrig trädde i kraft':period(v);
  return '<section class="law-frame" aria-label="Laglydelse · '+e(provision)+'">'+
   '<div class="law-frame-meta"><strong>Laglydelse</strong><span>'+e(provision)+' · '+orig(v.url,'SFS '+v.sfs)+'</span><span>'+e(date)+'</span></div>'+
-  '<div class="legal preserve">'+e(v.text)+'</div></section>';
+  '<div class="legal preserve">'+v.text.split('\n').map(l=>readText(l,v.from,v.id)).join('\n')+'</div></section>';
 }
-function readText(t,historicalDate=''){
+// These links identify the acts themselves, not a presumed consolidated
+// version. Where the Swedish text names an amendment, it has its own link.
+const modernEUActs={
+ '2017/2402':'R','2019/2033':'R','2019/2034':'L','2019/878':'L',
+ '2019/879':'L','2023/2864':'L','2024/1619':'L','2024/790':'L'
+};
+const legacyNumberedActs={'716/2009/EG':'32009D0716'};
+function actLink(reference){
+ const sfs=reference.match(/^\((\d{4}):(\d+)\)$/);
+ if(sfs)return ['https://data.riksdagen.se/dokument/sfs-'+sfs[1]+'-'+sfs[2]+'.html','Riksdagen · författning'];
+ let code=legacyNumberedActs[reference];
+ if(!code){
+  const old=reference.match(/^(\d{2}|\d{4})\/(\d{1,4})\/(?:EEG|EG|EU)$/);
+  const reg=reference.match(/^\((?:EU|EG)\) nr (\d{1,4})\/(\d{4})$/);
+  const modern=reference.match(/^(?:\(EU\) )?(\d{4}\/\d{1,4})$/);
+  if(old){const year=old[1].length===2?'19'+old[1]:old[1];code='3'+year+'L'+old[2].padStart(4,'0');}
+  else if(reg)code='3'+reg[2]+'R'+reg[1].padStart(4,'0');
+  else if(modern&&Object.hasOwn(modernEUActs,modern[1])){
+   const [year,num]=modern[1].split('/');code='3'+year+modernEUActs[modern[1]]+num.padStart(4,'0');
+  }
+ }
+ return code?['https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:'+code,'EUR-Lex · originalakt']:null;
+}
+function legislationLinks(s){
+ return s.replace(/\(\d{4}:\d+\)|\((?:EU|EG)\) (?:nr )?\d{1,4}\/\d{1,4}|\b\d{2,4}\/\d{1,4}\/(?:EEG|EG|EU)\b|\b(?:2017\/2402|2019\/(?:2033|2034|878|879)|2023\/2864|2024\/(?:1619|790))\b/g,reference=>{
+  const target=actLink(reference);
+  return target?'<a class="act-cite" href="'+e(target[0])+'" title="'+e(target[1])+'" target="_blank" rel="noopener">'+reference+'</a>':reference;
+ });
+}
+function chapterLinks(s,historicalDate,provisionId){
+ if(provisionId!=='K1P1')return s;
+ // In 1:1 these enumerations explicitly refer to chapters of this law.
+ return s.replace(/(\bfinns i )((?:\d+(?: [ab])?(?:, | och ))*\d+(?: [ab])?)( kap\.)/g,(_match,before,list,after)=>
+  before+list.replace(/\d+(?: [ab])?/g,n=>{
+   const chapter=n.replace(/ /g,'');
+   const d=historicalDate||dates.value;
+   if(!data.lawrecords.some(r=>r.c===chapter&&showVersion(r,d)?.text&&showVersion(r,d).change!=='repeal'))return n;
+   const href=historicalDate?dateLink('K'+chapter,'',historicalDate):'#K'+chapter;
+   return '<a class="chapter-cite" href="'+e(href)+'" title="'+e(n+' kap.')+'"'+(historicalDate?' data-date-go':'')+'>'+n+'</a>';
+  })+after);
+}
+function readText(t,historicalDate='',provisionId=''){
+ return chapterLinks(legislationLinks(internalReferences(t,historicalDate)),historicalDate,provisionId);
+}
+function internalReferences(t,historicalDate=''){
  return e(t).replace(/(\d+\s*[ab]?)\s+kap\.\s*(\d+\s*[a-z]?)\s+§(?!§)/g,(m,c,p,offset,body)=>{
   const tail=body.slice(offset+m.length);
   if(/^\s*(?:(?:första|andra|tredje|fjärde|femte) stycket\s*)?(?:[0-9]+[ a-z–-]*(?:och\s+)?\s*)?(?:lagen|förordningen|kapitaltäckningslagen|aktiebolagslagen|offentlighets- och sekretesslagen|rättegångsbalken)\b/i.test(tail))return m;
@@ -351,7 +395,7 @@ function articleHtml(r,open=false,transitionOpen=false){
  (v.change==='superseded'?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara'))+'</div></div>'+
  versionRail(r,v)+
  '<p class="metadata edition-source" aria-live="polite">'+orig(v.url,'SFS '+v.sfs)+' · '+e(historical?period(v):statusText(v))+' · '+btn('link','Kopiera länk')+'</p>'+transitionHtml(r,transitionOpen)+
- '<div class="legal">'+displayLaw(v).split('\n').map(l=>'<p>'+readText(l,historical&&v.change!=='superseded'?d:'')+'</p>').join('')+'</div>'+
+ '<div class="legal">'+displayLaw(v).split('\n').map(l=>'<p>'+readText(l,historical&&v.change!=='superseded'?d:'',v.id)+'</p>').join('')+'</div>'+
  '<div class="prep" id="'+r.id+'-prep"'+(open?' data-open':'')+'><div class="prep-actions">'+
  '<button type="button" class="prep-toggle" data-act="toggle-comment" data-id="'+r.id+'" aria-expanded="'+open+'" aria-controls="'+r.id+'-materials">'+
  '<span class="prep-arrow" aria-hidden="true"></span>'+commentLabel+' m.m.'+

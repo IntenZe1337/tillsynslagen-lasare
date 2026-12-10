@@ -1,4 +1,4 @@
-<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Läs tillsynslagen med författningskommentaren vid respektive paragraf."><title>Tillsynslagen · Förarbetsläsaren</title><style>:root{color-scheme:light;--bg:#f4f3ed;--surface:#fffefa;--ink:#172b27;--muted:#465c55;--line:#cbd4c8;--green:#214c3f;--wash:#e5eee7;--gold:#e5c889;--serif:Georgia,serif;--nav:#16352b}
+<!doctype html><html lang="sv" data-theme="christmas"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Läs tillsynslagen med författningskommentaren vid respektive paragraf."><title>Tillsynslagen · Förarbetsläsaren</title><style>:root{color-scheme:light;--bg:#f4f3ed;--surface:#fffefa;--ink:#172b27;--muted:#465c55;--line:#cbd4c8;--green:#214c3f;--wash:#e5eee7;--gold:#e5c889;--serif:Georgia,serif;--nav:#16352b}
 *{box-sizing:border-box}html{scroll-padding-top:8.5rem}body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.6 system-ui,sans-serif}a{color:inherit;text-underline-offset:.18em}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input,textarea{border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}button{padding:.37rem .72rem}button:hover,a.pill:hover{background:var(--wash)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #a87b39;outline-offset:3px}input,select,textarea{padding:.47rem .6rem}input{width:100%;min-width:0}textarea{width:100%;min-height:8rem;margin:.5rem 0}.skip{position:absolute;top:-100px}.skip:focus{top:0;z-index:10;background:var(--surface);padding:1rem}
 header{height:3.85rem;padding:0 clamp(1rem,5vw,5rem);display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--line);gap:.5rem}header nav{display:flex;gap:.45rem}.brand{text-decoration:none;display:flex;align-items:center;gap:.7rem;font-weight:650}.brand b{display:grid;place-items:center;background:var(--green);color:white;border-radius:.5rem;width:2rem;height:2rem;font:1.55rem var(--serif)}
 .hero{background:linear-gradient(112deg,#18352c,#244a39 72%,#335b47);color:#fff8df;padding:clamp(2rem,4vw,4rem) clamp(1rem,6vw,6rem);overflow:hidden;position:relative;display:grid;align-items:center;grid-template-columns:1fr minmax(0,19rem);isolation:isolate}.eyebrow{font-size:.77rem;letter-spacing:.15em;font-weight:730;color:var(--gold)}.eyebrow span{letter-spacing:.04em;margin-left:.45rem}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.13}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.055em;margin:.2rem 0 .45rem}.hero p{margin:0;font-size:clamp(1.05rem,2.1vw,1.35rem)}.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.35rem}.links a{text-decoration:none;border:1px solid #c5d6b976;border-radius:20rem;padding:.2rem .72rem;font-size:.88rem}.links a:hover{background:#ffffff20}.hero-art{z-index:-1;text-align:right;font:clamp(8rem,22vw,19rem)/.65 var(--serif);color:#d8bf8150;transform:rotate(12deg);user-select:none}
@@ -244,9 +244,11 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const commentLabel='Författningskommentar';
 const localVersions=new Map();
 const STORE='tillsyn-968-v1', TODAY='2026-12-04';
+// Set to null to restore the saved theme and show the theme picker.
+const THEME_LOCK='christmas';
 let saved={}, theme='light', side=false, toast, searchValue='';
 try{const q=JSON.parse(localStorage.getItem(STORE)||'{}'); saved=q.saved||{};theme=['light','dark','christmas'].includes(q.theme)?q.theme:'light';side=!!q.side;}catch{}
-document.documentElement.dataset.theme=theme;document.documentElement.dataset.side=String(side);
+document.documentElement.dataset.theme=THEME_LOCK||theme;document.documentElement.dataset.side=String(side);
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({saved,theme,side}));}catch{} $('#pin-count').textContent=Object.keys(saved).length||''};
 const page=s=>s.page?'s. '+s.page+(s.end>s.page?'–'+s.end:''):'';
 const label=x=>x.c.replace(/([a-z])/,' $1')+' kap. '+x.n.replace(/(\d)([a-z])/,'$1 $2')+' §';
@@ -958,10 +960,12 @@ window.addEventListener('scroll',()=>{if(euTrigger)placeEU();},{capture:true,pas
 $('#dialog').addEventListener('close',()=>{if(euTrigger&&!euTrigger.getClientRects().length)closeEU();});
 $('#pins').onclick=()=>{const entries=Object.values(saved);popup('Sparade utdrag',(entries.length?'<p><button id="export">Exportera till Word</button></p><ul>'+entries.map(x=>'<li><a href="'+e(dateLink(x.id,'',x.date))+'" data-date-go>'+e(x.label)+'</a> · '+e(x.date)+(x.note?'<br>'+e(x.note):'')+'</li>').join('')+'</ul>':'<p>Inga sparade utdrag än. Använd Spara intill en paragraf.</p>'));if($('#export'))$('#export').onclick=htmlDoc};
 $('#settings').onclick=()=>{
- popup('Inställningar','<div class="theme-setting"><label for="reader-theme">Tema</label><select id="reader-theme"><option value="light">Original (ljust)</option><option value="dark">Mörkt</option><option value="christmas">Jul</option></select></div><p><button id="toggleSide">Växla läge sida vid sida</button></p><p>Den här kopian fungerar offline. Källornas original kräver internet.</p>');
+ popup('Inställningar',(THEME_LOCK?'':'<div class="theme-setting"><label for="reader-theme">Tema</label><select id="reader-theme"><option value="light">Original (ljust)</option><option value="dark">Mörkt</option><option value="christmas">Jul</option></select></div>')+'<p><button id="toggleSide">Växla läge sida vid sida</button></p><p>Den här kopian fungerar offline. Källornas original kräver internet.</p>');
  const picker=$('#reader-theme');
- picker.value=theme;
- picker.onchange=()=>{theme=picker.value;document.documentElement.dataset.theme=theme;save()};
+ if(picker){
+  picker.value=theme;
+  picker.onchange=()=>{theme=picker.value;document.documentElement.dataset.theme=theme;save()};
+ }
  $('#toggleSide').onclick=()=>{side=!side;document.documentElement.dataset.side=String(side);save();toastText(side?'Sida vid sida på breda skärmar':'Kommentarer under lagtexten')};
 };
 const knownDates=Object.keys(data.dated_changes);

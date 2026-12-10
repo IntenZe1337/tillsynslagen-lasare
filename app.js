@@ -107,14 +107,8 @@ function chapterLinks(s,historicalDate,provisionId){
   })+after);
 }
 function readText(t,historicalDate='',provisionId=''){
- return chapterLinks(legislationLinks(internalReferences(t,historicalDate)),historicalDate,provisionId);
-}
-function internalReferences(t,historicalDate=''){
- return e(t).replace(/(\d+\s*[ab]?)\s+kap\.\s*(\d+\s*[a-z]?)\s+§(?!§)/g,(m,c,p,offset,body)=>{
-  const tail=body.slice(offset+m.length);
-  if(/^\s*(?:(?:första|andra|tredje|fjärde|femte) stycket\s*)?(?:[0-9]+[ a-z–-]*(?:och\s+)?\s*)?(?:lagen|förordningen|kapitaltäckningslagen|aktiebolagslagen|offentlighets- och sekretesslagen|rättegångsbalken)\b/i.test(tail))return m;
-  const a=paragraph(c,p);return a?'<a class="xref" href="'+e(historicalDate?dateLink(a.id,'',historicalDate):'#'+a.id)+'" data-xref="'+a.id+'">'+m+'</a>':m;
- });
+ const date=historicalDate||dates.value;
+ return chapterLinks(typeof rawLawText==='function'&&window.TILLSYN_LAW_CITATIONS?rawLawText(t,date,provisionId):legislationLinks(e(t)),historicalDate,provisionId);
 }
 const versionKey=v=>v.from+'_'+v.sfs;
 const versionsFor=r=>[...r.versions].reverse().concat(r.superseded);
@@ -555,11 +549,6 @@ document.addEventListener('click',ev=>{
   if($('#deln'))$('#deln').onclick=()=>{delete saved[k];save();b.textContent='Spara';$('#dialog').close();toastText('Borttaget')};
  }
 });
-law.addEventListener('pointerover',ev=>{
- const a=ev.target.closest('a[data-xref]');if(!a||a.title)return;
- const hist=localVersions.get(a.closest('article')?.id),d=hist&&hist.change!=='superseded'?hist.from:dates.value;
- a.title=showVersion(lookup.get(a.dataset.xref),d)?.text.slice(0,430)||'Paragrafen visas inte i vald lydelse';
-});
 $('#dialog').addEventListener('click',ev=>{
  const a=ev.target.closest('a[data-date-go]');
  if(a&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey){
@@ -609,7 +598,9 @@ wireProvisionSuggestion('jumpbox','jump');
 wireProvisionSuggestion('query','search');
 // Keep submitted results in place while the query is edited. Only submit or Rensa changes them.
 const euPanel=$('#eu-peek');
-let euTrigger=null,euPinned=false,euTimer,euRestoring=false;
+let euTrigger=null,euPinned=false,euTimer,euRestoring=false,euTouch=false;
+document.addEventListener('pointerdown',ev=>{euTouch=ev.pointerType==='touch'},true);
+document.addEventListener('keydown',()=>{euTouch=false},true);
 function closeEU(restore=false){
  clearTimeout(euTimer);
  const prev=euTrigger;euTrigger=null;euPinned=false;
@@ -670,11 +661,22 @@ function showEU(anchor,pin=false){
   if(pin)(euPinned?closeEU():euPinned=true);
   return;
  }
- const ref=data.directive_previews[anchor.dataset.euRef];if(!ref)return;
+ const ref=data.directive_previews[anchor.dataset.euRef];
+ let preview;
+ if(anchor.dataset.lawCite){
+  const [kind,...bits]=JSON.parse(anchor.dataset.lawCite);
+  preview=kind==='eu'?lawEUPreview(bits):swLawPreview(bits);
+ }
+ if(!ref&&!preview)return;
  const host=anchor.closest('dialog[open]')||document.body;
  if(euPanel.parentElement!==host){if(euPanel.matches(':popover-open'))euPanel.hidePopover();host.append(euPanel);}
  euTrigger=anchor;euPinned=pin;
- euPanel.innerHTML='<header class="eu-head"><div><h3 id="eu-peek-title">'+e(ref.citation)+'</h3>'+
+ if(preview){
+  euPanel.innerHTML='<header class="eu-head"><div><h3 id="eu-peek-title">'+e(preview.citation)+'</h3>'+
+   '<div class="eu-meta">'+e(preview.meta)+'</div></div><button type="button" class="eu-close" aria-label="Stäng förhandsvisning">×</button></header>'+
+   '<div class="eu-scroll">'+preview.notes+(preview.options.length>1?'<label>Välj bestämmelse<select class="eu-pick">'+preview.options.map((x,i)=>'<option value="'+i+'">'+e(x.label)+'</option>').join('')+'</select></label>':'')+
+   '<div class="eu-entry">'+preview.options[0].html+'</div></div>';
+ }else euPanel.innerHTML='<header class="eu-head"><div><h3 id="eu-peek-title">'+e(ref.citation)+'</h3>'+
  '<div class="eu-meta">Prop. '+e(ref.prop)+(ref.date?' · '+e(formatDate(ref.date)):'')+'</div></div>'+
  '<button type="button" class="eu-close" aria-label="Stäng direktivtext">×</button></header>'+
  '<div class="eu-scroll">'+(ref.unverified?'<p>'+e(ref.warning||'Hänvisningen kunde inte verifieras i den historiska lydelsen. Ingen annan lydelse visas i stället.')+'</p><p>'+orig(ref.url,'Kontrollera originalet hos EUR-Lex')+'</p>':
@@ -685,7 +687,7 @@ function showEU(anchor,pin=false){
  euPanel.querySelector('.eu-close').onclick=()=>closeEU(document.activeElement===euPanel.querySelector('.eu-close'));
  const pick=euPanel.querySelector('.eu-pick');
  if(pick)pick.onchange=()=>{
-  euPanel.querySelector('.eu-entry').innerHTML=euArticle(ref,Number(pick.value));
+  euPanel.querySelector('.eu-entry').innerHTML=(preview?preview.options[Number(pick.value)].html:euArticle(ref,Number(pick.value)));
   revealEUPassage();
  };
  revealEUPassage();
@@ -704,13 +706,21 @@ function revealEUPassage(){
   scroll.scrollTop=pos.top-bounds.top-18;
 }
 function delayEU(){clearTimeout(euTimer);if(!euPinned)euTimer=setTimeout(()=>{if(!euPanel.matches(':hover')&&!euPanel.contains(document.activeElement))closeEU();},240);}
-document.addEventListener('pointerover',ev=>{const a=ev.target.closest('[data-eu-ref]');if(a&&ev.pointerType!=='touch'&&!euPinned)showEU(a);});
-document.addEventListener('pointerout',ev=>{const a=ev.target.closest('[data-eu-ref]');if(a===euTrigger&&!a?.contains(ev.relatedTarget))delayEU();});
+document.addEventListener('pointerover',ev=>{const a=ev.target.closest('[data-eu-ref],[data-law-cite]');if(a&&ev.pointerType!=='touch'&&!euPinned)showEU(a);});
+document.addEventListener('pointerout',ev=>{const a=ev.target.closest('[data-eu-ref],[data-law-cite]');if(a===euTrigger&&!a?.contains(ev.relatedTarget))delayEU();});
 euPanel.addEventListener('pointerenter',()=>clearTimeout(euTimer));
 euPanel.addEventListener('pointerleave',delayEU);
-document.addEventListener('focusin',ev=>{const a=ev.target.closest('[data-eu-ref]');if(a&&a!==euTrigger&&!euRestoring)showEU(a);else if(!a&&!euPanel.contains(ev.target))delayEU();});
+document.addEventListener('focusin',ev=>{const a=ev.target.closest('[data-eu-ref],[data-law-cite]');if(a&&a!==euTrigger&&!euRestoring&&!euTouch)showEU(a);else if(!a&&!euPanel.contains(ev.target))delayEU();});
 document.addEventListener('click',ev=>{
- const a=ev.target.closest('[data-eu-ref]');
+ const go=ev.target.closest('[data-law-go]');
+ if(go&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
+  ev.preventDefault();const url=new URL(go.href);
+  closeEU();if($('#dialog').open)$('#dialog').close();
+  const d=url.searchParams.get('lydelse')||TODAY;
+  if(d!==dates.value)localVersions.clear();
+  chooseDate(d);history.pushState(null,'',url.href);render();openHash({scroll:true});return;
+ }
+ const a=ev.target.closest('[data-eu-ref],[data-law-cite]');
  if(a&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){ev.preventDefault();showEU(a,true);if(ev.detail===0&&euTrigger===a)euPanel.querySelector('.eu-close').focus({preventScroll:true});}
  else if(!euPanel.contains(ev.target)&&euTrigger)closeEU();
 });

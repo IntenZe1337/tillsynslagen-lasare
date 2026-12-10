@@ -1,0 +1,173 @@
+const lawCitations=window.TILLSYN_LAW_CITATIONS;
+const refUrl='https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:';
+const displayLines=ls=>ls.map(s=>s.replace(/^\x01/,''));
+const articleNumber=s=>s.split(/[. ]/)[0];
+
+function euScope(token,lines){
+ const [first,qualifier='']=token.match(/^\S+|(?<= )[^]*$/g)||[token];
+ const [,point,definition]=first.split('.');
+ let selected=lines, narrow=false;
+ if(point){
+  const starts=lines.map((l,i)=>[l,i]).filter(([l])=>/^\d+[a-z]?\.\s/.test(l));
+  const index=starts.findIndex(([l])=>l.startsWith(point+'. '));
+  if(index<0)return null;
+  selected=lines.slice(starts[index][1],starts[index+1]?.[1]??lines.length);narrow=true;
+ }
+ if(definition){
+  const idx=selected.findIndex(l=>l.startsWith('('+definition+') ')||l.startsWith('\x01'+definition+'. ')||l.startsWith(definition+') '));
+  if(idx<0)return null;
+  const end=selected.findIndex((l,i)=>i>idx&&/^\(\d+[a-z]?\) |^\x01\d+[a-z]?\. |^\d+[a-z]?\) /.test(l));
+  selected=selected.slice(idx,end<0?undefined:end);narrow=true;
+ }
+ if(/^[a-z](?:[–-][a-z])?$/.test(qualifier)){
+  const [a,b=a]=qualifier.split(/[–-]/);
+  const hits=[...selected.join(' ').matchAll(/(?:^|\s)\(?([a-z])\)\s+(?=\S)/g)];
+  const starts=hits.filter(m=>m[1]===a),ends=hits.filter(m=>m[1]===b);
+  if(starts.length===1&&ends.length===1){
+   const start=hits.indexOf(starts[0]),end=hits.indexOf(ends[0]);
+   if(start<=end){selected=[selected.join(' ').slice(hits[start].index,hits[end+1]?.index).trim()];narrow=true;}
+  }
+ }else if(qualifier){
+  const n=['första','andra','tredje','fjärde'].findIndex(x=>qualifier.startsWith(x+' stycket'));
+  // An article's list items are not separate unnumbered paragraphs.
+  if(n>=0&&n<selected.length&&!selected.some(x=>/^\(?[a-z0-9]+\)/.test(x))){selected=[selected[n]];narrow=true;}
+ }
+ return narrow?displayLines(selected):null;
+}
+function findEUEdition(code,date){
+ const [name,editions]=lawCitations.acts[code];
+ const pinned=['FiCo','SE','SCE'].includes(code);
+ return [name,pinned?editions[0]:editions.findLast(row=>row[0]<=date)||editions[0],editions,pinned];
+}
+function lawEUPreview([code,tokens,raw,date]){
+ const [name,row,editions,pinned]=findEUEdition(code,date);
+ const [stamp,celex,arts,available]=row;
+ const options=[...new Set(tokens.map(articleNumber))].map(num=>{
+  const found=arts[num];
+  const base=refUrl+celex;
+  const scoped=tokens.filter(x=>articleNumber(x)===num);
+  const label='Artikel '+num;
+  if(!found){
+   const previous=[...editions].reverse().find(x=>x[0]<stamp&&x[2][num]);
+   const prevLink=previous?'<p>'+orig(refUrl+previous[1]+'#'+previous[2][num][1],'Äldre lydelse · '+formatDate(previous[0]))+'</p>':'';
+   return {label,url:base,html:'<p class="eu-note">'+(available?'Artikeln finns inte i den valda konsolideringen.':'Artikeltexten har inte kunnat verifieras i denna lydelse.')+'</p><p>'+orig(base,'Kontrollera hos EUR-Lex')+'</p>'+prevLink};
+  }
+  const [title,lines]=lawCitations.articles[found[0]];
+  const url=base+'#'+found[1], clean=displayLines(lines);
+  const extract=scoped.flatMap(t=>euScope(t,lines)||[]);
+  const marks=extract.length?markedEUArticle(clean,[...new Set(extract)]):'<div class="eu-law">'+clean.map(t=>'<p>'+e(t)+'</p>').join('')+'</div>';
+  return {label,url,html:'<h4>'+e(label+(title?' · '+title:''))+'</h4>'+marks+'<p>'+orig(url,'Öppna artikeln hos EUR-Lex')+'</p>'};
+ });
+ const broad=/^(\d+)[–-](\d+)$/.exec(raw);
+ const notes=(code==='SCE'?'<p class="eu-note">Lagtexten anger 1435/2010. Datumet och titeln i bestämmelsen motsvarar förordning (EG) nr 1435/2003. Lagtexten är återgiven oförändrad.</p>':'')+
+  (broad&&+broad[2]-+broad[1]>30?'<p class="eu-note">Första och sista artikelnumret visas här. '+orig(refUrl+celex,'Se hela intervallet i rättsakten')+'.</p>':'');
+ return {citation:name+' · '+raw,meta:pinned?'Originalakt · '+formatDate(stamp):'EUR-Lex · '+(celex.startsWith('3')?'originalakt ':'konsolidering ')+formatDate(stamp),notes,options};
+}
+
+const externalLaws=[
+ [/lagen(?: \(2004:297\))? om bank- och finansieringsrörelse/i,'2004:297','Bank- och finansieringsrörelselagen'],
+ [/lagen(?: \(2007:528\))? om värdepappersmarknaden/i,'2007:528','Lagen om värdepappersmarknaden'],
+ [/lagen(?: \(2014:966\))? om kapitalbuffertar/i,'2014:966','Lagen om kapitalbuffertar'],
+ [/lagen(?: \(2004:575\))? om europabolag/i,'2004:575','Lagen om europabolag'],
+ [/lagen(?: \(2006:595\))? om europakooperativ/i,'2006:595','Lagen om europakooperativ'],
+ [/lagen(?: \(2004:46\))? om värdepappersfonder/i,'2004:46','Lagen om värdepappersfonder'],
+ [/lagen(?: \(2010:751\))? om betaltjänster/i,'2010:751','Lagen om betaltjänster'],
+ [/lagen(?: \(2013:561\))? om förvaltare av alternativa investeringsfonder/i,'2013:561','Lagen om förvaltare av alternativa investeringsfonder'],
+ [/lagen(?: \(2017:630\))? om åtgärder mot penningtvätt/i,'2017:630','Penningtvättslagen'],
+ [/aktiebolagslagen\b/i,'2005:551','Aktiebolagslagen'],
+ [/lagen(?: \(2018:672\))? om ekonomiska föreningar/i,'2018:672','Lagen om ekonomiska föreningar'],
+ [/lagen(?: \(1995:1571\))? om insättningsgaranti/i,'1995:1571','Lagen om insättningsgaranti'],
+ [/lagen(?: \(2015:1016\))? om resolution/i,'2015:1016','Lagen om resolution'],
+ [/lagen(?: \(2006:531\))? om särskild tillsyn över finansiella konglomerat/i,'2006:531','Lagen om särskild tillsyn över finansiella konglomerat'],
+ [/förvaltningslagen\s*\(1986:223\)/i,'1986:223','Förvaltningslagen (1986:223)'],
+];
+const chapterNo='\\d+\\s*[a-z]?';
+const sectionNo='\\d+(?: ?[a-z](?![a-zåäö]))?';
+const sectionGroup=new RegExp('(?<![\\d.])(?:(?<chapter>'+chapterNo+')\\s+kap\\.\\s*)?(?<group>'+sectionNo+'(?:[–-]'+sectionNo+')?(?:(?:, | och | eller )'+sectionNo+'(?:[–-]'+sectionNo+')?)*)\\s+§{1,2}','gi');
+const qualifierHead=/^(?:\s+(?:första|andra|tredje|fjärde|femte|sjätte)(?: (?:och|eller) (?:första|andra|tredje|fjärde))? stycke(?:t|na))?(?:\s+\d+(?:\s+eller \d+)?)?\s*/i;
+function extURL(sfs){return 'https://data.riksdagen.se/dokument/sfs-'+sfs.replace(':','-')+'.html';}
+function sectionNums(group,candidates=[]){
+ const nums=[];
+ const order=(x,y)=>x.localeCompare(y,'sv',{numeric:true});
+ for(const raw of group.split(/, | och | eller /)){
+  const [a,b]=raw.replace(/ /g,'').split(/[–-]/);
+  if(!b){nums.push(a);continue;}
+  const within=candidates.filter(n=>order(a,n)<=0&&order(n,b)<=0).sort(order);
+  if(within.length)nums.push(...within);
+  else nums.push(a,b);
+ }
+ return [...new Set(nums)];
+}
+function refAnchor(label,spec,href,kind){
+ return '<a class="'+kind+'" data-law-cite="'+e(JSON.stringify(spec))+'" href="'+e(href)+'" aria-haspopup="dialog">'+e(label)+'</a>';
+}
+function swLawPreview([scope,date,targets,sfs,name]){
+ const published=lawCitations.sw?.[sfs];
+ const url=sfs?extURL(sfs):'';
+ const options=targets.map(target=>{
+  if(sfs){
+   const raw=published?.[target],link=url+(raw?'#'+target:'');
+   const haveText=raw&&date===TODAY;
+   return {label:raw?.[0]||target.replace(/^K(\w+)P(\w+)$/,'$1 kap. $2 §').replace(/^P/,'')+(target.startsWith('P')?' §':''),html:(haveText?'<div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'<p class="eu-note">Läs bestämmelsen hos Riksdagen. En separat historisk lydelse visas inte här.</p>')+'<p>'+orig(link,'Öppna författningen hos Riksdagen')+'</p>'};
+  }
+  const row=lookup.get(target),v=showVersion(row,date),link=dateLink(target,'~global',date);
+  return {label:label(row),html:(v?.text?'<div class="eu-law">'+displayLaw(v).split('\n').map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'<p class="eu-note">Bestämmelsen saknas i den valda lydelsen.</p>')+'<p><a href="'+e(link)+'" data-law-go>Gå till bestämmelsen</a>'+(v?.url?' · '+orig(v.url,'SFS '+v.sfs):'')+'</p>'};
+ });
+ return {citation:sfs?name:scope,meta:sfs?(date===TODAY?'Riksdagens publicerade lagtext · SFS '+sfs:'SFS '+sfs+' · historisk text visas inte'):'Tillsynslagen · '+formatDate(date),notes:'',options};
+}
+function sourceReferences(t,date,provisionId){
+ const refs=[];
+ const eu=lawCitations.lines[provisionId]?.[t]||[];
+ for(const [lo,hi,code,tokens,raw] of eu){
+  const [,row]=findEUEdition(code,date);
+  const art=row[2][articleNumber(tokens[0])];
+  const href=refUrl+row[1]+(art?'#'+art[1]:'');
+  refs.push([lo,hi,refAnchor(t.slice(lo,hi),['eu',code,tokens,raw,date],href,'eu-cite')]);
+ }
+ const current=lookup.get(provisionId)?.c;
+ const groups=[...t.matchAll(sectionGroup)].map(m=>{
+  const end=m.index+m[0].length,rest=t.slice(end).replace(qualifierHead,'');
+  let ext=externalLaws.find(([pattern])=>rest.search(pattern)===0);
+  // In this provision both conditions explicitly refer to the same external act.
+  if(!ext&&provisionId==='K1aP27'&&/^3 kap\. 2 §$/.test(m[0]))ext=externalLaws[0];
+  return {m,end,rest,ext,cap:m.groups.chapter?.replace(/\s/g,'')};
+ });
+ const joined=(a,b)=>{const gap=t.slice(a.end,b.m.index).replace(qualifierHead,'').trim();return /^(?:,|och|eller|samt)$/.test(gap);};
+ for(let j=groups.length-2;j>=0;j--){
+  const a=groups[j],b=groups[j+1];
+  if(!a.ext&&b.ext&&!b.cap&&joined(a,b))a.ext=b.ext;
+ }
+ for(let j=0;j<groups.length;j++){
+  const g=groups[j], previous=groups[j-1];
+  if(!g.cap&&previous?.cap&&g.ext===previous.ext&&joined(previous,g))g.cap=previous.cap;
+  const {m,end,rest,ext}=g,cap=g.cap||(!ext?current:'');
+  if(ext){
+   const [,sfs,name]=ext;
+   const prefix=(cap?'K'+cap:'')+'P';
+   const known=Object.keys(lawCitations.sw?.[sfs]||{}).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
+   const targets=sectionNums(m.groups.group,known).map(n=>prefix+n);
+   if(targets.length){
+    const target=targets[0],link=extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]?'#'+target:'');
+    refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,targets,sfs,name],link,'xref')]);
+   }
+  }else if(cap&&!/^(?:lagen|förordningen|kapitaltäckningslagen|aktiebolagslagen|offentlighets- och sekretesslagen|rättegångsbalken)\b/i.test(rest)){
+   const known=data.lawrecords.filter(row=>row.c===cap&&showVersion(row,date)?.text&&showVersion(row,date).change!=='repeal').map(row=>row.n.replace(/\s/g,''));
+   const targets=sectionNums(m.groups.group,known).filter(n=>known.includes(n)).map(n=>id(cap,n));
+   if(targets.length)refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,targets],dateLink(targets[0],'~global',date),'xref')]);
+  }
+ }
+ if(t.includes('rådets förordning (EG) nr 1435/2010 av den 22 juli 2003')){
+  const lo=t.indexOf('(EG) nr 1435/2010');
+  refs.push([lo,lo+'(EG) nr 1435/2010'.length,refAnchor('(EG) nr 1435/2010',['eu','SCE',['37','38','39','40','41'],'37–41',date],refUrl+'32003R1435','eu-cite')]);
+ }
+ return refs.sort((a,b)=>a[0]-b[0]);
+}
+function rawLawText(t,date,provisionId){
+ const refs=sourceReferences(t,date,provisionId);
+ let html='',pos=0;
+ for(const [a,b,tag] of refs){
+  if(a<pos)continue;
+  html+=legislationLinks(e(t.slice(pos,a)))+tag;pos=b;
+ }
+ return html+legislationLinks(e(t.slice(pos)));
+}

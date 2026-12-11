@@ -180,6 +180,7 @@ def extract(data, supplements, html, registry, tables=None):
     fail(len([k for k in coverage if re.fullmatch(r"kat:[A-Z]\d+", k)]) >= 45,
          "Förväntade att hela förarbetsförteckningen kunde läsas.")
 
+    records = {row["id"]: row for row in data["lawrecords"]}
     for row in data["lawrecords"]:
         rid = row["id"]
         for v in row["versions"] + row["superseded"]:
@@ -204,6 +205,20 @@ def extract(data, supplements, html, registry, tables=None):
                 # Vid omnumrering står texten i ett tidigare tryck; ingressen finns i v["url"].
                 p = passage("Laglydelse", dict(title=rid, url=v.get("textUrl") or v["url"], page=v.get("page"), text=v["text"]), label, v["sfs"])
                 link(rid, ident, p, "Laglydelse", "SFS")
+    # Läsaren visar den ursprungliga kommentaren (2014:968) under senare lydelser vars kommentar
+    # är en gemensam kommentar (getComments i app.js). Samma lydelser får då också den
+    # ursprungliga kommentarens överväganden och övriga förarbeten.
+    by_original = defaultdict(list)
+    for row in data["lawrecords"]:
+        for v in row["versions"] + row["superseded"]:
+            key, sfs = v.get("commentKey"), v.get("commentSfs")
+            if not key or not sfs or v["change"] == "repeal":
+                continue
+            source = data["legacy_comments"].get(key, [])
+            exact = next((s for s in source if s["sfs"] == sfs), None)
+            first = next((s for s in source if s["sfs"] == "2014:968" and not s["label"].startswith("Gemensam")), None)
+            if exact and first and exact["label"].startswith("Gemensam") and first is not exact:
+                by_original[f"{key}/2014:968"].append(f"{row['id']}/{v['sfs']}")
     fail(len(set(registry["sfs"]) - set(data["register"])) == 0,
          "SFS i det officiella registret saknas i läsaren; kontrollera nya författningar.")
     for ref, entry in registry["sfs"].items():
@@ -215,6 +230,10 @@ def extract(data, supplements, html, registry, tables=None):
         for v in locations or [None]:
             row = versions[v]["paragraf"] if v else c_key.split("/")[0]
             link(row, v, p, kind, origin, via_kommentar=c_key, **meta)
+        for v in by_original.get(c_key, []):
+            if v not in locations:
+                link(versions[v]["paragraf"], v, p, kind, origin, via_kommentar=c_key,
+                     visas_som="Ursprunglig författningskommentar", **meta)
         if not locations:
             observations.append(dict(typ="kommentar_utan_direkt_lydelse", kommentar=c_key))
 
@@ -297,20 +316,32 @@ def extract(data, supplements, html, registry, tables=None):
         targets = set(by_comment.get(key, []))
         if not targets:
             targets.update(by_row_sfs.get((cid, sfs), []))
+        originals = set(by_original.get(key, [])) - targets
+        comment = next((c for c in data["legacy_comments"].get(cid, []) if c["sfs"] == sfs), None)
+        # Avsnitt som redan visas genom kommentarens avsnittspaneler visas inte en gång till (prepNotInline).
+        shown = {data["comment_reason_sections"][k]["sec"] for _, _, keys in (comment or {}).get("reasonRefs", [])
+                 for k in keys if k in data["comment_reason_sections"]
+                 and not data["comment_reason_sections"][k].get("unverified")}
         for index in ids:
             x = data["prep_material"][index]
+            sec = re.match(r"Avsnitt (\d+(?:\.\d+)*) · ", x.get("heading") or "")
+            if (x["kind"] == "reason" and comment and x.get("source") == "Prop. " + comment["prop"]
+                    and sec and sec[1] in shown):
+                observations.append(dict(typ="avsnitt_visas_via_kommentarens_panel", nyckel=key, post=index))
+                continue
             p = passage(names[x["kind"]], x, section=index.split("/")[-1] if "/" in index else "",
                         speaker=speaker[x["kind"]], variant=index)
-            for v in sorted(targets) or [None]:
+            for v in (sorted(targets) or [None]) + sorted(originals):
                 row = versions[v]["paragraf"] if v else cid
+                extra = dict(visas_som="Ursprunglig proposition") if v in originals else {}
                 link(row, v, p, names[x["kind"]], "Förarbetskoppling i läsaren",
-                     referens_sfs=sfs, omfang=x.get("note"))
+                     referens_sfs=sfs, omfang=x.get("note"), **extra)
                 if x["kind"] == "reason":
                     for part, ev, literal in reason_eu(x, "text"):
                         link(row, v, articles[part["id"]], "EU-hänvisning",
                              "Uttrycklig hänvisning i regeringens överväganden",
                              via_passage=p, citatoverskrift=literal, omfang=part.get("scope"),
-                             propositionens_datum=ev["date"])
+                             propositionens_datum=ev["date"], **extra)
     origins = {
         "unlinked":"Överväganden utan hänvisning i författningskommentaren",
         "chapter":"Hänvisning i kapitelinledningen",
@@ -355,16 +386,26 @@ def extract(data, supplements, html, registry, tables=None):
                         page=x["sida"], end=x["sida"], text=x["svenska_bestammelser"])
             p = passage("Parallelluppställning", item, t["dokument"], x["artikel"], "Regeringen", f"{t['id']}#{i}")
             for rid in x["tillsynslagen"]:
-                # Lydelsen som tabellens ärende gav paragrafen, annars den som gällde vid ikraftträdandet.
-                found = [k for k, v in versions.items() if v["paragraf"] == rid and v["sfs"] == t.get("tillsynslag_sfs")
-                         and v["change"] != "repeal"] or \
-                        [k for k, v in versions.items() if v["paragraf"] == rid and v["fran"] and v["fran"] <= t["datum"]
-                         and (not v["till"] or t["datum"] < v["till"]) and v["change"] not in ("superseded", "repeal")]
-                if not found:
+                # Samma urval som tableRowsFor i app.js: lydelsen som tabellens ärende gav paragrafen,
+                # annars den som gällde vid tabellens datum, och därefter senare lydelser fram till
+                # en omnumrering eller ett upphävande.
+                seq = records[rid]["versions"] if rid in records else []
+                at = next((v for v in seq if v["sfs"] == t.get("tillsynslag_sfs") and v["change"] != "repeal"), None) or \
+                     next((v for v in seq if v.get("from") and v["from"] <= t["datum"]
+                           and (not v.get("until") or t["datum"] < v["until"])), None)
+                if not at:
                     observations.append(dict(typ="tabellrad_utan_lydelse", tabell=t["id"], artikel=x["artikel"], paragraf=rid))
                     continue
-                link(rid, found[0], p, "Parallelluppställning", "Tabellrad i propositionens bilaga",
-                     omfang=x["artikel"], citatoverskrift=t["id"])
+                i0 = seq.index(at)
+                for i in range(i0, len(seq)):
+                    v = seq[i]
+                    if i > i0 and (v["change"] in ("renumber", "repeal") or v.get("movedFrom")):
+                        break
+                    if v["change"] == "repeal":
+                        continue
+                    link(rid, f"{rid}/{v['sfs']}", p, "Parallelluppställning",
+                         "Tabellrad i propositionens bilaga" if i == i0 else "Tabellrad som läsaren visar vid senare lydelse",
+                         omfang=x["artikel"], citatoverskrift=t["id"])
 
     missing = set(data["register"]) ^ set(registry["sfs"])
     if missing:

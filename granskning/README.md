@@ -24,6 +24,8 @@ Bytet av underlag granskas med `--mot`: spara föregående `index.json` eller an
 | `tackning.csv` | Separat granskningskö som även visar förarbeten utan paragrafkoppling. En rad är en grund för kontroll, inte nödvändigtvis ett unikt dokument. |
 | `sammanfattning.json` | Omfattning, fingeravtryck för källfilerna och avvikelser som går att upptäcka maskinellt. |
 
+Propositionernas parallelluppställningar ligger i `tabeller.js` och visas i läsaren under **Tabeller** och vid varje paragraf. I indexet blir varje tabellrad som nämner tillsynslagen en passage av typen `Parallelluppställning`, kopplad till den lydelse som ärendet gav paragrafen. Utredningars och promemoriors tabeller avser förslag med egen numrering och knyts inte till lydelser. Tabellerna är tolkade maskinellt ur PDF-textlagret; rader om tillsynslagen i propositionerna är kontrollerade mot originalen, övriga rader är inte korrlästa. Lydelser kan ha `rubrikhistorik` när en rubrik ändrats genom ingressen utan att paragrafen ändrats, och `textlank` när en omnumrerad paragrafs text står i ett tidigare tryck. Passager har `sammanfattning` när läsaren visar en egen sammanfattning i stället för ett citat och `anmarkning` när läsaren lämnar en upplysning.
+
 En koppling visar vad läsaren gör, inte att den juridiska kopplingen är riktig. `sida_fran` och `sida_tom` återger läsarens sidangivelse; `sidparameter_i_lank` är PDF-länkens sidparameter och kan skilja sig från dokumentets tryckta sidnummer. Vissa lagrådsyttranden nås indirekt från propositionens sida. Paragrafnivå används för övergångsregler när läsaren inte knyter regeln till en enda lydelse. Aldrig ikraftträdda lydelser får ingen datumstyrd direktlänk. Se paragrafens historik i stället. Ett utdrag kan ha kortats av i läsaren; verifiera mot originalet.
 
 ### Gör två olika kontroller
@@ -38,6 +40,10 @@ Skilj mellan **ej granskad**, **granskad utan relevant passage**, **rätt koppla
 > Kontrollera valda lydelser och källpassager mot officiella original. Kör riktighetskontrollen och täckningskontrollen separat. Redovisa varje fynd med commit-ID eller indatafingeravtryck, paragraf, SFS, kopplings-ID om det finns, källan, tryckt sida eller avsnitt och direktlänk. Citera endast så mycket som behövs. Ange vilka källavsnitt som faktiskt har granskats och vad som inte gick att nå. Skilj lagrådsförslag, regeringens motiv, riksdagens antagna lydelse och senare uttalanden. Ändra inga filer.
 
 Spara resultatet separat, t.ex. enligt `utfall-mall.json`; ett AI:s slutsats ska inte skriva över läsarens data. Granskningen är knuten till den commit eller de fingeravtryck som anges i resultatet.
+
+## Offlinefilen
+
+`offline.html` byggs av `index.html` och de filer sidan laddar: `python granskning/bygg_offline.py`. Testerna kontrollerar att filen är byggd från aktuella källfiler.
 
 ## Uppdatera omfattningen
 

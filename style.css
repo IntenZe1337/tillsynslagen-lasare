@@ -199,3 +199,5 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 .prop-context .prep-entry{margin:.25rem 0}
 .prop-ref-note{margin:.75rem 0;font-size:.9em}
 .prop-type{display:block;font-weight:650;font-size:.83em;letter-spacing:.015em}
+.tbl-wrap{overflow:auto;max-height:62vh;margin-top:.5rem}.tbl-wrap table{border-collapse:collapse;width:100%;font:.84rem/1.4 system-ui,sans-serif}.tbl-wrap th{position:sticky;top:0;background:var(--surface);text-align:left}.tbl-wrap th,.tbl-wrap td{border-bottom:1px solid var(--line);padding:.28rem .45rem;vertical-align:top}.tbl-wrap tr.tl td{background:var(--wash)}
+.tbl-filter select{width:100%;max-width:100%}.tbl-filter .tbl-check{display:flex;align-items:center;gap:.45rem;margin:.5rem 0;font-weight:400}.tbl-filter .tbl-check input{width:auto;margin:0}

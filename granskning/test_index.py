@@ -86,5 +86,22 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(changes(j, new)["kallor"]["andrade"]), 1)
         self.assertEqual(stable({"a": 1, "b": 2}), stable({"b": 2, "a": 1}))
 
+    def test_parallel_tables_and_review_corrections(self):
+        links = self.index["kopplingar"].values()
+        rows = {x["omfang"] for x in links if x["lydelse"] == "K6P3/2020:1213" and x["kalltyp"] == "Parallelluppställning"}
+        self.assertIn("115.3", rows)
+        eu = [self.index["passager"][x["passage"]] for x in links
+              if x["lydelse"] == "K6P3/2020:1213" and x["kalltyp"] == "EU-hänvisning"]
+        self.assertTrue({"115", "116", "125", "133"} <= {p["avsnitt"] for p in eu})
+        art65 = [x for x in links if x["lydelse"] == "K6P7/2014:968" and x.get("citatoverskrift") == "65.3"]
+        self.assertTrue(art65 and all(self.index["passager"][x["passage"]]["kalla"] == "celex:02013L0036-20140320"
+                                      and x["kalla_avvikelse"] for x in art65))
+        heading = self.index["lydelser"]["K6P11/2024:876"]
+        self.assertEqual(heading["rubrikhistorik"], [["2025-04-01", "Uppgiftsskyldighet"]])
+
+    def test_offline_copy_is_built_from_sources(self):
+        from bygg_offline import build
+        self.assertEqual(build(), (ROOT / "offline.html").read_text(encoding="utf-8"))
+
 if __name__ == "__main__":
     unittest.main()

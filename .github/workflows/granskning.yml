@@ -1,9 +1,9 @@
 name: Kontrollera granskningsindex
 on:
   push:
-    paths: ['data.js', 'app.js', 'index.html', 'granskning/**', '.github/workflows/granskning.yml']
+    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
   pull_request:
-    paths: ['data.js', 'app.js', 'index.html', 'granskning/**', '.github/workflows/granskning.yml']
+    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
   workflow_dispatch:
     inputs:
       kontrollera_register:

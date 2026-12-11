@@ -1,5 +1,7 @@
 # Oberoende granskning av tillsynslagsläsaren
 
+Aktuell status, vad som har granskats och vad som står öppet finns i [STATUS.md](STATUS.md).
+
 Indexet går att återskapa från samma filer som den publicerade läsaren använder. Ingen separat lista över läsarens kopplingar behöver underhållas. Den oberoende kontrollistan från SFS-registret underhålls separat.
 
 ## Kör granskningen

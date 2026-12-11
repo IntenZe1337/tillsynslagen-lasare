@@ -109,6 +109,7 @@ def extract(data, supplements, html, registry):
         info = dict(id=ident, kalla=key, typ=kind, talare=speaker, rubrik=title,
                     sida_fran=p, sida_tom=q, avsnitt=section, url=url, text_sha256=digest(body),
                     oidentifierad=bool(item.get("unverified")),
+                    sammanfattning=bool(item.get("summary")), anmarkning=item.get("note") or None,
                     sidparameter_i_lank=pdf_page(url), lydelsedatum_i_kallan=item.get("when"),
                     lasarens_utdrag=body or None)
         if ident in passages:
@@ -187,9 +188,9 @@ def extract(data, supplements, html, registry):
             key = v.get("commentKey")
             sfs = v.get("commentSfs")
             versions[ident] = dict(id=ident, paragraf=rid, kapitel=row["c"], nummer=row["n"],
-                                  rubrik=v["h"], sfs=v["sfs"], dokument_sfs=v.get("docSfs"),
+                                  rubrik=v["h"], rubrikhistorik=v.get("hh"), sfs=v["sfs"], dokument_sfs=v.get("docSfs"),
                                   fran=v.get("from"), till=v.get("until"), change=v["change"],
-                                  sida_i_sfs=v.get("page"), url=v.get("url"),
+                                  sida_i_sfs=v.get("page"), url=v.get("url"), textlank=v.get("textUrl"),
                                   text_sha256=digest(v["text"]), lasarens_text=v["text"],
                                   soklank=(None if v["change"] in ("repeal","superseded") else
                                            f"{PAGES}?lydelse={v['from']}#{rid}"),
@@ -200,7 +201,8 @@ def extract(data, supplements, html, registry):
                 by_comment[f"{key}/{sfs}"].append(ident)
             if v.get("url") and v["text"]:
                 label = "SFS " + (v.get("docSfs") or v["sfs"])
-                p = passage("Laglydelse", dict(title=rid, url=v["url"], page=v.get("page"), text=v["text"]), label, v["sfs"])
+                # Vid omnumrering står texten i ett tidigare tryck; ingressen finns i v["url"].
+                p = passage("Laglydelse", dict(title=rid, url=v.get("textUrl") or v["url"], page=v.get("page"), text=v["text"]), label, v["sfs"])
                 link(rid, ident, p, "Laglydelse", "SFS")
     fail(len(set(registry["sfs"]) - set(data["register"])) == 0,
          "SFS i det officiella registret saknas i läsaren; kontrollera nya författningar.")

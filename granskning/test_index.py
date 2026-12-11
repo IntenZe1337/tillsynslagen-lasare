@@ -118,6 +118,57 @@ class AuditTests(unittest.TestCase):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn('"K6P3/2026:1072":[{"prop":"2025/26:253","sec":"5.5","page":139', app)
 
+    def test_eu_references_point_to_the_cited_act_and_paragraph(self):
+        # Körning 9: tre deterministiska kontroller av EU-hänvisningarna. En förhandsvisning
+        # med "correction" har en granskad anmärkning och undantas från de två sista.
+        import re
+        arts, previews = self.inputs["directive_articles"], self.inputs["directive_previews"]
+        links = js_json((ROOT / "app.js").read_text(encoding="utf-8"), "const reviewedPropLinks=")
+        acts = {"Kapitaltäckningsdirektivet": r"kapitaltäckningsdirektiv|kapitalkravsdirektiv|2013/36/EU",
+                "Värdepappersbolagsdirektivet": r"värdepappersbolagsdirektiv|2019/2034",
+                "2006 års kreditinstitutsdirektiv": r"2006/48/EG|kreditinstitutsdirektiv|2006 års direktiv",
+                "Direktivet om en europeisk utredningsorder": r"utredningsorder|2014/41/EU",
+                "Krishanteringsdirektivet": r"krishanteringsdirektiv|2014/59/EU",
+                "MiFID II": r"MiFID|2014/65/EU",
+                None: r"tillsynsförordning|575/2013|värdepappersbolagsförordning|2019/2033|1093/2010"}
+        cont = (r"(?:\s*(?:,|och|eller|–|-|samt)?\s*(?:\d+[a-z]?(?:\.\d+[a-z]?)*|första|andra|tredje|fjärde"
+                r"|femte|sjätte|stycket|styckena|led|leden|punkt|punkterna|[a-hj-zå]\)?|i\)|[vx]+\)|ii+\)?|iv|vi+))*")
+        refs = []
+        def walk(o):
+            if isinstance(o, dict):
+                if isinstance(o.get("eu"), list):
+                    text = o.get("text") or o.get("excerpt") or ""
+                    raw = text.encode("utf-16-le")
+                    for lo, hi, pid in o["eu"]:
+                        refs.append((raw[:lo*2].decode("utf-16-le"), raw[lo*2:hi*2].decode("utf-16-le"),
+                                     raw[hi*2:].decode("utf-16-le"), pid))
+                for v in o.values(): walk(v)
+            elif isinstance(o, list):
+                for v in o: walk(v)
+        walk(self.inputs); walk(links)
+        self.assertGreater(len(refs), 1900)
+        for before, cited, after, pid in refs:
+            p = previews[pid]
+            names = set()
+            for item in p["items"]:
+                self.assertIn(item["id"], arts, pid)
+                names.add(arts[item["id"]]["name"])
+            if "correction" in p:
+                continue
+            rest = after[re.match(cont, after).end():]
+            if m := re.match(r"\s*i\s+(.{0,40})", rest, re.S):
+                named = [a for a, pat in acts.items() if re.match(rf"(?:samma\s+|\d{{4}}\s+års\s+)?(?:{pat})", m[1], re.I)]
+                if named:
+                    self.assertIn(named[0], names, f"{pid} «{cited}» följs av {m[1][:30]!r}")
+        for pid, p in previews.items():
+            m = re.fullmatch(r"(\d+[a-z]?)\.(\d+)(?:\s.*)?", p["citation"])
+            if not m or "correction" in p:
+                continue
+            for item in p["items"]:
+                lines = arts[item["id"]]["lines"] + (item.get("extract") or [])
+                self.assertTrue(any(re.match(rf"\s*{m[2]}\.\s", l) for l in lines),
+                                f"{pid}: punkt {m[2]} saknas i {item['id']}")
+
     def test_offline_copy_is_built_from_sources(self):
         from bygg_offline import build
         self.assertEqual(build(), (ROOT / "offline.html").read_text(encoding="utf-8"))

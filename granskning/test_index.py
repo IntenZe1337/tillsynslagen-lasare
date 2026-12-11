@@ -99,6 +99,25 @@ class AuditTests(unittest.TestCase):
         heading = self.index["lydelser"]["K6P11/2024:876"]
         self.assertEqual(heading["rubrikhistorik"], [["2025-04-01", "Uppgiftsskyldighet"]])
 
+    def test_index_follows_what_the_reader_shows(self):
+        links = list(self.index["kopplingar"].values())
+        # Avsnitt som läsaren redan visar genom kommentarens panel kopplas inte en gång till.
+        self.assertFalse([x for x in links if x["kalltyp"] == "Regeringens överväganden"
+                          and x["ursprung"] == "Förarbetskoppling i läsaren"
+                          and x["lydelse"] == "K10P1/2020:1213"
+                          and self.index["passager"][x["passage"]]["avsnitt"] == "5.2"])
+        # Den ursprungliga kommentaren (2014) visas under senare lydelse med gemensam kommentar.
+        original = [x for x in links if x["lydelse"] == "K5P1/2021:481" and x["kalltyp"] == "Författningskommentar"
+                    and x.get("visas_som") == "Ursprunglig författningskommentar"]
+        self.assertTrue(original)
+        # Tabellrader visas även vid senare lydelser fram till omnumrering eller upphävande.
+        later = [x for x in links if x["ursprung"] == "Tabellrad som läsaren visar vid senare lydelse"]
+        self.assertTrue(later)
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("sfst?bet=2020%3A1213", html)
+        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('"K6P3/2026:1072":[{"prop":"2025/26:253","sec":"5.5","page":139', app)
+
     def test_offline_copy_is_built_from_sources(self):
         from bygg_offline import build
         self.assertEqual(build(), (ROOT / "offline.html").read_text(encoding="utf-8"))

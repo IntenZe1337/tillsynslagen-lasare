@@ -141,6 +141,59 @@ function transitionHtml(r,open=false){
    (href?' · <a href="'+e(href)+'"'+attrs+'>'+e(labelLink)+'</a>':'')+'</p></section>';
  }).join('')+'</div></details>';
 }
+// Parallelluppställningar, jämförelsetabeller och rättsdatablad (tabeller.js).
+const tableData=window.TILLSYN_TABELLER||{tabeller:[]};
+const parLabel=id=>{const m=id.match(/^K(\d+[a-z]?)P(\d+[a-z]?)$/);const sp=s=>s.replace(/(\d)([a-z])$/,'$1 $2');return m?sp(m[1])+' kap. '+sp(m[2])+' §':(id.match(/^K(\d+[a-z]?)$/)?sp(id.slice(1))+' kap.':id);};
+function tableRowsFor(r,v){
+ if(!v||v.change==='repeal')return [];
+ const idx=r.versions.indexOf(v);
+ if(idx<0)return [];
+ return tableData.tabeller.filter(t=>t.datum&&!t.forslag&&t.rader?.length).flatMap(t=>{
+  const at=r.versions.find(x=>x.sfs===t.tillsynslag_sfs&&x.change!=='repeal')||r.versions.find(x=>x.from<=t.datum&&(!x.until||t.datum<x.until));
+  if(!at)return [];
+  const i0=r.versions.indexOf(at);
+  // Visa bara rader som avser samma bestämmelse: ingen omnumrering eller upphävande efter tabellens datum.
+  if(idx<i0||r.versions.slice(i0+1,idx+1).some(x=>x.change==='renumber'||x.change==='repeal'||x.movedFrom))return [];
+  return t.rader.filter(x=>(x.tillsynslagen||[]).includes(r.id)).map(x=>({t,x}));
+ });
+}
+const tablePage=(t,page)=>t.lank?t.lank.split('#')[0]+'#page='+page:'';
+const tableArticle=x=>'Artikel '+x.artikel+(x.direktiv?' i direktiv '+x.direktiv:'')+(x.ovriga_artikelkolumner?.length?' ('+x.ovriga_artikelkolumner.join(', ')+')':'');
+function tableRowsHtml(r,v){
+ const rows=tableRowsFor(r,v);
+ if(!rows.length)return '';
+ return '<details class="transitions impl-tables"><summary>Parallelluppställningar ('+rows.length+')</summary><div class="transition-body">'+
+  '<p>Regeringens tabeller över vilka svenska bestämmelser som genomför direktivet. Raderna gäller lydelsen när tabellen togs fram.</p>'+
+  rows.map(({t,x})=>'<section class="transition-rule"><h4>'+e(tableArticle(x))+'</h4><p>'+e(x.svenska_bestammelser)+'</p>'+
+   (x.anmarkning?'<p class="notice">'+e(x.anmarkning)+'</p>':'')+
+   '<p class="transition-links">'+orig(tablePage(t,x.sida),t.dokument+', '+t.bilaga+' s. '+x.sida)+' · '+e(t.avser)+'</p></section>').join('')+
+  '<p class="transition-links"><button type="button" data-act="tables" data-id="'+r.id+'">Visa hela tabellsamlingen</button></p></div></details>';
+}
+function tableBody(t,only){
+ const rows=t.rader||[];
+ if(!rows.length)return '<p class="notice">'+e(t.status)+'.</p>';
+ const head='<p class="source-meta">'+(t.lank?orig(t.lank,t.dokument+', '+t.bilaga+(t.sidor?' s. '+t.sidor:'')):e(t.dokument+', '+t.bilaga))+' · '+e(t.avser)+'</p><p class="notice">'+e(t.status)+'.</p>';
+ let html;
+ if('artikel' in rows[0]){
+  const list=rows.filter(x=>!only||(x.tillsynslagen||[]).length);
+  html='<table><thead><tr><th>Artikel</th><th>Svenska bestämmelser</th><th>Tillsynslagen</th><th>Sida</th></tr></thead><tbody>'+list.map(x=>
+   '<tr'+((x.tillsynslagen||[]).length?' class="tl"':'')+'><td>'+e(tableArticle(x))+'</td><td>'+e(x.svenska_bestammelser)+(x.anmarkning?'<br><em>'+e(x.anmarkning)+'</em>':'')+'</td><td>'+e((x.tillsynslagen||[]).map(parLabel).join(', '))+'</td><td>'+(t.lank?orig(tablePage(t,x.sida),String(x.sida)):e(String(x.sida)))+'</td></tr>').join('')+'</tbody></table>';
+ }else if('forfattning' in rows[0]){
+  const list=rows.filter(x=>!only||x.tillsynslagen);
+  html='<table><thead><tr><th>Författning</th><th>Bemyndiganden</th><th>CELEX</th></tr></thead><tbody>'+list.map(x=>'<tr'+(x.tillsynslagen?' class="tl"':'')+'><td>'+e(x.forfattning)+'</td><td>'+e(x.bemyndiganden)+'</td><td>'+e(x.celex)+'</td></tr>').join('')+'</tbody></table>';
+ }else{
+  html='<table><thead><tr>'+(t.kolumner||[]).map(c=>'<th>'+e(c)+'</th>').join('')+(rows[0].sida?'<th>Sida</th>':'')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x.kol.map(c=>'<td>'+e(c)+'</td>').join('')+(x.sida?'<td>'+orig(tablePage(t,x.sida),String(x.sida))+'</td>':'')+'</tr>').join('')+'</tbody></table>';
+ }
+ return head+'<div class="tbl-wrap">'+html+'</div>';
+}
+function tablesDialog(){
+ const T=tableData.tabeller;
+ if(!T.length){popup('Tabellsamling','<p class="notice">Tabellsamlingen kunde inte läsas in.</p>');return}
+ popup('Parallelluppställningar och jämförelsetabeller','<p>'+e(Object.entries(tableData.forklaring||{}).map(([k,v])=>k[0].toUpperCase()+k.slice(1)+': '+v).join(' '))+'</p><p class="notice">'+e(tableData.ej_funna||'')+'</p>'+
+  '<div class="tbl-filter"><label for="tbl-pick">Tabell</label><select id="tbl-pick">'+T.map((t,i)=>'<option value="'+i+'">'+e(t.dokument+', '+t.bilaga+' – '+t.typ)+'</option>').join('')+'</select><label class="tbl-check"><input type="checkbox" id="tbl-only"> Bara rader om tillsynslagen</label></div><div id="tbl-body"></div>');
+ const draw=()=>{$('#tbl-body').innerHTML=tableBody(T[+$('#tbl-pick').value],$('#tbl-only').checked)};
+ $('#tbl-pick').onchange=draw;$('#tbl-only').onchange=draw;draw();
+}
 function articleHtml(r,open=false,transitionOpen=false){
  const v=activeVersion(r),repealed=v.change==='repeal',comments=getComments(r,v),d=versionDate(r,v);
  const historical=v!==showVersion(r),hasHistory=versionsFor(r).length>1||r.versions.some(x=>x.movedFrom||x.movedTo);
@@ -152,7 +205,7 @@ function articleHtml(r,open=false,transitionOpen=false){
  (headingAt(v,d)?'<div class="sub">'+e(headingAt(v,d))+'</div>':'')+'</div><div class="art-actions">'+(hasHistory?btn('history','Jämför'):'')+btn('copylaw','Kopiera')+
  (v.change==='superseded'?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara'))+'</div></div>'+
  versionRail(r,v)+
- '<p class="metadata edition-source" aria-live="polite">'+orig(v.url,'SFS '+v.sfs)+(v.textUrl?' · '+orig(v.textUrl,'texten tryckt i SFS '+v.docSfs):'')+' · '+e(historical?period(v):statusText(v))+' · '+btn('link','Kopiera länk')+'</p>'+transitionHtml(r,transitionOpen)+
+ '<p class="metadata edition-source" aria-live="polite">'+orig(v.url,'SFS '+v.sfs)+(v.textUrl?' · '+orig(v.textUrl,'texten tryckt i SFS '+v.docSfs):'')+' · '+e(historical?period(v):statusText(v))+' · '+btn('link','Kopiera länk')+'</p>'+transitionHtml(r,transitionOpen)+tableRowsHtml(r,v)+
  '<div class="legal">'+displayLaw(v).split('\n').map(l=>'<p>'+readText(l,historical&&v.change!=='superseded'?d:'',v.id)+'</p>').join('')+'</div>'+
  '<div class="prep" id="'+r.id+'-prep"'+(open?' data-open':'')+'><div class="prep-actions">'+
  '<button type="button" class="prep-toggle" data-act="toggle-comment" data-id="'+r.id+'" aria-expanded="'+open+'" aria-controls="'+r.id+'-materials">'+
@@ -543,6 +596,7 @@ document.addEventListener('click',ev=>{
  case 'history': historyDialog(r);break;
  case 'toggle-comment': setCommentOpen(r.id,b.getAttribute('aria-expanded')!=='true');break;
  case 'other-prep': otherPrepDialog(r);break;
+ case 'tables': tablesDialog();break;
  case 'all-comments': commentReading(r);break;
  case 'cite': {const s=getComments(r,v)[+b.dataset.index];if(s)copy(refText(s));break}
  case 'note':
@@ -730,6 +784,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&euTrigger){ev.pre
 window.addEventListener('resize',()=>{if(euTrigger)placeEU();});
 window.addEventListener('scroll',()=>{if(euTrigger)placeEU();},{capture:true,passive:true});
 $('#dialog').addEventListener('close',()=>{if(euTrigger&&!euTrigger.getClientRects().length)closeEU();});
+if($('#tables'))$('#tables').onclick=tablesDialog;
 $('#pins').onclick=()=>{const entries=Object.values(saved);popup('Sparade utdrag',(entries.length?'<p><button id="export">Exportera till Word</button></p><ul>'+entries.map(x=>'<li><a href="'+e(dateLink(x.id,'',x.date))+'" data-date-go>'+e(x.label)+'</a> · '+e(x.date)+(x.note?'<br>'+e(x.note):'')+'</li>').join('')+'</ul>':'<p>Inga sparade utdrag än. Använd Spara intill en paragraf.</p>'));if($('#export'))$('#export').onclick=htmlDoc};
 $('#settings').onclick=()=>{
  popup('Inställningar',(THEME_LOCK?'':'<div class="theme-setting"><label for="reader-theme">Tema</label><select id="reader-theme"><option value="light">Original (ljust)</option><option value="dark">Mörkt</option><option value="christmas">Jul</option></select></div>')+'<p><button id="toggleSide">Växla läge sida vid sida</button></p><p><a href="offline.html" download="tillsynslagen-offline.html">Hämta hela läsaren som offlinefil</a></p>');

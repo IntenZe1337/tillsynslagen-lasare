@@ -53,7 +53,7 @@ def js_json(raw, marker):
 
 
 def data_at(ref, path):
-    return subprocess.check_output(["git", "show", f"{ref}:{path}"], cwd=ROOT).decode()
+    return subprocess.check_output(["git", "show", f"{ref}:{path}"], cwd=ROOT, stderr=subprocess.DEVNULL).decode()
 
 
 def source_key(label, url):
@@ -77,7 +77,7 @@ def source_key(label, url):
     return "ovr:" + stable(original(url), label.split(" · ")[0]), "Övrig källa", label
 
 
-def extract(data, supplements, html, registry):
+def extract(data, supplements, html, registry, tables=None):
     documents, versions, passages, links, coverage = {}, {}, {}, {}, {}
     observations = []
     by_comment, by_row_sfs = defaultdict(list), defaultdict(list)
@@ -341,6 +341,31 @@ def extract(data, supplements, html, registry):
             link(rid, None, tran[x["rule"]], "Övergångsbestämmelse",
                  "Läsarens tillämpningskoppling på paragrafnivå", villkor=x)
 
+    # Propositionernas parallelluppställningar (tabeller.js). Utredningars och promemoriors
+    # tabeller avser förslag med egen numrering och knyts därför inte till lydelser.
+    for t in (tables or {}).get("tabeller", []):
+        rows = t.get("rader") or []
+        if not t.get("datum") or t.get("forslag") or not rows or "artikel" not in rows[0]:
+            continue
+        base = (t.get("lank") or "").split("#")[0]
+        for i, x in enumerate(rows):
+            if not x.get("tillsynslagen"):
+                continue
+            item = dict(title=f"{t['bilaga']} · artikel {x['artikel']}", url=f"{base}#page={x['sida']}",
+                        page=x["sida"], end=x["sida"], text=x["svenska_bestammelser"])
+            p = passage("Parallelluppställning", item, t["dokument"], x["artikel"], "Regeringen", f"{t['id']}#{i}")
+            for rid in x["tillsynslagen"]:
+                # Lydelsen som tabellens ärende gav paragrafen, annars den som gällde vid ikraftträdandet.
+                found = [k for k, v in versions.items() if v["paragraf"] == rid and v["sfs"] == t.get("tillsynslag_sfs")
+                         and v["change"] != "repeal"] or \
+                        [k for k, v in versions.items() if v["paragraf"] == rid and v["fran"] and v["fran"] <= t["datum"]
+                         and (not v["till"] or t["datum"] < v["till"]) and v["change"] not in ("superseded", "repeal")]
+                if not found:
+                    observations.append(dict(typ="tabellrad_utan_lydelse", tabell=t["id"], artikel=x["artikel"], paragraf=rid))
+                    continue
+                link(rid, found[0], p, "Parallelluppställning", "Tabellrad i propositionens bilaga",
+                     omfang=x["artikel"], citatoverskrift=t["id"])
+
     missing = set(data["register"]) ^ set(registry["sfs"])
     if missing:
         observations.append(dict(typ="skillnad_i_forfattningslista", sfs=sorted(missing)))
@@ -388,9 +413,14 @@ def load(ref=None):
     else:
         read = lambda path: (ROOT / path).read_text(encoding="utf-8")
     inputs = {path: read(path) for path in ["data.js", "app.js", "index.html", "granskning/sfs-register.json"]}
+    try:
+        inputs["tabeller.js"] = read("tabeller.js")
+    except (OSError, subprocess.CalledProcessError):
+        pass  # Äldre versioner saknar tabellsamlingen.
     index = extract(js_json(inputs["data.js"], "window.TILLSYN="),
                     js_json(inputs["app.js"], "const reviewedPropLinks="), inputs["index.html"],
-                    json.loads(inputs["granskning/sfs-register.json"]))
+                    json.loads(inputs["granskning/sfs-register.json"]),
+                    js_json(inputs["tabeller.js"], "window.TILLSYN_TABELLER=") if "tabeller.js" in inputs else None)
     index["underlag_sha256"] = {p: digest(t) for p,t in inputs.items()}
     return index
 
@@ -452,7 +482,7 @@ def main():
     try:
         # HEAD does not identify a dirty working tree; inputs always have individual hashes.
         clean = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all", "--",
-                                         "app.js", "data.js", "index.html", "granskning"], cwd=ROOT,
+                                         "app.js", "data.js", "index.html", "tabeller.js", "granskning"], cwd=ROOT,
                                         stderr=subprocess.DEVNULL).strip() == b""
         if clean:
             idx["genererad_for_commit"] = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT).decode().strip()

@@ -1,11 +1,13 @@
 """Bygg offline.html av index.html och de filer som sidan laddar.
 
 Körs efter ändringar i index.html, style.css, data.js, law-citations-data.js,
-law-citations.js eller app.js:
+law-citations.js eller app.js samt vid ändringar av reservkopior i sfs/:
 
     python granskning/bygg_offline.py
     python granskning/bygg_offline.py --kontrollera   # avvikelse ger felkod 1
 """
+import base64
+import json
 import re
 import sys
 from pathlib import Path
@@ -32,6 +34,13 @@ def build():
             if LINK not in body:
                 raise SystemExit("Länken till offlinefilen saknas i app.js.")
             body = body.replace(LINK, OFFLINE_TEXT)
+            files = sorted((ROOT / "sfs").glob("[0-9]" * 6 + ".*"))
+            copies = {p.name: base64.b64encode(p.read_bytes()).decode("ascii")
+                      for p in files if p.suffix in (".pdf", ".html")}
+            marker = "const embeddedPrints=null;"
+            if body.count(marker) != 1:
+                raise SystemExit("Platsen för inbäddade SFS-kopior saknas i app.js.")
+            body = body.replace(marker, "const embeddedPrints=" + json.dumps(copies) + ";")
         return "<script>" + body + "</script>"
 
     html = re.sub(r'<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?">', style, html)

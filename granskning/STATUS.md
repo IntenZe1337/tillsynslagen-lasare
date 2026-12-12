@@ -1,21 +1,16 @@
 # Granskningsstatus för tillsynslagsläsaren
 
-Senast uppdaterad 2026-12-11. Status avser `main` efter commit 4f04d35 (sammanslagning av PR 6). Den publicerade webbplatsen är byte-identisk med main för `app.js`, `data.js` och `index.html` (kontrollerat 2026-12-11).
-
-Dokumentet är skrivet för den som ska avgöra om fler granskningar eller förbättringar behövs, till exempel ett annat AI. Det sammanfattar tio granskningskörningar som Claude (AI) gjort 2026-12-08–11, vad som rättats och vad som står öppet. Ingen post här innebär en godkänd juridisk granskning av en människa.
+Uppdaterad 12 december 2026 efter körning 12. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 12](KORNING-12.md)
 
 ## Slutsats
 
-1. Lagtexten, giltighetstiderna och rubrikerna är kontrollerade för alla 296 lydelser mot SFS-trycken. Webbvyn visar samma sak som granskningsindexet.
-2. Förarbetskopplingarna är kontrollerade från två håll:
-   - från läsaren till originalen: utdrag, sidor och avsnitt;
-   - från originalen till läsaren: propositioner, betänkanden, lagrådsremisser, Lagrådets yttranden, utredningar och promemorior i fulltext, samt remissvar.
-3. De fel som hittats är rättade (PR 1–6), utom de punkter som listas under *Öppet*.
-4. Min bedömning: ingen ytterligare heltäckande granskning behövs nu. Det som återstår är:
-   - en manuell kontroll som inte kan göras från granskningsmiljön (rkrattsdb, punkt Ö1);
-   - en stickprovskontroll av de 678 sannolika EU-hänvisningarna (Ö2);
-   - fyra kända förbättringar av gränssnittet eller datamodellen (Ö5–Ö8).
-5. Den största kvarvarande risken är inte fel i nuvarande innehåll. Det är att nya ändringar i lagen inte förs in, eftersom underhållet är manuellt (Ö9).
+Etapp 1 är genomförd. Läsaren har två rubriknivåer där det behövs i 1 a kap., en gemensam plats för förarbeten på lagnivå och interaktiva direktivhänvisningar i propositionernas tabeller. Nästa större utvecklingspunkt är Ö8, förordningshänvisningar i förarbetena.
+
+Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lydelser samt förarbetskopplingar i båda riktningarna. I körning 12 jämfördes lagtexter och giltighetstider med versionen efter PR 8. Ingen av dem ändrades. Granskningen är gjord med AI. Den som använder materialet i ett ärende behöver kontrollera tillämplig lydelse mot rättskällorna.
+
+**Aktualitet.** Den 12 december 2026 stämde alla 18 poster med Regeringskansliets register, till och med SFS 2026:1081. Grundvyn använder svenskt datum när läsaren öppnas. Ändringar som ännu inte finns i underlaget behöver föras in separat.
+
+**Rättsfråga utanför läsaren.** I 5 b kap. 4 och 5 §§ enligt [SFS 2026:1072 s. 19](https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1072.pdf#page=19) anges högre fasta minimibelopp än i [artikel 48e.1 i kapitaltäckningsdirektivet](https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:02013L0036-20270111#art_48e). Läsaren upplyser om skillnaden. En bedömning av genomförandet kräver en separat utredning.
 
 ## Vad som har granskats
 
@@ -33,10 +28,12 @@ Dokumentet är skrivet för den som ska avgöra om fler granskningar eller förb
 | 8 | Promemoria/utredning → lagrådsremiss → proposition → SFS, 16 ärenden | Kopplingarna till Lagrådet är fullständiga. En anmärkning var fel (1 a kap. 16–18 §§). | PR 3 |
 | 9 | Alla 1 976 EU-hänvisningar: rätt rättsakt och rätt punkt | Ingen hänvisning är kopplad till fel akt. Fem förhandsvisningar visade fel artikel eller punkt. | PR 4, test i PR 5 |
 | 10 | Överväganden utan paragrafkoppling, 35 utredningar i fulltext, 550 remissvar, 6 sambandspropositioner, 733 EU-ankare | Fyra saknade avsnitt och förarbeten till tre övergångsregler. Ett remissvar redovisades inte i propositionen. En sidhänvisning var fel. | PR 6 |
+| 11 | 100 hänvisningar i stickprov, sedan alla 678 i urvalsgruppen. Avgränsad kontroll av 5 kap. och äldre SFS-länkar. | Rätt historisk lydelse av artikel 104.2, kompletterade EU-hänvisningar och koppling till SOU 2013:65 vid 5 kap. 6 §. Reservkopior och datumstyrd grundvy. | [PR 8](https://github.com/IntenZe1337/tillsynslagen-lasare/pull/8) |
+| 12 | Ö5–Ö7, webb- och offlineversion, granskningsindex och register | Fyra överordnade rubriker, Lagrådets allmänna synpunkter och samtliga 91 efterfrågade par av direktivhänvisning och paragraf. | [Körning 12](KORNING-12.md) |
 
-Läsaren efter körning 10, enligt `index.py`: 123 källor, 296 lydelser, 1 568 passager, 5 256 kopplingar och 286 maskinella observationer. Observationerna är upplysningar, inte fel, till exempel tabellrader på kapitelnivå.
+Efter körning 12 innehåller indexet 124 källor, 296 lydelser, 1 588 passager, 6 023 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
 
-## Rättat
+## Tidigare rättelser i PR 1–6
 
 - **PR 1:**
   - EUR-Lex-markörer, sidhuvuden och avstavningar borttagna ur utdragen;
@@ -56,52 +53,31 @@ Läsaren efter körning 10, enligt `index.py`: 123 källor, 296 lydelser, 1 568 
 
 Fel i originalen som läsaren inte återger, och som därför inte kräver någon ändring: prop. 2020/21:173 s. 139 hänvisar till ”SOU 2020:12 s. 49”, men rätt sida är s. 149.
 
-## Öppet
+## Uppföljning av Ö1–Ö11
 
-Statusbeteckningarna betyder:
-
-- **verifierad:** kontrollerad mot originalet;
-- **sannolik:** stöds av automatiska kontroller men är inte läst en och en;
-- **inte verifierbar:** originalet gick inte att nå.
-
-| Nr | Punkt | Status | Varför öppen | Föreslagen åtgärd | Värde |
-|---|---|---|---|---|---|
-| Ö1 | 88 länkar till sju SFS-tryck på rkrattsdb.gov.se från före 2018: 140968, 140969, 150189, 150557, 170705, 171018 och 171151 | inte verifierbar | Servern svarar inte från granskningsmiljön (certifikat- eller anslutningsfel, senast 2026-12-11). Innehållet är kontrollerat mot lokala kopior, utom 2014:969. | Öppna t.ex. `https://rkrattsdb.gov.se/SFSdoc/14/140968.PDF` i en vanlig webbläsare. Om certifikatvarning eller fel visas: byt till en annan officiell kopia eller ange att länken kan ge varning. | Hög om felet finns hos läsarna, annars ingen |
-| Ö2 | 678 EU-hänvisningar där rättsakten framgår av sammanhanget | sannolik | Inte lästa en och en. Alla har klarat tre automatiska kontroller (närmast nämnd akt, artikelns existens, punktens existens). | Läs ett slumpmässigt stickprov, t.ex. 100. Inga fel ger stöd för att låta status stå kvar. Ett enda fel motiverar att läsa alla. | Medel |
-| Ö3 | Remissvar till sex äldre remisser (SOU 2013:65, PM sanktioner 2014, Några finansmarknadsfrågor 2016, Ds 2015:57, SOU 2016:45, Ds 2017:42) | inte verifierbar | Remissvaren är inte samlat publicerade. Sju svar som avsändarna själva publicerat är lästa och korrekt redovisade i propositionerna. | Begära ut remissvaren från Regeringskansliet (Finansdepartementet) om fullständighet krävs. | Låg: propositionerna redovisar remissutfallet och lagtexten är kontrollerad |
-| Ö4 | Hemställan och framställan bakom A09, A14 och A16 | inte verifierbar | Inte separat tillgängliga. Propositionerna återger dem. | Ingen, om inte originalen behövs för ett visst ärende. | Låg |
-| Ö5 | 1 a kap. (2026:1072) saknar två överordnade rubriknivåer | verifierad brist | Kräver ändring i gränssnittet, som bara visar en rubriknivå. | Stöd för flera rubriknivåer i `app.js`. | Medel |
-| Ö6 | Lagrådets allmänna synpunkter 2014 gäller lagen som helhet | verifierad brist | Läsaren har ingen plats för kommentarer på lagnivå. | En sektion på lagnivå, t.ex. under förarbetsförteckningen. | Låg–medel |
-| Ö7 | De 91 paren direktivartikel–paragraf ur parallelluppställningarna visas som tabellrader, inte som EU-kopplingar med artikeltext | verifierad brist | Valt i PR 1 för att inte skapa kopplingar som propositionen bara anger i tabellform. | Låt raderna öppna artikeltexten. | Medel för användarna, inget rättsligt fel |
-| Ö8 | Kopplingar till tillsynsförordningen och värdepappersbolagsförordningen som bara nämns i kommentarer | inte prövat | Läsaren länkar förordningsartiklar i lagtexten men inte i förarbetstexten. | Samma länkning som för direktiven, med test som i PR 5. | Låg–medel |
-| Ö9 | Aktualitet: nya ändringar i lagen efter SFS 2026:1081 | verifierad 2026-12-11 | Ingen senare ändringsförfattning hittades 2026-12-11. Registerkontrollen (`register.py`) kunde inte nå rkrattsbaser.gov.se från granskningsmiljön. | Kör `python granskning/register.py` från en miljö med åtkomst, regelbundet eller vid varje ny SFS. | Hög över tid |
-| Ö10 | Tabellrader i `tabeller.js` som inte gäller tillsynslagen | inte korrlästa | Tolkade maskinellt ur PDF-text. Raderna om tillsynslagen är kontrollerade. | Korrläs bara om tabellsamlingen ska användas för andra lagar. | Låg |
-| Ö11 | Om ett artikelnummer i en förarbetstext är rätt i sak, när punkten finns och texten passar | inte prövat utöver automatiska kontroller | Fem fel hittades och rättades i körning 9. Övriga förhandsvisningar har klarat kontrollerna. | Ingår i stickprovet under Ö2. | Låg–medel |
+| Nr | Bedömning den 12 december 2026 | Kvar att göra |
+|---|---|---|
+| Ö1 | Alla 88 förekomster har en reservlänk. Sex SFS-tryck finns som PDF och SFS 2014:969 som text. | Åtkomst till originalservern från andra nät är fortfarande osäker. |
+| Ö2 | Samtliga 678 ställen jämfördes i körning 11. De motsvarade 317 olika förhandsvisningar. Upprepningar granskades tillsammans. | Ingen ny stickprovskörning planerad. Se även Ö11. |
+| Ö3 | Remissvar från sex äldre remisser är bara delvis tillgängliga. | Begär vid behov ut svaren från Finansdepartementet. |
+| Ö4 | Hemställan och framställan bakom A09, A14 och A16 återges i propositionerna. | Hämta originalen om ett ärende kräver det. |
+| Ö5 | Åtgärdad. Överordnade rubriker visas vid 42 paragrafer i 1 a kap. | Kontrollera rubrikhierarkin vid framtida ändringar. |
+| Ö6 | Åtgärdad. Lagrådets allmänna synpunkter 2014 finns i förarbetsförteckningen. | Lägg till nya lagövergripande uttalanden vid behov. |
+| Ö7 | Åtgärdad. Samtliga 91 par i den rättade kontrollistan omfattas. Totalt 312 klickbara hänvisningar på 297 rader i sex propositionstabeller. | Håll isär tabellkopplingar och uttalanden i löptext. |
+| Ö8 | Återstår. Hänvisningar till tillsynsförordningen och värdepappersbolagsförordningen i förarbetstexten. | Pröva länkning med historiska lydelser och automatiska kontroller i etapp 2. |
+| Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Granska och för in nya ändringar manuellt. |
+| Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Kontrollera dem om tabellerna ska användas för andra lagar. |
+| Ö11 | Kontrollen i körning 11 omfattade sammanhang och rätt lydelse i gruppen om 678 hänvisningar. | En fullständig materiell bedömning av varje påstående i alla förarbeten återstår om det krävs. |
 
 ## Förbehåll om granskningen
 
 - Granskningen är gjord av ett AI. Fynden bygger på maskinell textutvinning och manuell läsning av utvalda ställen. Varje rapport anger vad som faktiskt lästes.
 - Den maskinella avsnittsindelningen av propositionerna bygger på typsnittsstorlek. Det fanns 22 luckor i numreringen, men ingen av dem dolde ett avsnitt i övervägandena som saknar koppling (körning 10).
 - Skannade remissvar lästes med OCR utan svensk språkmodell. Det kan ge missade träffar i 15 dokument. Propositionernas redovisning av remissinstanserna fungerar som kontroll.
-- En egen felräkning i körning 10 (17 i stället för 16 propositioner, en i stället för 22 rubrikluckor) rättades innan rapporten lämnades. Inga andra kända fel finns i rapporterna.
+- En egen felräkning i körning 10 (17 i stället för 16 propositioner, en i stället för 22 rubrikluckor) rättades innan rapporten lämnades. Körning 12 visade också att några tabellceller hade delats vid radbrytningar. Se körningsrapporten.
 
-## Underlag
+## Underlag och uppföljning
 
-- **Granskningsrapporter:** körning 1–10, en per körning, med fynd, täckningslogg och egna förbehåll. Rådata finns i JSON och CSV, och granskningsverktygen för körning 1–9 finns som zip-fil. Allt ligger i ägarens Google Drive-mapp för granskningen. Mappen är privat och ingår inte i repot.
-- **I repot:**
-  - `granskning/index.py` bygger granskningsindexet;
-  - `granskning/test_index.py` innehåller 12 tester, som körs av arbetsflödet *Kontrollera granskningsindex*;
-  - `granskning/register.py` jämför med SFS-registret;
-  - `granskning/README.md` beskriver metod och filformat.
-- För en ny granskning: följ instruktionen i `granskning/README.md` och använd `utfall-mall.json`. Uppge commit-ID.
-
-## Förslag på beslut
-
-| Alternativ | Vad det ger | Vad det kostar eller offrar |
-|---|---|---|
-| A. Avsluta nu och åtgärda bara Ö1 och Ö9 | Läsarna får fungerande länkar, och lagen hålls aktuell | De 678 sannolika EU-hänvisningarna förblir obekräftade en och en |
-| B. Som A, plus stickprov enligt Ö2 | Statistiskt underlag för de sannolika hänvisningarna, till låg kostnad | Ett fel i stickprovet utlöser en full genomläsning |
-| C. Som B, plus gränssnittsförbättringarna Ö5–Ö8 | Bättre navigering och fullständigare rubriker | Kodändringar som kräver nya tester och en ny granskning av webbvyn |
-| D. Ny oberoende granskning av ett annat AI eller en människa | Oberoende kontroll av att AI-granskningen inte har systematiska fel | Störst kostnad. Bör avgränsas, t.ex. till ett kapitel eller till körning 6:s kopplingsprincip |
-
-Min rekommendation är B, följd av D i avgränsad form om läsaren ska användas som beslutsunderlag i tillsynsarbete. Rekommendationen ändras om stickprovet i Ö2 visar fel, om rkrattsdb-länkarna visar sig vara trasiga för läsarna, eller om en oberoende granskare hittar ett fel av en typ som körningarna 1–10 borde ha fångat.
+- Körning 1–10 utfördes av Claude och körning 11–12 av ChatGPT. Tidigare rapporter och rådata finns i ägarens privata granskningsmapp. Rapporten för körning 11 skrevs innan PR 8 publicerades.
+- [Körning 12](KORNING-12.md) innehåller metod, källor och avgränsningar. [Kontrollistan](tabellpar-6c.json) bygger på de 90 posterna från körning 6c och tillägget från 6d.
+- [Granskningsanvisningarna](README.md) beskriver hur man bygger indexet, jämför versioner, kör testerna och kontrollerar registret. Körning 12 omfattar 23 automatiska tester.

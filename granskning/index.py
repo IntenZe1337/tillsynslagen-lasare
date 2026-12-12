@@ -391,8 +391,10 @@ def extract(data, supplements, html, registry, tables=None):
             if not x.get("tillsynslagen"):
                 continue
             item = dict(title=f"{t['bilaga']} · artikel {x['artikel']}", url=f"{base}#page={x['sida']}",
-                        page=x["sida"], end=x["sida"], text=x["svenska_bestammelser"])
-            p = passage("Parallelluppställning", item, t["dokument"], x["artikel"], "Regeringen", f"{t['id']}#{i}")
+                        page=x["sida"], end=x.get("sida_tom", x["sida"]), text=x["svenska_bestammelser"])
+            # Behåll tidigare radnycklar även när saknade sidor skjuts in i en tabell.
+            row_key = x.get("indexnyckel", i)
+            p = passage("Parallelluppställning", item, t["dokument"], x["artikel"], "Regeringen", f"{t['id']}#{row_key}")
             for rid in x["tillsynslagen"]:
                 # Samma urval som tableRowsFor i app.js: lydelsen som tabellens ärende gav paragrafen,
                 # annars den som gällde vid tabellens datum, och därefter senare lydelser fram till

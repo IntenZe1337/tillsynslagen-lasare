@@ -168,6 +168,7 @@ function tableRowsFor(r,v){
   return t.rader.filter(x=>(x.tillsynslagen||[]).includes(r.id)).map(x=>({t,x}));
  });
 }
+const tablePages=x=>x.sida_tom?x.sida+'–'+x.sida_tom:String(x.sida);
 const tablePage=(t,page)=>t.lank?t.lank.split('#')[0]+'#page='+page:'';
 const tableArticle=x=>'Artikel '+x.artikel+(x.direktiv?' i direktiv '+x.direktiv:'')+(x.ovriga_artikelkolumner?.length?' ('+x.ovriga_artikelkolumner.join(', ')+')':'');
 // Håll tabellhänvisningarna åtskilda från citaten i propositionernas löptext.
@@ -181,6 +182,14 @@ tableData.tabeller.forEach((t,ti)=>(t.rader||[]).forEach((x,ri)=>{
  });
  tableLinkKeys.set(x,keys);
 }));
+// Keep the original table cell intact in both views. The draft's numbering
+// is assessed against its own proposal, not against the later SFS alone.
+function tableSourceNote(t,x){
+ if(!['91a.1','91a.2','91a.4'].includes(x.artikel)||!x.svenska_bestammelser?.includes('1 a kap. 2 § 3 a'))return '';
+ const draft=t.dokument==='promemoria EU:s bankpaket (Fi2025/01199)';
+ if(!draft&&t.dokument!=='prop. 2025/26:253')return '';
+ return editorialNote('Tabellen anger 3 a. Artikel '+e(x.artikel)+' gäller nyckelpersoner. I '+orig(tablePage(t,draft?74:363),draft?'promemorians lagförslag, s. 74':'propositionens författningskommentar, s. 363')+' finns nyckelpersonerna i 1 a kap. 2 § 3 b.'+(x.artikel==='91a.4'?' Artikel 91a.4 avser uppdatering och utlämnande av uppgifter om lämplighet.':''));
+}
 function tableArticleHtml(x){
  const title=tableArticle(x),keys=tableLinkKeys.get(x);
  if(!keys)return e(title);
@@ -202,7 +211,7 @@ function tablePreview({t,x,item}){
   return '<p><mark class="eu-highlight">'+e(line.slice(0,end))+'</mark>'+e(line.slice(end))+'</p>';
  }).join('');
  const notes=(x.euNote?'<p class="eu-note">'+e(x.euNote)+'</p>':'')+
-  '<p class="eu-meta">'+orig(tablePage(t,x.sida),t.dokument+', '+t.bilaga+' s. '+x.sida)+'</p>';
+  '<p class="eu-meta">'+orig(tablePage(t,x.sida),t.dokument+', '+t.bilaga+' s. '+tablePages(x))+'</p>';
  const html='<h4>'+e('Artikel '+num+(a.title?' · '+a.title:''))+'</h4>'+
   '<div class="eu-primary"><div class="eu-law">'+text+'</div></div><p>'+orig(a.url,'Öppna lydelsen i EUR-Lex')+'</p>';
  return {citation:'Artikel '+(x.euScope||item.label),meta:a.name+' '+a.number+' · '+a.when,notes,options:[{html}]};
@@ -213,8 +222,8 @@ function tableRowsHtml(r,v){
  return '<details class="transitions impl-tables"><summary>Parallelluppställningar ('+rows.length+')</summary><div class="transition-body">'+
   '<p>Regeringens tabeller över vilka svenska bestämmelser som genomför direktivet. Raderna gäller lydelsen när tabellen togs fram. Öppna artikelnumret för att läsa direktivtexten.</p>'+
   rows.map(({t,x})=>'<section class="transition-rule"><h4>'+tableArticleHtml(x)+'</h4><p>'+e(x.svenska_bestammelser)+'</p>'+
-   (x.anmarkning?'<p class="notice">'+e(x.anmarkning)+'</p>':'')+
-   '<p class="transition-links">'+orig(tablePage(t,x.sida),t.dokument+', '+t.bilaga+' s. '+x.sida)+' · '+e(t.avser)+'</p></section>').join('')+
+   (x.anmarkning?'<p class="notice">'+e(x.anmarkning)+'</p>':'')+tableSourceNote(t,x)+
+   '<p class="transition-links">'+orig(tablePage(t,x.sida),t.dokument+', '+t.bilaga+' s. '+tablePages(x))+' · '+e(t.avser)+'</p></section>').join('')+
   '<p class="transition-links"><button type="button" data-act="tables" data-id="'+r.id+'">Visa hela tabellsamlingen</button></p></div></details>';
 }
 function tableBody(t,only){
@@ -225,7 +234,7 @@ function tableBody(t,only){
  if('artikel' in rows[0]){
   const list=rows.filter(x=>!only||(x.tillsynslagen||[]).length);
   html='<table><thead><tr><th>Artikel</th><th>Svenska bestämmelser</th><th>Tillsynslagen</th><th>Sida</th></tr></thead><tbody>'+list.map(x=>
-   '<tr'+((x.tillsynslagen||[]).length?' class="tl"':'')+'><td>'+tableArticleHtml(x)+'</td><td>'+e(x.svenska_bestammelser)+(x.anmarkning?'<br><em>'+e(x.anmarkning)+'</em>':'')+'</td><td>'+e((x.tillsynslagen||[]).map(parLabel).join(', '))+'</td><td>'+(t.lank?orig(tablePage(t,x.sida),String(x.sida)):e(String(x.sida)))+'</td></tr>').join('')+'</tbody></table>';
+   '<tr'+((x.tillsynslagen||[]).length?' class="tl"':'')+'><td>'+tableArticleHtml(x)+'</td><td>'+e(x.svenska_bestammelser)+(x.anmarkning?'<br><em>'+e(x.anmarkning)+'</em>':'')+tableSourceNote(t,x)+'</td><td>'+e((x.tillsynslagen||[]).map(parLabel).join(', '))+'</td><td>'+(t.lank?orig(tablePage(t,x.sida),tablePages(x)):e(tablePages(x)))+'</td></tr>').join('')+'</tbody></table>';
  }else if('forfattning' in rows[0]){
   const list=rows.filter(x=>!only||x.tillsynslagen);
   html='<table><thead><tr><th>Författning</th><th>Bemyndiganden</th><th>CELEX</th></tr></thead><tbody>'+list.map(x=>'<tr'+(x.tillsynslagen?' class="tl"':'')+'><td>'+e(x.forfattning)+'</td><td>'+e(x.bemyndiganden)+'</td><td>'+e(x.celex)+'</td></tr>').join('')+'</tbody></table>';
@@ -501,6 +510,12 @@ const transferNote='Enligt '+noteLink('89','artikel 27f.1')+' ska varje berört 
 const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar för skriftlig bekräftelse av underrättelsen. I 24 § omfattar fristen även bekräftelse av kompletteringar. Det är ingen frist för tillståndsbeslutet.';
 const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
 const commentNotes={
+ 'K10P2/2021:481':'De två sista meningarna, från ”Ikraftträdandebestämmelsen”, står under en egen rubrik på '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=288','s. 288')+'. De avser ikraftträdandet den 26 juni 2021. Kommentaren till bemyndigandena i 10 kap. 2 § slutar vid hänvisningen till 1 kap. 2 §.',
+ 'K5bP12/2026:1072':'På s. 406 hänförs underrättelsen till andra stycket. Den står i tredje stycket. Andra stycket gäller FI:s eget beslut när myndigheterna inte enas i tid. Jämför '+noteLink('378','artikel 48j.4')+', där det andra stycket anger när en motiverad underrättelse ska lämnas.',
+ 'K1aP2/2026:1072':'I parallelluppställningen på '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=756','s. 756–757')+' anges 3 a för artiklarna '+noteLink('53','91a.1')+', '+noteLink('54','91a.2')+' och '+noteLink('55','91a.4')+'. De avser nyckelpersoner, som behandlas i 3 b. Se även 10 kap. 2 § 2 och 5 om bemyndiganden.',
+ 'K3P11/2026:1072':'Fristen på 30 arbetsdagar gäller enligt andra stycket endast första stycket 1 (styrelseledamot eller verkställande direktör). För nyckelpersoner i punkt 2 använder lagen ”utser”. Jämför '+noteLink('272','artikel 91.1d')+' och '+noteLink('273','artikel 91a.5')+'.',
+ 'K5bP2/2026:1072':'Kommentaren till punkt 3 kan läsas som att en kvalificerad filial alltid tillhör klass 2. Även en sådan filial omfattas av klass 1 om punkt 1 eller 2 är uppfylld. Vid byte av klass gäller 3 §. Jämför '+noteLink('345','artikel 48a.1')+'. I led a står ”eller” mellan bokföring och ursprung, medan kommentaren använder ”och”. I led b står ”privatpersoner”, medan lagen anger ”allmänheten”.',
+ 'K5bP10/2026:1072':'Vid beräkningen av gränsen på 40 miljarder euro undantar '+noteLink('373','artikel 48j.1 andra stycket')+' tillgångar som filialerna innehar i samband med centralbankers marknadstransaktioner med ECBS-centralbanker. Undantaget framgår av '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=224','prop. 2025/26:253 s. 224')+' och kommentaren på s. 405. Det anges inte uttryckligen i 10 §. Paragrafens hänvisningar till artiklarna 48i.2 och 131.3 gäller bedömningen av systemviktighet.',
  'K5bP4/2026:1072':'På s. 402 hänvisar propositionen till kapitalbasinstrument i tillsynsförordningen. För vilka medel som får räknas in, se även '+noteLink('r351','artikel 48e.2')+' och '+orig('https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page=3','6 kap. 1 § FFFS 2026:10')+'. Där anges bland annat kontanter och vissa statsobligationer.',
  'K1aP1/2026:1072':'För godkännande av holdingföretag, se '+noteLink('45','artikel 21a.1')+' och '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=139','prop. 2025/26:253 avsnitt 5.5, s. 139')+'. Den hänvisning till avsnitt 5.3 som står i kommentaren avser ett annat ämne.',
  'K1aP10/2026:1072':noteLink('70','Artikel 27a.7')+' skiljer mellan företag i samma grupp enligt artikel 113.6 och företag i samma institutionella skyddssystem enligt artikel 113.7 i tillsynsförordningen. I 10 § används ett gemensamt uttryck för båda hänvisningarna. Bestämmelsen rör FI:s prövning av en ansökan.',
@@ -519,7 +534,7 @@ const commentNotes={
  'K2P1/2020:1213':'I '+noteLink('192','artikel 104a.1 c och d')+' gäller led c värderingsjusteringar. Led d förutsätter att utvärderingen enligt artikel 101.4 visar att bristande efterlevnad av metodkraven sannolikt leder till otillräckliga kapitalbaskrav.',
  'K5P2/2014:968':'Exemplen på åtgärder finns i '+noteLink('327','artikel 101.1 tredje meningen')+' i kapitaltäckningsdirektivet. För särskilt kapitalbaskrav vid brister i en tillåten metod, se även 2 kap. 1 § andra stycket 2 och tredje stycket i lydelsen enligt SFS 2020:1213 samt '+noteLink('192','artikel 104a.1, särskilt led d')+' i direktivets senare lydelse.',
  'K5P3/2014:968':'Prop. 2013/14:228 s. 277 hänvisar till artikel 164 i tillsynsförordningen, som gäller förlust vid fallissemang. För intern riskklassificering (IRK) finns reglerna om åtgärdsplan och oväsentlig effekt i '+noteLink('compare146','artikel 146, leden a och b')+'. Se även '+noteLink('328','artikel 101.4 första meningen')+' i kapitaltäckningsdirektivet.',
- 'K5P4/2014:968':'I 5 kap. 4 § andra meningen används ”eller”. I '+noteLink('329','artikel 101.4 tredje meningen')+' används ”och, i tillämpliga fall”. Jämför även alternativen i 5 kap. 3 §. Här görs ingen bedömning av skillnadens rättsliga betydelse.',
+ 'K5P4/2014:968':'I 5 kap. 4 § andra meningen används ”eller”. I '+noteLink('329','artikel 101.4 tredje meningen')+' används ”och, i tillämpliga fall”. För internmetoden för kreditrisk, jämför alternativen i 5 kap. 3 § och '+noteLink('compare146','artikel 146 a och b i tillsynsförordningen')+'. Artikel 146 reglerar institutets skyldigheter. Andra meningen i 4 § gäller när tillståndet ska återkallas eller begränsas. Skillnaden får betydelse om bara ett av de två negativa villkoren är uppfyllt.',
  'K5P5/2014:968':'Bestämmelsen avser interna marknadsriskmodeller. Både lagtexten och '+noteLink('330','artikel 101.3')+' anger att myndigheten kan vidta lämpliga åtgärder för att säkerställa en snabb förbättring som alternativ till återkallelse.',
  'K5P6/2014:968':'I '+noteLink('331','artikel 78.4')+' används ”ska” i samband med tillsynsmyndighetens jämförelse av interna metoder. I 5 kap. 6 § används ”får”. Skilj utredningen av avvikelser från förutsättningarna för korrigerande åtgärder.',
  'K8P1a/2026:1072':branchNote,

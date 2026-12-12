@@ -1,8 +1,10 @@
 # Granskningsstatus för tillsynslagsläsaren
 
-Uppdaterad 12 december 2026 efter körning 16. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 16](KORNING-16.md)
+Uppdaterad 12 december 2026 efter körning 17. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 17](KORNING-17.md)
 
 ## Slutsats
+
+Körning 17 återställde s. 747 och 755 i tabellen i prop. 2025/26:253 och s. 369 i promemorian. Bland annat finns nu artikel 48e.1 vid 5 b kap. 4 och 5 §§. Övriga fynd och avgränsningar redovisas i [rapporten](KORNING-17.md). Samtliga 296 laglydelser är oförändrade.
 
 Körning 16 gäller kapitalbaskraven för tredjelandsfilialer i 5 b kap. 4 och 5 §§. De svenska miljardbeloppen är korrekt återgivna från SFS. I artikel 48e.1 anges beloppen i miljoner. Jämförelsen i läsaren omfattar nu även hur direktivet återges i propositionen.
 
@@ -40,8 +42,9 @@ Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lyd
 | 14 | Ö11a, redaktionella åtgärder i 2, 5 och 8 kap. | Kompletterade markeringar, källanmärkningar och artikel 18 i värdepappersbolagsdirektivet. | [Körning 14](KORNING-14.md) |
 | 15 | EU-genomförandet i 1 a och 5 a kap., 64 lydelser | Kompletterade hänvisningar, snävare markeringar och källanmärkningar. | [Körning 15](KORNING-15.md) |
 | 16 | 5 b kap. 4 och 5 §§ | Verifierade minimibelopp, källanmärkningar och markeringar i artikel 48e.1. | [Körning 16](KORNING-16.md) |
+| 17 | Förarbeten och tabellbilagor | Återställda tabellsidor, 45 nya artikel–paragrafpar, sju källanmärkningar vid paragrafer och en kontrollista. | [Körning 17](KORNING-17.md) |
 
-Efter körning 16 innehåller indexet 124 källor, 296 lydelser, 1 589 passager, 6 030 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
+Efter körning 17 innehåller indexet 124 källor, 296 lydelser, 1 617 passager, 6 140 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
 
 ## Tidigare rättelser i PR 1–6
 
@@ -73,11 +76,11 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 | Ö4 | Hemställan och framställan bakom A09, A14 och A16 återges i propositionerna. | Hämta originalen om ett ärende kräver det. |
 | Ö5 | Åtgärdad. Överordnade rubriker visas vid 42 paragrafer i 1 a kap. | Kontrollera rubrikhierarkin vid framtida ändringar. |
 | Ö6 | Åtgärdad. Lagrådets allmänna synpunkter 2014 finns i förarbetsförteckningen. | Lägg till nya lagövergripande uttalanden vid behov. |
-| Ö7 | Åtgärdad. Samtliga 91 par i den rättade kontrollistan omfattas. Totalt 312 klickbara hänvisningar på 297 rader i sex propositionstabeller. | Håll isär tabellkopplingar och uttalanden i löptext. |
+| Ö7 | Körning 17 återställde två saknade propositionssidor. 340 klickbara hänvisningar på 325 rader i sex propositionstabeller. | Kontrollera sidtäckning och innehåll även vid tillägg. |
 | Ö8 | Åtgärdad för numrerade artikelhänvisningar i läsarens utdrag. Antalen inkluderar upprepningar mellan korta och långa utdrag. | Vid nya utdrag behöver rättsakt, lydelse och markering kontrolleras. |
 | Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Granska och för in nya ändringar manuellt. |
 | Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Kontrollera dem om tabellerna ska användas för andra lagar. |
-| Ö11 | Körning 11 omfattade 678 hänvisningar. Ö11a följdes upp med riktade åtgärder i körning 14. I körning 15 granskades 1 a och 5 a kap. | En fullständig materiell bedömning av varje påstående i alla förarbeten återstår om det krävs. |
+| Ö11 | Körning 17 omfattar 904 förarbetsposter. 130 avgränsade iakttagelser har förts in i [kontrollistan](kallkontroll-17.csv). | Oberoende granskning av 5 kap. 4 § och bedömning av alla enskilda påståenden återstår. |
 
 ## Förbehåll om granskningen
 

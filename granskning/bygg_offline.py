@@ -1,7 +1,7 @@
 """Bygg offline.html av index.html och de filer som sidan laddar.
 
 Körs efter ändringar i index.html, style.css, data.js, law-citations-data.js,
-law-citations.js eller app.js samt vid ändringar av reservkopior i sfs/:
+law-citations.js, app.js, utredningar.js eller underlag.dat samt vid ändringar av reservkopior i sfs/:
 
     python granskning/bygg_offline.py
     python granskning/bygg_offline.py --kontrollera   # avvikelse ger felkod 1
@@ -30,6 +30,12 @@ def build():
 
     def script(m):
         body = read(m[1])
+        if m[1] == "utredningar.js":
+            marker = "const embeddedStudies = null;"
+            if body.count(marker) != 1:
+                raise SystemExit("Platsen för krypterade dokument saknas.")
+            encrypted = base64.b64encode((ROOT / "underlag.dat").read_bytes()).decode("ascii")
+            body = body.replace(marker, "const embeddedStudies = " + json.dumps(encrypted) + ";")
         if m[1] == "app.js":
             if LINK not in body:
                 raise SystemExit("Länken till offlinefilen saknas i app.js.")

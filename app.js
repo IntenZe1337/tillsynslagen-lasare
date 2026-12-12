@@ -300,6 +300,12 @@ let reasonPanelSerial=0;
 // Passages shared by different views must retain the same editorial choice of act and date.
 // Match the entire UTF-16 text first, then check the literal citation before using its offsets.
 const prepReg=window.TILLSYN_PREP_REGULATIONS;
+// Editorial cross-reference. The proposition itself still links to CRR 164.
+const irkComparison={code:'CRR',source:'Redaktionell källanmärkning',label:'artikel 146',
+ items:[{id:'20130628/146',scope:'leden a och b',marks:[[1,0,3]]}]};
+function regulationRef(key){
+ return key==='compare146'?irkComparison:prepReg?.refs[key];
+}
 function regulationLinks(text){
  if(!prepReg||!text)return [];
  let hash=2166136261;
@@ -354,7 +360,8 @@ function regulationMeta(ref,item){
 }
 function regulationPreview(ref){
  return {citation:ref.code+' · '+ref.label,meta:regulationMeta(ref,ref.items[0]),
-  notes:ref.note?'<p class="eu-note">'+e(ref.note)+'</p>':'',
+  notes:ref===prepReg.refs.reg51?editorialNote('Propositionen hänvisar till artikel 164. För IRK, jämför artikel 146 i den redaktionella källanmärkningen till 5 kap. 3 §.'):
+        ref.note?'<p class="eu-note">'+e(ref.note)+'</p>':'',
   // A range can comprise 295 articles. Only render the selected one.
   options:ref.items.map(item=>({label:'Artikel '+item.id.split('/')[1],get html(){return regulationArticle(ref,item);}}))};
 }
@@ -417,12 +424,12 @@ function reasonPreview(x,commentUrl){
  const full=data.prep_material[x.prop+'/'+x.sec];
  const limit=x.excerpt?.length;
  const more=x.excerptTruncated&&limit&&full?.text?.startsWith(x.excerpt)&&
-  regulationLinks(full.text).some(([lo])=>lo>=limit);
- const continuation=more?'<details class="reason-related"><summary>Fortsätt läsa utdraget med fler förordningshänvisningar</summary>'+
+  (full.eu?.some(([lo])=>lo>=limit)||regulationLinks(full.text).some(([lo])=>lo>=limit));
+ const continuation=more?'<details class="reason-related"><summary>Fortsätt läsa utdraget med fler EU-hänvisningar</summary>'+
   '<p class="notice">'+prepSource(full)+'</p>'+linkedReasonText(full.text,full.eu,limit)+'</details>':'';
  const excerpt=chunks?'<p class="notice">'+e(x.excerptKind+(x.excerptPage&&x.excerptPage!==x.page?' · från s. '+x.excerptPage:''))+'</p><blockquote>'+chunks+continuation+(x.excerptTruncated&&!more?'<p class="notice">[Utdraget fortsätter i propositionen.]</p>':'')+'</blockquote>':'';
  const guide=x.children?.length&&!excerpt?'<p class="notice">Det här är ett huvudavsnitt med flera underavsnitt. Öppna propositionen för att läsa dem i sitt sammanhang.</p>':'';
- return '<section class="reason-section"><p class="reason-label">'+title+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+'</section>';
+ return '<section class="reason-section"><p class="reason-label">'+title+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+editorialNote(sectionNotes[x.prop+'/'+x.sec])+'</section>';
 }
 const sourcePreviewLabels={comment:'Författningskommentar',council:'Lagrådets yttrande',bill:'Lagförslag'};
 function sourcePreview(x,commentUrl){
@@ -469,12 +476,53 @@ function supplementalPropLinks(s){
    return rows.length?'<div class="prop-context"><strong>'+titles[kind]+'</strong>'+rows.map(prepEntry).join('')+'</div>':'';
   }).join('');
 }
+// Notes are rendered outside the reproduced text. Key them by source edition,
+// so a later comment or a renumbered provision cannot inherit a note by mistake.
+function editorialNote(content){
+ return content?'<div class="editorial-note" role="note"><strong>Redaktionell källanmärkning</strong>'+content+'</div>':'';
+}
+function noteLink(key,label){
+ const reg=regulationRef(key), item=reg?.items[0]||data.directive_previews[key].items[0];
+ const url=reg?regulationUrl(reg,item):data.directive_articles[item.id].url;
+ return '<a class="eu-cite" data-eu-ref="'+e(key)+'" href="'+e(url)+'" aria-haspopup="dialog">'+e(label)+'</a>';
+}
+const branchNote='I prop. 2025/26:253 s. 210 och 229 beskrivs återkallelse som ett krav. Läs '+noteLink('r330','artikel 48d.2 f')+' tillsammans med inledningen till punkt 2. Kapitaltäckningsdirektivet anger att myndigheten får återkalla tillståndet på denna grund. När Finansinspektionen ska återkalla tillståndet följer av 1 a kap. 59 § tillsynslagen. Se även 8 kap. 1 a § om andra ingripanden.';
+const commentNotes={
+ 'K2P1/2020:1213':'I '+noteLink('192','artikel 104a.1 c och d')+' gäller led c värderingsjusteringar. Led d förutsätter att utvärderingen enligt artikel 101.4 visar att bristande efterlevnad av metodkraven sannolikt leder till otillräckliga kapitalbaskrav.',
+ 'K5P2/2014:968':'Exemplen på åtgärder finns i '+noteLink('327','artikel 101.1 tredje meningen')+' i kapitaltäckningsdirektivet. För särskilt kapitalbaskrav vid brister i en tillåten metod, se även 2 kap. 1 § andra stycket 2 och tredje stycket i lydelsen enligt SFS 2020:1213 samt '+noteLink('192','artikel 104a.1, särskilt led d')+' i direktivets senare lydelse.',
+ 'K5P3/2014:968':'Prop. 2013/14:228 s. 277 hänvisar till artikel 164 i tillsynsförordningen, som gäller förlust vid fallissemang. För intern riskklassificering (IRK) finns reglerna om åtgärdsplan och oväsentlig effekt i '+noteLink('compare146','artikel 146, leden a och b')+'. Se även '+noteLink('328','artikel 101.4 första meningen')+' i kapitaltäckningsdirektivet.',
+ 'K5P4/2014:968':'I 5 kap. 4 § andra meningen används ”eller”. I '+noteLink('329','artikel 101.4 tredje meningen')+' används ”och, i tillämpliga fall”. Jämför även alternativen i 5 kap. 3 §. Här görs ingen bedömning av skillnadens rättsliga betydelse.',
+ 'K5P5/2014:968':'Bestämmelsen avser interna marknadsriskmodeller. Både lagtexten och '+noteLink('330','artikel 101.3')+' anger att myndigheten kan vidta lämpliga åtgärder för att säkerställa en snabb förbättring som alternativ till återkallelse.',
+ 'K5P6/2014:968':'I '+noteLink('331','artikel 78.4')+' används ”ska” i samband med tillsynsmyndighetens jämförelse av interna metoder. I 5 kap. 6 § används ”får”. Skilj utredningen av avvikelser från förutsättningarna för korrigerande åtgärder.',
+ 'K8P1a/2026:1072':branchNote,
+ 'K8P4/2021:481':noteLink('493','Artikel 53.1')+' gäller holdingföretag med blandad verksamhet. För åtgärder mot värdepappersinriktade holdingföretag, se särskilt '+noteLink('494','artikel 54')+' i värdepappersbolagsdirektivet.'
+};
+const sectionNotes={
+ '2013/14:228/9.8':'På s. 205 hänvisar propositionen till '+noteLink('r145','artikel 85.5 i direktiv 2006/48/EG')+'. Punkt 5 gäller återgång från egna skattningar av förlust vid fallissemang och konverteringsfaktorer. Återgång från internmetoden till schablonmetoden behandlas i punkt 4.',
+ '2020/21:36/13.2':'I '+noteLink('r447','artikel 21a.7')+' anges att holdingföretaget ska ansöka om godkännande om villkoren för undantag inte längre är uppfyllda. Återkallelse av undantaget är regeringens beskrivning av hur situationen bör hanteras. För samordnarens samtycke, se '+noteLink('r450','artikel 21a.9')+' tillsammans med punkt 8.',
+ '2025/26:253/8.5':branchNote,
+ '2025/26:253/8.10.3':branchNote
+};
+// The 2021 changes concern the institutions covered. Keep the substantive
+// note visible above collapsed older material, with its own source attribution.
+function commentNote(s,v,withCopy){
+ const id=commentSourceKeys.get(s);
+ if(withCopy&&v.commentSfs==='2021:481'&&(id==='K2P1'||/^K5P[2-6]$/.test(id))){
+  if(s.sfs!==v.commentSfs)return '';
+  const sourceSfs=id==='K2P1'?'2020:1213':'2014:968';
+  const src=data.legacy_comments[id].find(x=>x.sfs===sourceSfs);
+  if(!src)return '';
+  return editorialNote(commentNotes[id+'/'+src.sfs]+' '+orig(src.url,'Prop. '+src.prop+', '+page(src)));
+ }
+ return editorialNote(commentNotes[id+'/'+s.sfs]);
+}
 function commentBody(s,i,k,v,withCopy=true){
  return '<div class="source-meta">'+orig(s.url,'Prop. '+s.prop+', '+page(s))+
   ' · '+(s.sfs===v.sfs?'SFS '+e(s.sfs):'Tidigare lydelse (SFS '+e(s.sfs)+')')+
   (s.label?' · '+e(s.label):'')+
   (withCopy?' <button data-act="cite" data-id="'+k+'" data-index="'+i+'">Kopiera hänvisning</button>':'')+
-  '</div><div class="legal preserve">'+linkedComment(s)+'</div>'+supplementalPropLinks(s);
+  '</div><div class="legal preserve">'+linkedComment(s)+'</div>'+
+  commentNote(s,v,withCopy)+supplementalPropLinks(s);
 }
 function commentsHtml(r,v,withCopy=true){
  const items=getComments(r,v);
@@ -502,13 +550,15 @@ function prepSource(x){
  const pageInfo=x.page?'s. '+x.page+(x.end>x.page?'–'+x.end:''):'';
  return orig(x.url,x.source+(pageInfo?' · '+pageInfo:''));
 }
+const notesByPassage=new Map(Object.entries(sectionNotes).map(([id,note])=>[data.prep_material[id],note]));
 function prepEntry(x){
  const title=x.kind==='later'?'<span class="prop-type">Uttalande i senare proposition</span> '+e(x.heading):
   e(prepKind[x.kind]?prepKind[x.kind]+' · ':'')+regulationText(x.heading||x.source);
  const body='<div class="prep-entry-body"><p class="source-meta">'+prepSource(x)+'</p>'+
   (x.note?'<p class="notice">'+e(x.note)+'</p>':'')+
   (x.text?(x.summary?'<p class="prep-summary"><span>Sammanfattning: </span>'+e(x.text)+'</p>':
-    '<blockquote class="legal">'+linkedReasonText(x.text,x.eu)+'</blockquote>'):'')+'</div>';
+    '<blockquote class="legal">'+linkedReasonText(x.text,x.eu)+'</blockquote>'):'')+
+  editorialNote(notesByPassage.get(x))+'</div>';
  return '<details class="prep-entry"><summary>'+title+'</summary>'+body+'</details>';
 }
 function propositionHtml(r,v){
@@ -837,7 +887,7 @@ function showEU(anchor,pin=false){
  }
  const ref=data.directive_previews[anchor.dataset.euRef];
  const row=tablePreviews.get(anchor.dataset.euRef);
- const regulation=prepReg?.refs[anchor.dataset.euRef];
+ const regulation=regulationRef(anchor.dataset.euRef);
  let preview=regulation?regulationPreview(regulation):row?tablePreview(row):null;
  if(anchor.dataset.lawCite){
   const [kind,...bits]=JSON.parse(anchor.dataset.lawCite);

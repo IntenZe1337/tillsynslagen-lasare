@@ -227,3 +227,7 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 #eu-peek .reg-table tr:first-child{background:var(--wash);font-weight:600}
 #eu-peek .reg-formula{max-width:100%;height:auto;vertical-align:middle;background:white}
 #eu-peek .eu-meta{overflow-wrap:anywhere}
+
+.editorial-note{display:block;background:var(--wash);color:var(--ink);border-inline-start:3px solid var(--green);padding:.7rem .95rem;margin:.9rem 0;font:normal .94rem/1.53 system-ui,sans-serif;overflow-wrap:anywhere;white-space:normal}
+.editorial-note strong{display:block;color:var(--green);font-size:.84rem;margin-bottom:.24rem}
+.eu-scroll .editorial-note{font-size:.86rem;margin:.3rem 0 .65rem}

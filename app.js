@@ -384,11 +384,15 @@ function linkedRange(text,lo,hi,refs){
 function linkedReasonText(text,eu,from=0){
  const refs=euLinks(text,eu);
  let start=from,html='';
- for(const part of text.slice(from).split(/(\n{2,})/)){
-  const end=start+part.length;
-  if(part&&!part.startsWith('\n'))html+='<p>'+linkedRange(text,start,end,refs.filter(([lo,hi])=>lo>=start&&hi<=end))+'</p>';
-  start=end;
+ // A page break in the PDF may fall inside a single reference.
+ const paragraph=end=>end>start?'<p>'+linkedRange(text,start,end,refs.filter(([lo,hi])=>lo>=start&&hi<=end))+'</p>':'';
+ for(const gap of text.slice(from).matchAll(/\n{2,}/g)){
+  const end=from+gap.index;
+  if(refs.some(([lo,hi])=>lo<end&&hi>end))continue;
+  html+=paragraph(end);
+  start=end+gap[0].length;
  }
+ html+=paragraph(text.length);
  return html;
 }
 function linkedComment(s){
@@ -487,7 +491,24 @@ function noteLink(key,label){
  return '<a class="eu-cite" data-eu-ref="'+e(key)+'" href="'+e(url)+'" aria-haspopup="dialog">'+e(label)+'</a>';
 }
 const branchNote='I prop. 2025/26:253 s. 210 och 229 beskrivs återkallelse som ett krav. Läs '+noteLink('r330','artikel 48d.2 f')+' tillsammans med inledningen till punkt 2. Kapitaltäckningsdirektivet anger att myndigheten får återkalla tillståndet på denna grund. När Finansinspektionen ska återkalla tillståndet följer av 1 a kap. 59 § tillsynslagen. Se även 8 kap. 1 a § om andra ingripanden.';
+const transferNote='Enligt '+noteLink('89','artikel 27f.1')+' ska varje berört företag lämna en skriftlig förhandsanmälan. I 21 § krävs en ansökan om tillstånd. Enligt prop. 2025/26:253 s. 372 ska tillstånd ha beviljats före överföringen. Pröva vardera parten för sig.';
+const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar för skriftlig bekräftelse av underrättelsen. I 24 § omfattar fristen även bekräftelse av kompletteringar. Det är ingen frist för tillståndsbeslutet.';
+const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
 const commentNotes={
+ 'K1aP1/2026:1072':'För godkännande av holdingföretag, se '+noteLink('45','artikel 21a.1')+' och '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=139','prop. 2025/26:253 avsnitt 5.5, s. 139')+'. Den hänvisning till avsnitt 5.3 som står i kommentaren avser ett annat ämne.',
+ 'K1aP10/2026:1072':noteLink('70','Artikel 27a.7')+' skiljer mellan företag i samma grupp enligt artikel 113.6 och företag i samma institutionella skyddssystem enligt artikel 113.7 i tillsynsförordningen. I 10 § används ett gemensamt uttryck för båda hänvisningarna. Bestämmelsen rör FI:s prövning av en ansökan.',
+ 'K1aP42/2026:1072':noteLink('131','Artikel 27i.8')+' räknar två arbetsdagar från avslutad bedömning. I 42 § räknas fristen för underrättelse från bedömningsperiodens utgång. Se kommentaren nedan om en bedömning som avslutas tidigare.',
+ 'K1aP58/2026:1072':'Enligt 58 § 5 ska hemlandsmyndigheten ha informerats om etableringen. I '+noteLink('167','artikel 48c.4 c')+' nämns uttryckligen även ansökan och de medföljande handlingarna.',
+ 'K1aP14/2026:1072':'Vid förlängning till högst 30 arbetsdagar avser '+noteLink('compare27a11','artikel 27a.11 a')+' den förvärvade enheten. I '+orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/','9 d § andra stycket 1 förordningen (2014:993)')+' anges förvärvarens hemvist. Pröva även den separata grunden om informationsutbyte.',
+ 'K1aP21/2026:1072':transferNote+' Trösklarna finns i '+noteLink('r269','artikel 27f.2 första stycket')+'. Se 22–23 §§ och '+orig('https://fi.se/contentassets/aaf7f1edb2a64aa5a8e1c3168fe95a66/fs2616.pdf#page=5','12 kap. 2 § FFFS 2014:12')+' om beräkningen.',
+ 'K1aP24/2026:1072':transferTime,
+ 'K1aP41/2026:1072':'Vid en inhemsk delning inom samma grupp gäller '+noteLink('129','artikel 27i.9')+' verkan av utebliven skriftlig invändning på yttrandet. Skilj FI:s yttrande enligt 40–42 §§ från det tillstånd som avses i 52 § vid gränsöverskridande delning.',
+ 'K1aP57/2026:1072':'Vid kundinitiativ, läs '+noteLink('rev21c2a','artikel 21c.2 första stycket a')+' tillsammans med '+noteLink('r305','andra stycket')+' och '+noteLink('152','punkt 3')+' om uppsökande verksamhet, marknadsföring och nära anknutna tjänster. För befintliga avtal, se '+noteLink('compare21c5','punkt 5')+' och punkt 3 i övergångsbestämmelserna till SFS 2026:1072.',
+ 'K1aP59/2026:1072':noteLink('181','Artikel 48d.1 b')+' nämner också huvudföretagets grupp och rimliga skäl för misstanke. Jämför andra styckets sannolikhetskrav och '+noteLink('182','direktivets krav på underrättelse utan dröjsmål')+'. För led f i uppräkningen av möjliga återkallelsegrunder, se '+noteLink('r330','artikel 48d.2 f')+' och 8 kap. 1 a §.',
+ 'K5aP1/2021:481':noteLink('334','Artikel 37.1')+' anger också att myndigheten ska granska om metoder och förfaranden är väl utvecklade och uppdaterade. Modellkretsen avgränsas genom artikel 22 i värdepappersbolagsförordningen.',
+ 'K5aP2/2021:481':noteLink('335','Artikel 37.1 tredje meningen')+' talar om risktäckning och nämner högre multiplikationsfaktorer och kapitaltillägg som exempel. I 2 § används uttrycket ”identifiera risker”. För särskilt kapitalbaskrav vid modellbrister, se även 2 a kap. 1 § första stycket 4 och '+noteLink('219','artikel 40.1 d')+'.',
+ 'K5aP4/2021:481':planNote,
+ 'K5aP5/2021:481':noteLink('340','Artikel 37.2')+' kräver både upprepade överskridanden och en indikation på otillräcklig precision. Alternativet till återkallelse förutsätter åtgärder för snabb förbättring inom en bestämd tidsram.',
  'K2P1/2020:1213':'I '+noteLink('192','artikel 104a.1 c och d')+' gäller led c värderingsjusteringar. Led d förutsätter att utvärderingen enligt artikel 101.4 visar att bristande efterlevnad av metodkraven sannolikt leder till otillräckliga kapitalbaskrav.',
  'K5P2/2014:968':'Exemplen på åtgärder finns i '+noteLink('327','artikel 101.1 tredje meningen')+' i kapitaltäckningsdirektivet. För särskilt kapitalbaskrav vid brister i en tillåten metod, se även 2 kap. 1 § andra stycket 2 och tredje stycket i lydelsen enligt SFS 2020:1213 samt '+noteLink('192','artikel 104a.1, särskilt led d')+' i direktivets senare lydelse.',
  'K5P3/2014:968':'Prop. 2013/14:228 s. 277 hänvisar till artikel 164 i tillsynsförordningen, som gäller förlust vid fallissemang. För intern riskklassificering (IRK) finns reglerna om åtgärdsplan och oväsentlig effekt i '+noteLink('compare146','artikel 146, leden a och b')+'. Se även '+noteLink('328','artikel 101.4 första meningen')+' i kapitaltäckningsdirektivet.',
@@ -498,6 +519,10 @@ const commentNotes={
  'K8P4/2021:481':noteLink('493','Artikel 53.1')+' gäller holdingföretag med blandad verksamhet. För åtgärder mot värdepappersinriktade holdingföretag, se särskilt '+noteLink('494','artikel 54')+' i värdepappersbolagsdirektivet.'
 };
 const sectionNotes={
+ '2025/26:253/7.4.1':'Hänvisningen till artiklarna 119.2 och 160 b avser '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02017L1132-20200101','det kodifierade bolagsrättsliga direktivet (EU) 2017/1132')+'.',
+ '2025/26:253/8.4':'Hänvisningen till artikel 15 avser '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32014L0049','direktiv 2014/49/EU om insättningsgarantisystem')+'.',
+ '2025/26:253/7.3':'I avsnittet hänförs tioprocentsgränsen till punkt 1. Den står i '+noteLink('r269','artikel 27f.2 första stycket')+' och avser tillgångar eller skulder var för sig. '+transferTime,
+ '2025/26:253/8.3':'Undantagen för kundens eget initiativ, kreditinstitut och företag i samma grupp finns i artikel 21c.2 första stycket '+noteLink('rev21c2a','a')+', '+noteLink('r302','b')+' och '+noteLink('rev21c2c','c')+'.',
  '2013/14:228/9.8':'På s. 205 hänvisar propositionen till '+noteLink('r145','artikel 85.5 i direktiv 2006/48/EG')+'. Punkt 5 gäller återgång från egna skattningar av förlust vid fallissemang och konverteringsfaktorer. Återgång från internmetoden till schablonmetoden behandlas i punkt 4.',
  '2020/21:36/13.2':'I '+noteLink('r447','artikel 21a.7')+' anges att holdingföretaget ska ansöka om godkännande om villkoren för undantag inte längre är uppfyllda. Återkallelse av undantaget är regeringens beskrivning av hur situationen bör hanteras. För samordnarens samtycke, se '+noteLink('r450','artikel 21a.9')+' tillsammans med punkt 8.',
  '2025/26:253/8.5':branchNote,

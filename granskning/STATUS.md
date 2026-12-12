@@ -1,8 +1,10 @@
 # Granskningsstatus för tillsynslagsläsaren
 
-Uppdaterad 12 december 2026 efter körning 14. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 14](KORNING-14.md)
+Uppdaterad 12 december 2026 efter körning 15. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 15](KORNING-15.md)
 
 ## Slutsats
+
+Körning 15 omfattar 1 a och 5 a kap. Två saknade direktivhänvisningar har lagts till. Läsaren har fått mer precisa markeringar och källanmärkningar om bland annat beslutsfrister och modellkrav. Lagtext och förarbetsutdrag är oförändrade.
 
 Körning 14 kompletterar EU-markeringarna och lägger till redaktionella källanmärkningar i 2, 5 och 8 kap. Lagtext och befintliga förarbetsutdrag är oförändrade.
 
@@ -34,8 +36,9 @@ Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lyd
 | 12 | Ö5–Ö7, webb- och offlineversion, granskningsindex och register | Fyra överordnade rubriker, Lagrådets allmänna synpunkter och samtliga 91 efterfrågade par av direktivhänvisning och paragraf. | [Körning 12](KORNING-12.md) |
 | 13 | Ö8, förordningshänvisningar i förarbetena | 182 hänvisningar till CRR och 97 till IFR, med 449 historiska artikeltexter. | [Körning 13](KORNING-13.md) |
 | 14 | Ö11a, redaktionella åtgärder i 2, 5 och 8 kap. | Kompletterade markeringar, källanmärkningar och artikel 18 i värdepappersbolagsdirektivet. | [Körning 14](KORNING-14.md) |
+| 15 | EU-genomförandet i 1 a och 5 a kap., 64 lydelser | Kompletterade hänvisningar, snävare markeringar och källanmärkningar. | [Körning 15](KORNING-15.md) |
 
-Efter körning 14 innehåller indexet 124 källor, 296 lydelser, 1 589 passager, 6 028 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
+Efter körning 15 innehåller indexet 124 källor, 296 lydelser, 1 589 passager, 6 030 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
 
 ## Tidigare rättelser i PR 1–6
 
@@ -71,7 +74,7 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 | Ö8 | Åtgärdad för numrerade artikelhänvisningar i läsarens utdrag. Antalen inkluderar upprepningar mellan korta och långa utdrag. | Vid nya utdrag behöver rättsakt, lydelse och markering kontrolleras. |
 | Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Granska och för in nya ändringar manuellt. |
 | Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Kontrollera dem om tabellerna ska användas för andra lagar. |
-| Ö11 | Körning 11 omfattade 678 hänvisningar. Ö11a följdes upp med riktade åtgärder i körning 14. | En fullständig materiell bedömning av varje påstående i alla förarbeten återstår om det krävs. |
+| Ö11 | Körning 11 omfattade 678 hänvisningar. Ö11a följdes upp med riktade åtgärder i körning 14. I körning 15 granskades 1 a och 5 a kap. | En fullständig materiell bedömning av varje påstående i alla förarbeten återstår om det krävs. |
 
 ## Förbehåll om granskningen
 
@@ -84,4 +87,4 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 
 - Körning 1–10 utfördes av Claude och körning 11–13 av ChatGPT. Tidigare rapporter och rådata finns i ägarens privata granskningsmapp. Rapporten för körning 11 skrevs innan PR 8 publicerades.
 - [Körning 12](KORNING-12.md) innehåller metod, källor och avgränsningar. [Kontrollistan](tabellpar-6c.json) bygger på de 90 posterna från körning 6c och tillägget från 6d.
-- [Granskningsanvisningarna](README.md) beskriver hur man bygger indexet, jämför versioner, kör testerna och kontrollerar registret. [Körning 14](KORNING-14.md) omfattar 34 automatiska tester.
+- [Granskningsanvisningarna](README.md) beskriver hur man bygger indexet, jämför versioner, kör testerna och kontrollerar registret. [Körning 15](KORNING-15.md) omfattar 39 automatiska tester.

@@ -1,8 +1,12 @@
-# Granskningsstatus för tillsynslagsläsaren
+# Granskningsstatus för Tillsynslagen
 
-Uppdaterad 12 december 2026 efter körning 18. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 18](KORNING-18.md)
+Uppdaterad 12 december 2026 efter körning 19. [Öppna Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 19](KORNING-19.md)
 
 ## Slutsats
+
+**Körning 19, P6.4.** I 1 och 1 a kap. har 104 versionsposter och 288 förarbetsposter granskats. Slutet av [1 kap. 2 § i 2022 års lydelse](https://intenze1337.github.io/tillsynslagen-lasare/?lydelse=2026-06-30#K1P2) har återställts efter en missad sidbrytning. Tio länkmål och kopplingarna vid artikel 27i.2 är rättade. Den tidigare bedömningen att all lagtext var fullständig behöver alltså korrigeras. [Rapport](KORNING-19.md) och [protokoll](sakprovning-19.csv) skiljer textkontroll, hänvisningar och sakprövning. Finansmarknadsrätt är ett privat projekt. Finansinspektionen är inte avsändare.
+
+**Fortsatt prövning.** Se särskilt [1 a kap. 1 §](https://intenze1337.github.io/tillsynslagen-lasare/#K1aP1~comment) om utebliven ansökan och ledningsförbud samt 2, 3, 11, 14–16, 42, 44 och 58–59 §§. Nästa etapp är P6.5 om 3, 4 och 7 kap. Behåll 5 kap. 4 § och 8 kap. 2 a § som öppna frågor.
 
 Körning 18 omfattar 52 lydelser i 2, 5 och 8 kap. Felhänvisningar i kommentarerna till 2 kap. 1 c och 1 e §§ har fått direkta jämförelser med rätt bestämmelser. [Rapporten](KORNING-18.md) och [protokollet](sakprovning-18.csv) skiljer förtydliganden från avvikelser och öppna tolkningsfrågor. Läs särskilt om 5 kap. 4 § och 8 kap. 2 a §. Lagtext och förarbetsutdrag är oförändrade.
 
@@ -46,8 +50,9 @@ Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lyd
 | 16 | 5 b kap. 4 och 5 §§ | Verifierade minimibelopp, källanmärkningar och markeringar i artikel 48e.1. | [Körning 16](KORNING-16.md) |
 | 17 | Förarbeten och tabellbilagor | Återställda tabellsidor, 45 nya artikel–paragrafpar, sju källanmärkningar vid paragrafer och en kontrollista. | [Körning 17](KORNING-17.md) |
 | 18 | P6.1–P6.3, 2, 5 och 8 kap. | 173 förarbetsposter och 191 protokollrader. Anmärkningar i webb- och offlineversionen. | [Körning 18](KORNING-18.md) |
+| 19 | P6.4, 1 och 1 a kap. | 619 kontrollrader. Återställd lagtext, rättade länkar och tabellkopplingar, fördjupade källanmärkningar. | [Körning 19](KORNING-19.md) |
 
-Efter körning 18 innehåller indexet 124 källor, 296 lydelser, 1 617 passager, 6 140 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
+Efter körning 19 innehåller indexet 124 källor, 296 lydelser, 1 617 passager, 6 144 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
 
 ## Tidigare rättelser i PR 1–6
 
@@ -73,17 +78,17 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 
 | Nr | Bedömning den 12 december 2026 | Kvar att göra |
 |---|---|---|
-| Ö1 | Alla 88 förekomster har en reservlänk. Sex SFS-tryck finns som PDF och SFS 2014:969 som text. | Åtkomst till originalservern från andra nät är fortfarande osäker. |
+| Ö1 | Alla 88 förekomster har en reservlänk. Sex SFS-tryck finns som PDF och SFS 2014:969 som text. | Körning 19 kunde inte nå de sex PDF-originalen via originalservern. Riksdagens text för 2014:969 gick att nå. Behåll reserverna. |
 | Ö2 | Samtliga 678 ställen jämfördes i körning 11. De motsvarade 317 olika förhandsvisningar. Upprepningar granskades tillsammans. | Ingen ny stickprovskörning planerad. Se även Ö11. |
 | Ö3 | Remissvar från sex äldre remisser är bara delvis tillgängliga. | Begär vid behov ut svaren från Finansdepartementet. |
 | Ö4 | Hemställan och framställan bakom A09, A14 och A16 återges i propositionerna. | Hämta originalen om ett ärende kräver det. |
 | Ö5 | Åtgärdad. Överordnade rubriker visas vid 42 paragrafer i 1 a kap. | Kontrollera rubrikhierarkin vid framtida ändringar. |
 | Ö6 | Åtgärdad. Lagrådets allmänna synpunkter 2014 finns i förarbetsförteckningen. | Lägg till nya lagövergripande uttalanden vid behov. |
-| Ö7 | Körning 17 återställde två saknade propositionssidor. 340 klickbara hänvisningar på 325 rader i sex propositionstabeller. | Kontrollera sidtäckning och innehåll även vid tillägg. |
+| Ö7 | Körning 17 återställde två saknade propositionssidor. 340 klickbara hänvisningar på 325 rader i sex propositionstabeller. | Körning 19 rättade mål vid artikel 27i.2. Kontrollera även varje uppräknad paragraf i cellen. |
 | Ö8 | Åtgärdad för numrerade artikelhänvisningar i läsarens utdrag. Antalen inkluderar upprepningar mellan korta och långa utdrag. | Vid nya utdrag behöver rättsakt, lydelse och markering kontrolleras. |
-| Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Granska och för in nya ändringar manuellt. |
-| Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Kontrollera dem om tabellerna ska användas för andra lagar. |
-| Ö11 | Körning 17 omfattar 904 förarbetsposter. 130 avgränsade iakttagelser har förts in i [kontrollistan](kallkontroll-17.csv). | Körning 18 fördjupar 2, 5 och 8 kap. [Se avgränsningar](KORNING-18.md). Oberoende granskning av 5 kap. 4 § och fullständig prövning av återstående påståenden kvarstår. |
+| Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Registerkontrollen i körning 19 gav 18 matchande poster t.o.m. 2026:1081. Bevakning och baslinje är oförändrade. |
+| Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Körning 19 omfattar tillsynslagens del av blandade rader. Övriga lagar kvarstår. |
+| Ö11 | Körning 17 omfattar 904 förarbetsposter. 130 avgränsade iakttagelser har förts in i [kontrollistan](kallkontroll-17.csv). | [Körning 18](KORNING-18.md) och [19](KORNING-19.md) omfattar 2, 5 och 8 respektive 1 och 1 a kap. Fortsätt med P6.5. Oberoende granskning kvarstår, särskilt av 5 kap. 4 § och 8 kap. 2 a och 2 c §§. |
 
 ## Förbehåll om granskningen
 

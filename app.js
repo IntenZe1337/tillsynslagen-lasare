@@ -185,13 +185,19 @@ tableData.tabeller.forEach((t,ti)=>(t.rader||[]).forEach((x,ri)=>{
 // Keep the original table cell intact in both views. The draft's numbering
 // is assessed against its own proposal, not against the later SFS alone.
 function tableSourceNote(t,x){
+ if(t.dokument==='prop. 2020/21:173'&&x.artikel==='12'){
+  return editorialNote('Artikel 12 gäller hemlandstillsyn. I 1 kap. 6 § står en upplysning om betalningsinstitut. För FI:s behörighet, jämför 1 kap. 4 § och '+orig(tablePage(t,263),'kommentaren på s. 263')+'.','deviation');
+ }
+ if(t.dokument==='prop. 2020/21:173'&&x.artikel==='3.1.21'){
+  return editorialNote('Artikel 3.1.21 avser värdepappersinriktade holdingföretag. Definitionen av värdepappersföretag finns i '+noteLink('17','artikel 3.1.19')+'. Jämför '+orig(tablePage(t,262),'s. 262')+'.','clarify');
+ }
  if(t.dokument==='prop. 2025/26:253'&&x.artikel==='3.1.29a'){
   return editorialNote('Tabellen hänvisar till 8 kap. 2 c § vid definitionen av fristående institut i unionen. Sambandet med sanktionsavgiften i den paragrafen är oklart. För lämplighetsprövningen av personer som avses i 3 kap. 11 §, jämför 8 kap. 2 d §.','question');
  }
  if(!['91a.1','91a.2','91a.4'].includes(x.artikel)||!x.svenska_bestammelser?.includes('1 a kap. 2 § 3 a'))return '';
  const draft=t.dokument==='promemoria EU:s bankpaket (Fi2025/01199)';
  if(!draft&&t.dokument!=='prop. 2025/26:253')return '';
- return editorialNote('Tabellen anger 3 a. Artikel '+e(x.artikel)+' gäller nyckelpersoner. I '+orig(tablePage(t,draft?74:363),draft?'promemorians lagförslag, s. 74':'propositionens författningskommentar, s. 363')+' finns nyckelpersonerna i 1 a kap. 2 § 3 b.'+(x.artikel==='91a.4'?' Artikel 91a.4 avser uppdatering och utlämnande av uppgifter om lämplighet.':''));
+ return editorialNote('Tabellen anger 3 a. Artikel '+e(x.artikel)+' gäller nyckelpersoner. I '+orig(tablePage(t,draft?74:363),draft?'promemorians lagförslag, s. 74':'propositionens författningskommentar, s. 363')+' finns nyckelpersonerna i 1 a kap. 2 § 3 b.'+(x.artikel==='91a.4'?' Artikel 91a.4 avser uppdatering och utlämnande av uppgifter om lämplighet.':''),'deviation');
 }
 function tableArticleHtml(x){
  const title=tableArticle(x),keys=tableLinkKeys.get(x);
@@ -446,12 +452,12 @@ function reasonPreview(x,commentUrl){
  const full=data.prep_material[x.prop+'/'+x.sec];
  const limit=x.excerpt?.length;
  const more=x.excerptTruncated&&limit&&full?.text?.startsWith(x.excerpt)&&
-  (full.eu?.some(([lo])=>lo>=limit)||regulationLinks(full.text).some(([lo])=>lo>=limit));
- const continuation=more?'<details class="reason-related"><summary>Fortsätt läsa utdraget med fler EU-hänvisningar</summary>'+
+  (x.prop+'/'+x.sec===decisionSection||full.eu?.some(([lo])=>lo>=limit)||regulationLinks(full.text).some(([lo])=>lo>=limit));
+ const continuation=more?'<details class="reason-related"><summary>Fortsätt läsa utdraget'+(x.prop+'/'+x.sec===decisionSection?' med regeringens svar':' med fler EU-hänvisningar')+'</summary>'+
   '<p class="notice">'+prepSource(full)+'</p>'+linkedReasonText(full.text,full.eu,limit)+'</details>':'';
  const excerpt=chunks?'<p class="notice">'+e(x.excerptKind+(x.excerptPage&&x.excerptPage!==x.page?' · från s. '+x.excerptPage:''))+'</p><blockquote>'+chunks+continuation+(x.excerptTruncated&&!more?'<p class="notice">[Utdraget fortsätter i propositionen.]</p>':'')+'</blockquote>':'';
  const guide=x.children?.length&&!excerpt?'<p class="notice">Det här är ett huvudavsnitt med flera underavsnitt. Öppna propositionen för att läsa dem i sitt sammanhang.</p>':'';
- return '<section class="reason-section"><p class="reason-label">'+title+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+editorialNote(sectionNotes[x.prop+'/'+x.sec],x.prop+'/'+x.sec===needSection?'clarify':null)+'</section>';
+ return '<section class="reason-section"><p class="reason-label">'+title+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+editorialNote(sectionNotes[x.prop+'/'+x.sec],sectionLevels[x.prop+'/'+x.sec])+'</section>';
 }
 const sourcePreviewLabels={comment:'Författningskommentar',council:'Lagrådets yttrande',bill:'Lagförslag'};
 function sourcePreview(x,commentUrl){
@@ -519,6 +525,9 @@ const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar
 const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
 // These comparisons are editorial, independent of the proposition's own links.
 for(const [key,citation,id,index] of [
+ ['holdingOwners','Artikel 21a.3 c','C26/21a',20],
+ ['holdingDuty','Artikel 66.1 f','C26/66',6],
+ ['holdingBan','Artikel 66.2 c iv','C26/66',23],
  ['floor8','Artikel 104a.8','C26/104a',-1],
  ['floorGuidance','Artikel 104b.4a','C26/104b',6],
  ['tradingDesk','Artikel 101.3','C26/101',2]
@@ -526,7 +535,26 @@ for(const [key,citation,id,index] of [
  data.directive_previews[key]={citation,editorial:true,items:[{id,scope:'Redaktionell jämförelse',extract:[data.directive_articles[id].lines.at(index)]}]};
 }
 const floorRule=orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/','9 § andra stycket förordningen (2014:993)');
+// The comparison always uses the specified historical edition, even in the timeline.
+function compareEdition(id,sfs){
+ const v=lookup.get(id).versions.find(x=>x.sfs===sfs);
+ return '<details class="review-more"><summary>Jämför med '+e(label(lookup.get(id)))+' · SFS '+e(sfs)+'</summary>'+framedLaw(v)+'</details>';
+}
+function bankPage(n){
+ return orig(data.comment_reason_sections['2025/26:253/5.3'].url.split('#')[0]+'#page='+n,'prop. 2025/26:253 s. '+n);
+}
+const definitionNote='I 1 kap. 2 § första stycket 4 a står artikel 4.1.26 i värdepappersbolagsdirektivet. Artikel 4 gäller behöriga myndigheter. Definitionen av holdingföretag med blandad verksamhet finns i '+noteLink('9','artikel 3.1.26')+'. Se även '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=643','prop. 2020/21:173 s. 643')+'.';
 const reviewLevels={
+ 'K1P1/2026:1081':'clarify','K1P2/2021:481':'deviation','K1P2/2022:193':'deviation','K1P2/2026:1072':'deviation',
+ 'K1P3a/2021:481':'deviation','K1P10/2020:1213':'deviation',
+ 'K1aP1/2026:1072':'deviation','K1aP2/2026:1072':'deviation','K1aP3/2026:1072':'question',
+ 'K1aP4/2026:1072':'clarify','K1aP5/2026:1072':'deviation','K1aP10/2026:1072':'question',
+ 'K1aP11/2026:1072':'deviation','K1aP14/2026:1072':'question','K1aP15/2026:1072':'question',
+ 'K1aP16/2026:1072':'question','K1aP19/2026:1072':'deviation','K1aP21/2026:1072':'clarify',
+ 'K1aP22/2026:1072':'clarify','K1aP24/2026:1072':'clarify','K1aP26/2026:1072':'deviation',
+ 'K1aP27/2026:1072':'deviation','K1aP33/2026:1072':'deviation','K1aP38/2026:1072':'deviation',
+ 'K1aP41/2026:1072':'clarify','K1aP42/2026:1072':'question','K1aP44/2026:1072':'deviation',
+ 'K1aP56/2026:1072':'clarify','K1aP57/2026:1072':'clarify','K1aP58/2026:1072':'question','K1aP59/2026:1072':'question',
  'K2P1/2020:1213':'clarify','K2P2/2021:481':'clarify','K2P3/2021:481':'clarify','K2P1b/2020:1213':'clarify',
  'K2P1c/2021:481':'deviation','K2P1e/2021:481':'deviation',
  'K5P1/2014:968':'clarify','K5P2/2014:968':'clarify','K5P3/2014:968':'deviation',
@@ -541,6 +569,26 @@ function parallelLaw(id){
  return '<details class="review-more"><summary>Jämför med '+e(label(lookup.get(id)))+'</summary>'+framedLaw(v)+orig(src.url,'Prop. '+src.prop+', '+page(src))+'</details>';
 }
 const commentNotes={
+ 'K1P1/2026:1081':'Den 10 januari 2030 ska 1 § få lydelsen enligt SFS 2026:1081. Den ersätter den planerade lydelsen i SFS 2026:637. I både denna paragraf och den som gäller från den 1 juli 2026 står direktiv (EU) 2024/1619 i andra stycket. Jämför '+orig('https://data.riksdagen.se/fil/9E9B7F91-6497-497A-9A51-305BD74E78C0#page=4','bet. 2025/26:FiU41 punkt 28')+'.',
+ 'K1P2/2021:481':definitionNote+' I samma kommentar hänförs både gruppnivå och undergruppsnivå till punkt 10. Undergruppsnivå står i punkt 11 i denna lydelse.',
+ 'K1P2/2022:193':definitionNote,
+ 'K1P2/2026:1072':definitionNote,
+ 'K1P3a/2021:481':'Kommentaren på s. 262 nämner portföljförvaltning. I '+orig('https://data.riksdagen.se/dokument/sfs-2007-528.html#K2P1','2 kap. 1 § lagen om värdepappersmarknaden')+' avser punkt 3 handel för egen räkning och punkt 6 garantigivning och placering med fast åtagande. Portföljförvaltning står i punkt 4. Se även '+noteLink('19','artikel 5.1–5.3 i värdepappersbolagsdirektivet')+'. På s. 263 anges punkt 6 för systemrisk. Definitionen stod i 1 kap. 2 § första stycket 12 år 2021 och finns i punkt 13 från den 1 juli 2026.',
+ 'K1P10/2020:1213':'Kommentaren hänvisar till avsnitt 7.6 om gränsöverskridande fall. Tidsfristerna behandlas i '+orig('https://data.riksdagen.se/dokument/H80336.pdf#page=86','prop. 2020/21:36 avsnitt 7.5 s. 86–87')+'. För undantag gällde sex månader även vid avslag. Jämför 1 a kap. 4 § från den 1 juli 2026.',
+ 'K1aP3/2026:1072':'FI ska medge undantag från godkännande om villkoren i första stycket är uppfyllda. Undantag från konsolidering kräver en egen prövning och får medges om alla ytterligare villkor är uppfyllda. Punkterna 3 och 4 i andra stycket gäller finansiella respektive övriga skulder. Jämför kommentarens ”andra exponeringar” med '+noteLink('61','artikel 21a.4a c')+'. En exponering utan samband med ägandet behöver inte vara en skuld till ett annat företag.',
+ 'K1aP4/2026:1072':'Redan tidigare gällde en sexmånadersfrist för undantag. Det nya är att även avslag på en sådan ansökan omfattas av fyramånadersfristen. Vid ofullständig ansökan räknas den från fullständig ansökan, med en yttersta gräns på sex månader från den ursprungliga ansökan. Se '+noteLink('62','artikel 21a.10')+'.',
+ 'K1aP5/2026:1072':'I 5 § anges vem som fattar det gemensamma beslutet. Tvåmånadersfristen står i 6 § och räknas från mottagandet av bedömningen. Den gäller även gemensamma beslut om undantag från konsolidering. I 4 § nämns endast godkännande och undantag från godkännande. Jämför '+noteLink('63','artikel 21a.8')+' och '+noteLink('62','21a.10')+'.',
+ 'K1aP11/2026:1072':'Enligt tredje stycket ska myndigheterna få 30 arbetsdagar för synpunkter. Även '+bankPage(177)+' anger arbetsdagar när direktivet beskrivs. I '+noteLink('74','artikel 27b.3 andra stycket')+' står 30 dagar från den ursprungliga begäran för ett negativt yttrande. Yttrandet ska beaktas och får utgöra en rimlig grund för invändning. Tidsfristerna avser alltså delvis olika saker. Vid fusion och delning anges 30 arbetsdagar i '+noteLink('r297','artikel 27j.3')+'.',
+ 'K1aP15/2026:1072':'Vid samtidig ägarprövning gäller den senare slutdagen. Vid samtidig holdingprövning säger andra stycket att perioden ska löpa till dess beslut meddelats. I '+noteLink('80','artikel 27a.12')+' anges att perioden ska suspenderas. Jämför '+noteLink('81','artikel 21a.2')+'. Hur kvarvarande arbetsdagar ska räknas kan avgöra när ett tillstånd ska anses beviljat enligt 14 §.',
+ 'K1aP16/2026:1072':'Enbart utebliven ansökan uppfyller inte ordalydelsens krav på ett förvärv i strid med ett beslut. I '+noteLink('83','artikel 27e')+' skiljs de båda fallen åt. Vid förvärv trots invändning kräver direktivet att rösträtt inte får utövas eller att röster ogiltigförklaras. Hur stort utrymme ”får” lämnar FI behöver bedömas i det ljuset.',
+ 'K1aP19/2026:1072':'Kommentaren hänvisar först till 17 §. Tvåmånadersfristen står i 18 §. Enligt 19 § tredje stycket får ärendet inte hänskjutas efter fristens utgång eller efter ett gemensamt beslut. Jämför '+noteLink('87','artikel 27c.3 andra stycket')+' om uteblivet beslut inom två månader och EBA:s egen frist.',
+ 'K1aP22/2026:1072':'Kommentaren talar om en underrättelse. I 21 § krävs en skriftlig ansökan om tillstånd. Kontrollera också att det är ett moderholdingföretag som avses i 22 § innan den konsoliderade situationen används.',
+ 'K1aP26/2026:1072':'I kommentaren på s. 375 hänförs kombination till 29 § andra stycket. Det stycket gäller underrättelse till Bolagsverket. Tilläggsansökan vid kombination regleras i 27 § andra stycket. Följ uppräkningen i 26 § tredje stycket vid fusion med helägt dotterbolag.',
+ 'K1aP27/2026:1072':'Kommentaren nämner ett tredje stycke och anger det övertagande företaget som sökande. Paragrafen har två stycken. Vid kombination är det företagen som ska ansöka för det övertagande företaget om detta ska ha hemvist i Sverige.',
+ 'K1aP33/2026:1072':'På s. 380 står ”får” och i beskrivningen av punkt 5 hänvisas till 32 §. Lagtexten anger ”ska” och hänvisar till 30 § första stycket 1, 3 eller 4. Punkt 4 i 30 § är formulerad som en fråga om misstanke. Se också hur regeringen bedömer risken för penningtvätt i '+bankPage(197)+'.',
+ 'K1aP38/2026:1072':'På s. 382 står ”fusion” i meningen om 24 kap. aktiebolagslagen. Här behandlas inhemsk delning. Skilj underrättelsen till FI från ansökan hos Bolagsverket och från tillstånd hos FI enligt 47 § vid gränsöverskridande delning.',
+ 'K1aP44/2026:1072':'I kommentaren står ”får” och ”40 § första stycket”. Lagtexten anger ”ska” och hänvisar i 1 c till 40 § andra stycket 1, 4 eller 5. Läs även punkt 2, som binds till punkt 1 med ”och”, samt andra och tredje styckena.',
+ 'K1aP56/2026:1072':'Ikraftträdandet är den 11 januari 2027. Redan från den 1 juli 2026 ska 56–59 §§ tillämpas på ansökningar som ges in från den dagen och avser tid från den 11 januari 2027. Tillståndsplikten omfattar avtal ingångna efter den 10 juli 2026 som avser nya förpliktelser. Se '+orig('https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1072.pdf#page=25','övergångsbestämmelserna 1–3')+'.',
  'K8P2b/2026:1072':'I första stycket prövas den enskildes lämplighet och i andra stycket styrelsen som helhet. Enligt kommentaren riktas beslutet enligt första stycket till företaget. Håll isär följden för uppdraget där och det tidsbegränsade förbudet i 2 c § tredje stycket.',
  'K2P2/2021:481':'Äldre förarbeten hänvisar till dåvarande 3 §. Sedan SFS 2017:705 finns likviditetskravet i 2 §. När ett särskilt krav behövs för att täcka befintliga eller möjliga likviditetsrisker ska FI besluta om det. Följderna av att ett beslutat krav inte uppfylls behandlas i 3 §.',
  'K2P3/2021:481':'Första stycket gäller överträdelse av ett beslutat särskilt kapitalbas- eller likviditetskrav. En avvikelse från en underrättelse enligt 1 c § räcker inte för detta. När kapitalbaskraven är uppfyllda men en buffert brister, pröva i stället förutsättningarna i andra stycket.',
@@ -563,8 +611,8 @@ const commentNotes={
  'K1aP1/2026:1072':'För godkännande av holdingföretag, se '+noteLink('45','artikel 21a.1')+' och '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=139','prop. 2025/26:253 avsnitt 5.5, s. 139')+'. Den hänvisning till avsnitt 5.3 som står i kommentaren avser ett annat ämne.',
  'K1aP10/2026:1072':noteLink('70','Artikel 27a.7')+' skiljer mellan företag i samma grupp enligt artikel 113.6 och företag i samma institutionella skyddssystem enligt artikel 113.7 i tillsynsförordningen. I 10 § används ett gemensamt uttryck för båda hänvisningarna. Bestämmelsen rör FI:s prövning av en ansökan.',
  'K1aP42/2026:1072':noteLink('131','Artikel 27i.8')+' räknar två arbetsdagar från avslutad bedömning. I 42 § räknas fristen för underrättelse från bedömningsperiodens utgång. Se kommentaren nedan om en bedömning som avslutas tidigare.',
- 'K1aP58/2026:1072':'Enligt 58 § 5 ska hemlandsmyndigheten ha informerats om etableringen. I '+noteLink('167','artikel 48c.4 c')+' nämns uttryckligen även ansökan och de medföljande handlingarna.',
- 'K1aP14/2026:1072':'Vid förlängning till högst 30 arbetsdagar avser '+noteLink('compare27a11','artikel 27a.11 a')+' den förvärvade enheten. I '+orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/','9 d § andra stycket 1 förordningen (2014:993)')+' anges förvärvarens hemvist. Pröva även den separata grunden om informationsutbyte.',
+ 'K1aP58/2026:1072':'Enligt 58 § 5 ska hemlandsmyndigheten ha informerats om etableringen. I '+noteLink('167','artikel 48c.4 c')+' nämns uttryckligen även ansökan och de medföljande handlingarna. Punkt 3 talar om filialer i samma grupp. I '+noteLink('165','artikel 48c.4 d')+' anges samma huvudföretag och dessutom ett undantag för kundinitierade kontakter. Skilj den gränsöverskridande verksamheten från undantagen från tillståndsplikt i 57 §.',
+ 'K1aP14/2026:1072':'Lagtexten knyter starten till bekräftelsen av ansökan. I '+noteLink('79','artikel 27a.6')+' anges även mottagandet av samtliga handlingar. Kontrollera 9 a–9 e §§ i förordningen nedan. Vid förlängning till högst 30 arbetsdagar avser '+noteLink('compare27a11','artikel 27a.11 a')+' den förvärvade enheten. I '+orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/','9 d § andra stycket 1 förordningen (2014:993)')+' anges förvärvarens hemvist. Pröva även den separata grunden om informationsutbyte.',
  'K1aP21/2026:1072':transferNote+' Trösklarna finns i '+noteLink('r269','artikel 27f.2 första stycket')+'. Se 22–23 §§ och '+orig('https://fi.se/contentassets/aaf7f1edb2a64aa5a8e1c3168fe95a66/fs2616.pdf#page=5','12 kap. 2 § FFFS 2014:12')+' om beräkningen.',
  'K1aP24/2026:1072':transferTime,
  'K1aP41/2026:1072':'Vid en inhemsk delning inom samma grupp gäller '+noteLink('129','artikel 27i.9')+' verkan av utebliven skriftlig invändning på yttrandet. Skilj FI:s yttrande enligt 40–42 §§ från det tillstånd som avses i 52 § vid gränsöverskridande delning.',
@@ -583,8 +631,18 @@ const commentNotes={
  'K8P1a/2026:1072':'Från den 11 januari 2027 ska FI förelägga filialen enligt första stycket om förutsättningarna är uppfyllda. Andra stycket ger FI möjlighet att ingripa därutöver. Sanktionsavgift för filialen eller en vd förutsätter någon av grunderna i punkt 2. '+branchNote,
  'K8P4/2021:481':noteLink('493','Artikel 53.1')+' gäller holdingföretag med blandad verksamhet. För åtgärder mot värdepappersinriktade holdingföretag, se särskilt '+noteLink('494','artikel 54')+' i värdepappersbolagsdirektivet. Förseningsavgiften är högst 100 000 kr. Betalningstiden enligt 5 § och femårsfristen enligt 8 § räknas från laga kraft. För betalning kan beslutet ange en längre tid än 30 dagar.'
 };
+const holdingBan='På '+bankPage(256)+' anser regeringen att FI kan besluta om tillfälligt ledningsförbud vid utebliven ansökan. I 8 kap. 2 c § tredje stycket knyts förbudet till punkt 2 i den äldre lydelsen och till punkt 2 eller 3 från den 1 juli 2026. Utebliven ansökan hör till punkt 1. Stödet för just ledningsförbud behöver därför utredas. Jämför '+noteLink('holdingDuty','artikel 66.1 f')+' och '+noteLink('holdingBan','66.2 c iv')+'.';
 const needSection='2020/21:36/11.2.2';
+const decisionSection='2025/26:253/7.2.2';
+const sectionLevels={
+ [needSection]:'clarify','2025/26:253/5.3':'deviation',[decisionSection]:'clarify','2025/26:253/7.4.3':'deviation',
+ '2025/26:253/7.3':'deviation','2025/26:253/7.4.1':'clarify','2025/26:253/8.3':'clarify',
+ '2025/26:253/8.4':'clarify','2025/26:253/8.5':'deviation','2025/26:253/8.10.3':'deviation'
+};
 const sectionNotes={
+ '2025/26:253/5.3':'Avsnittet gäller rapportering och kvalitetsbedömning. Hänvisningen hit i kommentarerna till 1 a kap. 1–7 §§ leder därmed fel. Se avsnitt 5.5 om holdingföretag i '+bankPage(138)+'.',
+ [decisionSection]:'Lagrådets fråga besvaras på '+bankPage(176)+'. Regeringen utgår från att ett positivt fiktivt beslut dokumenteras och överlämnar frågan om vem som får överklaga till rättstillämpningen. För kravet på att ta med andra myndigheters synpunkter i beslutet, se '+noteLink('r248','artikel 27c.4')+' i stället för punkt 2 som anges på s. 175.',
+ '2025/26:253/7.4.3':'På '+bankPage(197)+' hänförs den gemensamma bedömningsmetoden till '+noteLink('rev27k197','artikel 27k.3')+'. Den punkten gäller förfaranden, formulär och mallar. Uppdraget om bedömningsmetoden finns i '+noteLink('r240','artikel 27b.7 b')+'.',
  '2020/21:36/11.2.2':'Ett extra krav på behov föreslogs av två remissinstanser. Regeringen avvisar det i nästa mening på '+orig('https://data.riksdagen.se/dokument/H80336.pdf#page=110','s. 110')+'. Bedöm varje grund i 2 kap. 1 § för sig och beakta även 1 e §.',
  '2025/26:253/8.7':'På s. 214 anges 10 respektive 5 miljarder euro även i beskrivningen av direktivet. De fasta minimibeloppen i '+noteLink('r349','artikel 48e.1 a')+' och '+noteLink('r350','48e.1 b')+' är 10 respektive 5 miljoner euro. I 5 b kap. 4 och 5 §§ står det miljarder.',
  '2025/26:253/7.4.1':'Hänvisningen till artiklarna 119.2 och 160 b avser '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02017L1132-20200101','det kodifierade bolagsrättsliga direktivet (EU) 2017/1132')+'.',
@@ -603,7 +661,26 @@ function reviewNote(key,source=''){
  if(!text)return '';
  if(key==='K2P1c/2021:481')text+=parallelLaw('K2aP3');
  if(key==='K2P1e/2021:481')text+=parallelLaw('K2aP2');
- return editorialNote(text+source,reviewLevels[key]);
+ const compare={
+  'K1P3a/2021:481':['K1P2','2021:481'],
+  'K1aP4/2026:1072':['K1P10','2020:1213'],
+  'K1aP5/2026:1072':['K1aP6','2026:1072'],
+  'K1aP19/2026:1072':['K1aP18','2026:1072'],
+  'K1aP26/2026:1072':['K1aP27','2026:1072'],
+  'K1aP33/2026:1072':['K1aP30','2026:1072'],
+  'K1aP44/2026:1072':['K1aP40','2026:1072']
+ }[key];
+ let extra='';
+ if(key==='K1aP1/2026:1072'){
+  extra=editorialNote('Vid utebliven ansökan hänvisar 8 kap. 2 c § första stycket 1 uttryckligen till 1 §. Sanktionsavgift kan komma i fråga. Skyldigheten att ingripa enligt 8 kap. 2 a § hänvisar däremot bara till 2 och 3 §§. Räcker enbart utebliven ansökan för de åtgärderna? '+holdingBan+compareEdition('K8P2a','2026:1072')+compareEdition('K8P2c','2026:1072'),'question');
+ }
+ if(key==='K1aP2/2026:1072'){
+  extra=editorialNote('I den äldre punkt 4 stod ”när holdingföretaget har”. I punkt 5 står nu ”holdingföretaget har”. Är innehav av ett sådant dotterföretag ett självständigt krav eller gäller prövningen i a–c bara när företaget har ett sådant dotterföretag? Jämför '+noteLink('holdingOwners','artikel 21a.3 c')+'.'+compareEdition('K1P8','2022:193'),'question');
+ }
+ if(key==='K1aP44/2026:1072'){
+  extra=editorialNote('Punkt 1 inleds med ”det inte … framgår” och led c innehåller ännu ett ”inte”. Det är oklart hur detta ska läsas tillsammans med frågan om penningtvätt och finansiering av terrorism i 40 § andra stycket 5. Domstolen får vid behov begära att FI kompletterar yttrandet.','question');
+ }
+ return editorialNote(text+source+(compare?compareEdition(...compare):''),reviewLevels[key])+extra;
 }
 function capitalComparison(id,sfs){
  if(sfs!=='2021:481')return '';
@@ -659,7 +736,7 @@ function prepSource(x){
  const pageInfo=x.page?'s. '+x.page+(x.end>x.page?'–'+x.end:''):'';
  return orig(x.url,x.source+(pageInfo?' · '+pageInfo:''));
 }
-const notesByPassage=new Map(Object.entries(sectionNotes).map(([id,note])=>[data.prep_material[id],note]));
+const notesByPassage=new Map(Object.entries(sectionNotes).map(([id,note])=>[data.prep_material[id],[note,sectionLevels[id]]]));
 function prepEntry(x){
  const title=x.kind==='later'?'<span class="prop-type">Uttalande i senare proposition</span> '+e(x.heading):
   e(prepKind[x.kind]?prepKind[x.kind]+' · ':'')+regulationText(x.heading||x.source);
@@ -667,7 +744,8 @@ function prepEntry(x){
   (x.note?'<p class="notice">'+e(x.note)+'</p>':'')+
   (x.text?(x.summary?'<p class="prep-summary"><span>Sammanfattning: </span>'+e(x.text)+'</p>':
     '<blockquote class="legal">'+linkedReasonText(x.text,x.eu)+'</blockquote>'):'')+
-  editorialNote(notesByPassage.get(x),x===data.prep_material[needSection]?'clarify':null)+'</div>';
+  editorialNote(...(notesByPassage.get(x)||[]))+
+  (x.prop==='2025/26:253'&&x.sec==='11.6.2'&&x.page===256?editorialNote(holdingBan+compareEdition('K8P2c','2020:1213'),'question'):'')+'</div>';
  return '<details class="prep-entry"><summary>'+title+'</summary>'+body+'</details>';
 }
 function propositionHtml(r,v){

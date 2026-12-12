@@ -3,7 +3,7 @@ const data=window.TILLSYN, law=document.querySelector('#law'), dates=document.qu
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), e=esc;
 const commentLabel='Författningskommentar';
 const localVersions=new Map();
-const STORE='tillsyn-968-v1', TODAY='2026-12-04';
+const STORE='tillsyn-968-v1', TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 // Set to null to restore the saved theme and show the theme picker.
 const THEME_LOCK='christmas';
 let saved={}, theme='light', side=false, toast, searchValue='';
@@ -59,13 +59,18 @@ function exactCommentLaw(s,v){
  const options=commentLawVersions.get(key+'/'+s.sfs)||[];
  return options.length===1?options[0]:null;
 }
+function sourceNotice(v){
+ if(!['K5bP4','K5bP5'].includes(v.id)||v.sfs!=='2026:1072')return '';
+ const amount=v.id==='K5bP4'?'10':'5';
+ return '<p class="notice"><strong>Skillnad mellan källorna.</strong> I den svenska lagtexten står '+amount+' miljarder euro. I '+orig(data.directive_articles['C27/48e'].url,'artikel 48e.1 i kapitaltäckningsdirektivet')+' anges '+amount+' miljoner euro som fast minimibelopp. Kontrollera tillämplig lydelse inför en bedömning.</p>';
+}
 function framedLaw(v){
  if(!v)return '<p class="notice">Ingen exakt laglydelse kunde knytas till den här kommentaren.</p>';
  const provision=label(lookup.get(v.id));
  const date=v.change==='superseded'?'Antagen lydelse som aldrig trädde i kraft':period(v);
  return '<section class="law-frame" aria-label="Laglydelse · '+e(provision)+'">'+
   '<div class="law-frame-meta"><strong>Laglydelse</strong><span>'+e(provision)+' · '+orig(v.url,'SFS '+v.sfs)+'</span><span>'+e(date)+'</span></div>'+
-  '<div class="legal preserve">'+v.text.split('\n').map(l=>readText(l,v.from,v.id)).join('\n')+'</div></section>';
+  sourceNotice(v)+'<div class="legal preserve">'+v.text.split('\n').map(l=>readText(l,v.from,v.id)).join('\n')+'</div></section>';
 }
 // These links identify the acts themselves, not a presumed consolidated
 // version. Where the Swedish text names an amendment, it has its own link.
@@ -206,7 +211,7 @@ function articleHtml(r,open=false,transitionOpen=false){
  (v.change==='superseded'?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara'))+'</div></div>'+
  versionRail(r,v)+
  '<p class="metadata edition-source" aria-live="polite">'+orig(v.url,'SFS '+v.sfs)+(v.textUrl?' · '+orig(v.textUrl,'texten tryckt i SFS '+v.docSfs):'')+' · '+e(historical?period(v):statusText(v))+' · '+btn('link','Kopiera länk')+'</p>'+transitionHtml(r,transitionOpen)+tableRowsHtml(r,v)+
- '<div class="legal">'+displayLaw(v).split('\n').map(l=>'<p>'+readText(l,historical&&v.change!=='superseded'?d:'',v.id)+'</p>').join('')+'</div>'+
+ sourceNotice(v)+'<div class="legal">'+displayLaw(v).split('\n').map(l=>'<p>'+readText(l,historical&&v.change!=='superseded'?d:'',v.id)+'</p>').join('')+'</div>'+
  '<div class="prep" id="'+r.id+'-prep"'+(open?' data-open':'')+'><div class="prep-actions">'+
  '<button type="button" class="prep-toggle" data-act="toggle-comment" data-id="'+r.id+'" aria-expanded="'+open+'" aria-controls="'+r.id+'-materials">'+
  '<span class="prep-arrow" aria-hidden="true"></span>'+commentLabel+' m.m.'+
@@ -796,7 +801,7 @@ $('#settings').onclick=()=>{
  $('#toggleSide').onclick=()=>{side=!side;document.documentElement.dataset.side=String(side);save();toastText(side?'Sida vid sida på breda skärmar':'Kommentarer under lagtexten')};
 };
 const knownDates=Object.keys(data.dated_changes);
-dates.innerHTML='<option value="'+TODAY+'">4 december 2026 (grundvy)</option>'+
+dates.innerHTML='<option value="'+TODAY+'">'+e(formatDate(TODAY))+' (grundvy)</option>'+
  knownDates.filter(d=>d!==TODAY).reverse().map(d=>'<option value="'+d+'">'+e(formatDate(d)+' · '+data.dated_changes[d].join(', ')+(d>TODAY?' (kommande)':''))+'</option>').join('');
 const any=$('#any-date');any.min=knownDates[0];
 function selectDate(d){
@@ -830,3 +835,30 @@ function revealCatalogHash(){
 }
 window.addEventListener('hashchange',revealCatalogHash);
 revealCatalogHash();
+
+// Offlinefilen har inbäddade kopior. På webben används filer i sfs/.
+const embeddedPrints=null;
+const printUrls=new Map();
+function printUrl(file){
+ if(!embeddedPrints)return 'sfs/'+file;
+ if(!printUrls.has(file)){
+  const type=file.endsWith('.html')?'text/html;charset=utf-8':'application/pdf';
+  const bytes=Uint8Array.from(atob(embeddedPrints[file]),c=>c.charCodeAt(0));
+  printUrls.set(file,URL.createObjectURL(new Blob([bytes],{type})));
+ }
+ return printUrls.get(file);
+}
+function addPrintCopies(node){
+ if(node.nodeType!==1)return;
+ for(const a of node.matches('a')?[node]:node.querySelectorAll('a[href*="rkrattsdb.gov.se/SFSdoc/"]')){
+  const m=a.href.match(/^https:\/\/rkrattsdb\.gov\.se\/SFSdoc\/\d{2}\/(140968|140969|150189|150557|170705|171018|171151)\.PDF(#page=\d+)?$/i);
+  if(!m||a.nextElementSibling?.classList.contains('print-copy'))continue;
+  const text=m[1]==='140969',b=document.createElement('a');
+  b.href=printUrl(m[1]+(text?'.html':'.pdf'))+(text&&m[2]?'#p10':m[2]||'');
+  b.target='_blank';b.rel='noopener';b.className='print-copy';
+  b.textContent=text?'Textkopia':'PDF-kopia';b.style.marginInlineStart='.5em';
+  a.after(b);
+ }
+}
+addPrintCopies(document.body);
+new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(addPrintCopies))).observe(document.body,{subtree:true,childList:true});

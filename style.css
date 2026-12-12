@@ -219,3 +219,11 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
  .eu-head>div{min-width:0;overflow-wrap:anywhere}
  .eu-close{min-width:2.5rem;min-height:2.5rem}
 }
+
+/* EU-förordningarnas tabeller och formler i förarbetena. */
+#eu-peek .reg-table{max-width:100%;overflow-x:auto;margin:.5rem 0}
+#eu-peek .reg-table table{border-collapse:collapse;font:.86rem/1.35 system-ui,sans-serif}
+#eu-peek .reg-table td{border:1px solid var(--line);padding:.35rem;vertical-align:top}
+#eu-peek .reg-table tr:first-child{background:var(--wash);font-weight:600}
+#eu-peek .reg-formula{max-width:100%;height:auto;vertical-align:middle;background:white}
+#eu-peek .eu-meta{overflow-wrap:anywhere}

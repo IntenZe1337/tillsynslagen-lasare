@@ -1,10 +1,10 @@
 # Granskningsstatus för tillsynslagsläsaren
 
-Uppdaterad 12 december 2026 efter körning 12. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 12](KORNING-12.md)
+Uppdaterad 12 december 2026 efter körning 13. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 13](KORNING-13.md)
 
 ## Slutsats
 
-Etapp 1 är genomförd. Läsaren har två rubriknivåer där det behövs i 1 a kap., en gemensam plats för förarbeten på lagnivå och interaktiva direktivhänvisningar i propositionernas tabeller. Nästa större utvecklingspunkt är Ö8, förordningshänvisningar i förarbetena.
+Etapp 1 är genomförd. Läsaren har två rubriknivåer där det behövs i 1 a kap., en gemensam plats för förarbeten på lagnivå och interaktiva direktivhänvisningar i propositionernas tabeller. Även Ö8 är genomförd. Läsaren visar nu historiska artikeltexter från CRR och IFR i förarbetena, både på webben och offline.
 
 Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lydelser samt förarbetskopplingar i båda riktningarna. I körning 12 jämfördes lagtexter och giltighetstider med versionen efter PR 8. Ingen av dem ändrades. Granskningen är gjord med AI. Den som använder materialet i ett ärende behöver kontrollera tillämplig lydelse mot rättskällorna.
 
@@ -30,8 +30,9 @@ Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lyd
 | 10 | Överväganden utan paragrafkoppling, 35 utredningar i fulltext, 550 remissvar, 6 sambandspropositioner, 733 EU-ankare | Fyra saknade avsnitt och förarbeten till tre övergångsregler. Ett remissvar redovisades inte i propositionen. En sidhänvisning var fel. | PR 6 |
 | 11 | 100 hänvisningar i stickprov, sedan alla 678 i urvalsgruppen. Avgränsad kontroll av 5 kap. och äldre SFS-länkar. | Rätt historisk lydelse av artikel 104.2, kompletterade EU-hänvisningar och koppling till SOU 2013:65 vid 5 kap. 6 §. Reservkopior och datumstyrd grundvy. | [PR 8](https://github.com/IntenZe1337/tillsynslagen-lasare/pull/8) |
 | 12 | Ö5–Ö7, webb- och offlineversion, granskningsindex och register | Fyra överordnade rubriker, Lagrådets allmänna synpunkter och samtliga 91 efterfrågade par av direktivhänvisning och paragraf. | [Körning 12](KORNING-12.md) |
+| 13 | Ö8, förordningshänvisningar i förarbetena | 182 hänvisningar till CRR och 97 till IFR, med 449 historiska artikeltexter. | [Körning 13](KORNING-13.md) |
 
-Efter körning 12 innehåller indexet 124 källor, 296 lydelser, 1 588 passager, 6 023 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
+Efter körning 13 innehåller indexet 124 källor, 296 lydelser, 1 588 passager, 6 023 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
 
 ## Tidigare rättelser i PR 1–6
 
@@ -64,7 +65,7 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 | Ö5 | Åtgärdad. Överordnade rubriker visas vid 42 paragrafer i 1 a kap. | Kontrollera rubrikhierarkin vid framtida ändringar. |
 | Ö6 | Åtgärdad. Lagrådets allmänna synpunkter 2014 finns i förarbetsförteckningen. | Lägg till nya lagövergripande uttalanden vid behov. |
 | Ö7 | Åtgärdad. Samtliga 91 par i den rättade kontrollistan omfattas. Totalt 312 klickbara hänvisningar på 297 rader i sex propositionstabeller. | Håll isär tabellkopplingar och uttalanden i löptext. |
-| Ö8 | Återstår. Hänvisningar till tillsynsförordningen och värdepappersbolagsförordningen i förarbetstexten. | Pröva länkning med historiska lydelser och automatiska kontroller i etapp 2. |
+| Ö8 | Åtgärdad för numrerade artikelhänvisningar i läsarens utdrag. Antalen inkluderar upprepningar mellan korta och långa utdrag. | Vid nya utdrag behöver rättsakt, lydelse och markering kontrolleras. |
 | Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Granska och för in nya ändringar manuellt. |
 | Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Kontrollera dem om tabellerna ska användas för andra lagar. |
 | Ö11 | Kontrollen i körning 11 omfattade sammanhang och rätt lydelse i gruppen om 678 hänvisningar. | En fullständig materiell bedömning av varje påstående i alla förarbeten återstår om det krävs. |
@@ -78,6 +79,6 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 
 ## Underlag och uppföljning
 
-- Körning 1–10 utfördes av Claude och körning 11–12 av ChatGPT. Tidigare rapporter och rådata finns i ägarens privata granskningsmapp. Rapporten för körning 11 skrevs innan PR 8 publicerades.
+- Körning 1–10 utfördes av Claude och körning 11–13 av ChatGPT. Tidigare rapporter och rådata finns i ägarens privata granskningsmapp. Rapporten för körning 11 skrevs innan PR 8 publicerades.
 - [Körning 12](KORNING-12.md) innehåller metod, källor och avgränsningar. [Kontrollistan](tabellpar-6c.json) bygger på de 90 posterna från körning 6c och tillägget från 6d.
-- [Granskningsanvisningarna](README.md) beskriver hur man bygger indexet, jämför versioner, kör testerna och kontrollerar registret. Körning 12 omfattar 23 automatiska tester.
+- [Granskningsanvisningarna](README.md) beskriver hur man bygger indexet, jämför versioner, kör testerna och kontrollerar registret. [Körning 13](KORNING-13.md) omfattar 29 automatiska tester.

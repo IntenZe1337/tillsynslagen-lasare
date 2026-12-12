@@ -266,3 +266,10 @@ body:has(#studies[open]){overflow:hidden}
 .capital-note details{margin-top:.45rem}
 .capital-note summary{color:var(--green);cursor:pointer;font-size:.88rem;font-weight:600}
 .capital-note details p{margin:.5rem 0 0}
+.editorial-note.review-clarify{border-color:#21835f}
+.editorial-note.review-question{border-color:#cd870b}
+.editorial-note.review-deviation{border-color:#c44238}
+.editorial-note[class*="review-"]>strong{color:inherit}
+.review-more{margin:.8rem 0}
+.review-more>summary{cursor:pointer;font:600 .93rem/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.2em}
+.review-more .law-frame{font-style:normal}

@@ -525,6 +525,22 @@ const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar
 const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
 // These comparisons are editorial, independent of the proposition's own links.
 for(const [key,citation,id,index] of [
+ ['temporaryGroup','Artikel 21a.6 d','C26/21a',38],
+ ['participation','Artikel 108.4','C21/108',4],
+ ['protectionScheme','Artikel 91.4 b i','C26/91',47],
+ ['groupTiming','Artikel 111.7','C21/111',12],
+ ['groupChoice','Artikel 111.3 c','C21/111',7],
+ ['jointEffort','Artikel 113.1','C14/113',0],
+ ['liquidityOld','Artikel 113.2 b','C14/113',5],
+ ['referralOld','Artikel 113.3 första stycket','C14/113',8],
+ ['capitalGuidance','Artikel 113.2 första stycket c','C20/113',7],
+ ['jointReview','Artikel 113.4 andra stycket','C20/113',15],
+ ['groupInsurance','Artikel 120.2','C21/120',1],
+ ['groupNotification','Artikel 120.3','C21/120',2],
+ ['equivalence','Artikel 127.1 andra stycket','C21/127',1],
+ ['alternativeMethods','Artikel 127.3 första stycket','C14/127',4],
+ ['intermediateFirm','Artikel 21b.3 andra stycket','C20/21b',5],
+ ['intermediateDate','Artikel 21b.8','C20/21b',20],
  ['holdingOwners','Artikel 21a.3 c','C26/21a',20],
  ['holdingDuty','Artikel 66.1 f','C26/66',6],
  ['holdingBan','Artikel 66.2 c iv','C26/66',23],
@@ -545,6 +561,16 @@ function bankPage(n){
 }
 const definitionNote='I 1 kap. 2 § första stycket 4 a står artikel 4.1.26 i värdepappersbolagsdirektivet. Artikel 4 gäller behöriga myndigheter. Definitionen av holdingföretag med blandad verksamhet finns i '+noteLink('9','artikel 3.1.26')+'. Se även '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=643','prop. 2020/21:173 s. 643')+'.';
 const reviewLevels={
+ 'K3P6/2026:1072':'clarify',
+ 'K3P1/2020:1213':'deviation','K3P1/2021:481':'deviation','K3P1/2026:1072':'clarify',
+ 'K3P3/2021:481':'question','K3P4/2020:1213':'question','K3P4/2021:481':'question',
+ 'K3P8/2026:1072':'question','K3P10/2026:1072':'clarify','K3P11/2026:1072':'deviation',
+ 'K4P1/2021:481':'clarify','K4P3/2021:481':'clarify','K4P5/2014:968':'deviation',
+ 'K4P5/2018:1800':'deviation','K4P5/2020:1213':'deviation','K4P5/2021:481':'clarify',
+ 'K4P7/2014:968':'question','K4P9/2014:968':'question','K4P10/2014:968':'question','K4P11/2026:1072':'clarify',
+ 'K7P1/2014:968':'deviation','K7P1/2020:1213':'deviation','K7P2/2021:481':'question',
+ 'K7P3/2014:968':'deviation','K7P4/2020:1213':'clarify','K7P4/2021:481':'clarify',
+ 'K7P5/2020:1213':'clarify','K7P6/2020:1213':'question',
  'K1P1/2026:1081':'clarify','K1P2/2021:481':'deviation','K1P2/2022:193':'deviation','K1P2/2026:1072':'deviation',
  'K1P3a/2021:481':'deviation','K1P10/2020:1213':'deviation',
  'K1aP1/2026:1072':'deviation','K1aP2/2026:1072':'deviation','K1aP3/2026:1072':'question',
@@ -568,7 +594,38 @@ function parallelLaw(id){
  const src=data.legacy_comments[id].find(x=>x.sfs===v.sfs);
  return '<details class="review-more"><summary>Jämför med '+e(label(lookup.get(id)))+'</summary>'+framedLaw(v)+orig(src.url,'Prop. '+src.prop+', '+page(src))+'</details>';
 }
+const temporaryResponsibility='Hänvisningen i punkt 4 till 8 kap. 2 a § första stycket 2 c avsåg överföring av ägarintressen. Det tillfälliga ansvaret stod i led d redan 2020. Enligt '+orig('https://data.riksdagen.se/dokument/H80336.pdf#page=178','prop. 2020/21:36 s. 178')+' utser FI företaget. Enligt led d förelägger FI holdingföretaget att utse det. Hänvisningen rättades först den 1 juli 2026. Se '+bankPage(396)+'.';
+const controlsAbroad='För undantag krävs ansökan från ett ansvarigt företag och att företaget visar att införandet strider mot lagen i etableringslandet. Då ska FI besluta om undantag från andra stycket. '+noteLink('251','Artikel 109.3')+' anger moderinstitutet inom EU och ett tredjeland. Pröva särskilt om en annan sökande eller en etablering inom EES omfattas.';
+const thirdCountrySupervisor='Hänvisningen till 4 kap. 2–4 §§ missar huvudregeln i 1 § och tar med rapporten i 4 §. Den ändrades till 1–3 §§ den 26 juni 2021. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=197','prop. 2020/21:173 s. 197–198')+'. Den senare lydelsen visas för jämförelse.';
+const thresholdGroup='Minst två företag i den angivna kretsen inom EES krävs, varav minst ett i Sverige. Filialerna räknas med i tillgångsbeloppet, inte som ytterligare företag. Exakt 40 miljarder euro räcker. Fristen den 30 december 2023 gällde bara grupper som uppfyllde villkoren den 27 juni 2019. Se '+orig(data.transition_rules['2020:1213-3'].url,'övergångspunkt 3')+' och '+noteLink('intermediateDate','artikel 21b.8')+'.';
 const commentNotes={
+ 'K3P6/2026:1072':'Skilj tillsynen över lämplighet från FI:s möjligheter att ingripa. I 8 kap. 2 b § anges styrelseledamot och verkställande direktör. För nyckelpersoner måste även personkretsen i 3 kap. 11 § kontrolleras innan 8 kap. 2 d § tillämpas.',
+ 'K3P1/2020:1213':temporaryResponsibility,
+ 'K3P1/2021:481':temporaryResponsibility,
+ 'K3P1/2026:1072':'I punkt 3 är det holdingföretaget som har fått undantag från godkännande. Dotterföretaget måste också ha ansvaret enligt 1 a kap. 3 § första stycket 3. Undantag från konsolidering kräver en separat prövning. Punkt 4 gäller tillfälligt ansvar och kan även avse ett kreditinstitut. Jämför '+noteLink('temporaryGroup','artikel 21a.6 d')+'.',
+ 'K3P3/2021:481':'I punkt 1 står ”ägarintresse i ett dotterföretag”. I '+noteLink('participation','artikel 108.4')+' anges som alternativ ett ägarintresse i ett sådant företag. Pröva särskilt ett innehav i tredjeland som inte ger ett dotterföretagsförhållande. Skillnaden fanns redan före ändringen i punkt 2.',
+ 'K3P4/2020:1213':controlsAbroad,
+ 'K3P4/2021:481':controlsAbroad,
+ 'K3P8/2026:1072':'I '+noteLink('protectionScheme','artikel 91.4 b i')+' finns även en regel om uppdrag inom samma institutionella skyddssystem. Den nämns inte uttryckligen i 8 §. Kontrollera om uppdragen omfattas av gruppregeln eller regeln om kvalificerat innehav innan de räknas som ett.',
+ 'K3P10/2026:1072':'Här ska det godkända holdingföretaget självt agera. För åtgärder enligt andra stycket, jämför kravet på åtgärder i god tid i '+noteLink('269','artikel 91.1b')+' och '+noteLink('270','artikel 91a.3')+'. FI:s befogenheter enligt 8 kap. 2 d § gäller den snävare personkretsen i 11 §.',
+ 'K4P1/2021:481':'Vid flera företag under samma holdingföretag, läs punkt 4 tillsammans med punkt 5. Enligt '+noteLink('groupChoice','artikel 111.3 c')+' blir det största värdepappersföretaget avgörande först när gruppen saknar kreditinstitut. Kontrollera dessutom sammanräkningen i andra och tredje styckena mot '+noteLink('r476','artikel 111.5')+'.',
+ 'K4P3/2021:481':'Utgå från vilken myndighet som annars skulle ansvara. När FI lämnar över sitt ansvar gäller 2 §. Här kan FI i stället ta över. Hörandet ska föregå överenskommelsen. '+noteLink('groupTiming','Artikel 111.7')+' kräver underrättelse utan dröjsmål.',
+ 'K4P5/2014:968':'I den gemensamma kommentaren står ”nå en överenskommelse”. FI ska försöka nå en överenskommelse. Vid oenighet gäller 6–7 §§. Från den 1 augusti 2017 till den 31 augusti 2019 stod hänvisningen till 2 kap. 3 § kvar trots att likviditetsregeln flyttats till 2 §. Se '+noteLink('jointEffort','artikel 113.1')+' och '+noteLink('liquidityOld','113.2 b')+' i 2014 års lydelse.',
+ 'K4P5/2018:1800':'Kommentaren hänvisar till avsnitt 4 om uppgifter till brottsutredande myndigheter. Följdändringen förklaras sist i '+orig('https://data.riksdagen.se/dokument/H503291.pdf#page=39','avsnitt 5 på s. 39')+'. Där står prop. 2016/17:173. '+orig('https://data.riksdagen.se/dokument/H601FiU15.html','Finansutskottet, bet. 2018/19:FiU15 s. 7')+' anger 2016/17:162.',
+ 'K4P5/2020:1213':'Punkt 1 motsvarar i sak första meningen i tidigare första stycket. Andra meningen har flyttats till andra stycket. Kommentaren hänför båda till andra meningen. Bara likviditetsfristen förlängdes från en till fyra månader. Kapitalfristen var redan fyra månader.',
+ 'K4P5/2021:481':'Inom fyra månader från rapporten ska FI försöka komma överens. Skilj särskilt kapitalbaskrav från underrättelsen enligt 2 kap. 1 c §. För den senare, jämför '+noteLink('r560','artikel 113.1 c')+' och '+noteLink('capitalGuidance','113.2 första stycket c')+'. Vid oenighet, se 6–7 §§.',
+ 'K4P7/2014:968':'Före den 29 december 2020 angav 5 § en månad för likviditet. I 7 § står fyra månader för hänskjutande. Dåvarande '+noteLink('referralOld','artikel 113.3')+' nämner också enmånadsfristen. Skilj hänskjutande från samråd enligt 6 §. Uppskovet i tredje stycket avser uttryckligen beslut enligt första stycket.',
+ 'K4P9/2014:968':'Årlig omprövning är obligatorisk. Vid en särskild skriftlig begäran står det ”får” i 9 §. Jämför ”ska uppdateras” och de angivna beslutstyperna i '+noteLink('jointReview','artikel 113.4 andra stycket i lydelsen den 29 december 2020')+'. Vilket utrymme finns att avslå en fullständigt motiverad begäran?',
+ 'K4P10/2014:968':'Andra stycket anger samråd. '+noteLink('groupInsurance','Artikel 120.2')+' anger samförstånd med försäkringssektorns grupptillsynsmyndighet. Tredje stycket nämner bara beslut enligt första stycket. '+noteLink('groupNotification','Artikel 120.3')+' omfattar båda besluten. Kontrollera särskilt underrättelsen till Eiopa. Jämför '+orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/','7 § förordningen (2014:993)')+'. EU-jämförelsen avser den 29 december 2020.',
+ 'K4P11/2026:1072':'Som samordnande tillsynsmyndighet ska FI även övervaka ansökningsplikten i 1 a kap. 1 §. Vilket ingripande som är möjligt kräver en egen prövning. I 8 kap. 2 a § anges 2 eller 3 §. I 2 c § första stycket 1 anges även 1 §.',
+ 'K7P1/2014:968':thirdCountrySupervisor,
+ 'K7P1/2020:1213':thirdCountrySupervisor,
+ 'K7P2/2021:481':'Enligt kommentaren avses även utländska företag. I andra stycket anges vissa sökande inom EES. '+noteLink('equivalence','Artikel 127.1 andra stycket')+' nämner reglerade enheter och eget initiativ. Läs även första styckets kontrollskyldighet innan en begäran bedöms vara nödvändig.',
+ 'K7P3/2014:968':'Den gemensamma kommentaren nämner bara artikel 127.1 och 127.2. Följderna av bristande likvärdighet och alternativa tillsynsmetoder behandlas i '+noteLink('alternativeMethods','artikel 127.3')+'.',
+ 'K7P4/2020:1213':thresholdGroup,
+ 'K7P4/2021:481':thresholdGroup,
+ 'K7P5/2020:1213':'Kommentaren om företräde för kreditinstitut avser valet i punkt 2. Ett godkänt holdingföretag enligt punkt 1 är ett separat alternativ även i en blandad grupp. Jämför '+noteLink('466','artikel 21b.3')+'. Ett undantag från godkännande är inte ett godkännande.',
+ 'K7P6/2020:1213':'Skilj möjligheten att tillåta två företag enligt '+noteLink('468','artikel 21b.2')+' från valet av företagsform. När kreditinstitut ingår knyter '+noteLink('intermediateFirm','artikel 21b.3 andra stycket')+' valet av ett värdepappersföretag till investeringsverksamhet och ett obligatoriskt krav på åtskillnad. Räcker enbart resolutionsskälet i punkt 2 b för den företagsformen?',
  'K1P1/2026:1081':'Den 10 januari 2030 ska 1 § få lydelsen enligt SFS 2026:1081. Den ersätter den planerade lydelsen i SFS 2026:637. I både denna paragraf och den som gäller från den 1 juli 2026 står direktiv (EU) 2024/1619 i andra stycket. Jämför '+orig('https://data.riksdagen.se/fil/9E9B7F91-6497-497A-9A51-305BD74E78C0#page=4','bet. 2025/26:FiU41 punkt 28')+'.',
  'K1P2/2021:481':definitionNote+' I samma kommentar hänförs både gruppnivå och undergruppsnivå till punkt 10. Undergruppsnivå står i punkt 11 i denna lydelse.',
  'K1P2/2022:193':definitionNote,
@@ -604,7 +661,7 @@ const commentNotes={
  'K10P2/2021:481':'De två sista meningarna, från ”Ikraftträdandebestämmelsen”, står under en egen rubrik på '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=288','s. 288')+'. De avser ikraftträdandet den 26 juni 2021. Kommentaren till bemyndigandena i 10 kap. 2 § slutar vid hänvisningen till 1 kap. 2 §.',
  'K5bP12/2026:1072':'På s. 406 hänförs underrättelsen till andra stycket. Den står i tredje stycket. Andra stycket gäller FI:s eget beslut när myndigheterna inte enas i tid. Jämför '+noteLink('378','artikel 48j.4')+', där det andra stycket anger när en motiverad underrättelse ska lämnas.',
  'K1aP2/2026:1072':'I parallelluppställningen på '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=756','s. 756–757')+' anges 3 a för artiklarna '+noteLink('53','91a.1')+', '+noteLink('54','91a.2')+' och '+noteLink('55','91a.4')+'. De avser nyckelpersoner, som behandlas i 3 b. Se även 10 kap. 2 § 2 och 5 om bemyndiganden.',
- 'K3P11/2026:1072':'Fristen på 30 arbetsdagar gäller enligt andra stycket endast första stycket 1 (styrelseledamot eller verkställande direktör). För nyckelpersoner i punkt 2 använder lagen ”utser”. Jämför '+noteLink('272','artikel 91.1d')+' och '+noteLink('273','artikel 91a.5')+'.',
+ 'K3P11/2026:1072':'Kommentaren talar om avsikt även för nyckelpersoner. Fristen på 30 arbetsdagar gäller enligt andra stycket endast första stycket 1 (styrelseledamot eller verkställande direktör). För nyckelpersoner i punkt 2 använder lagen ”utser”. Jämför '+noteLink('272','artikel 91.1d')+' och '+noteLink('273','artikel 91a.5')+'.',
  'K5bP2/2026:1072':'Kommentaren till punkt 3 kan läsas som att en kvalificerad filial alltid tillhör klass 2. Även en sådan filial omfattas av klass 1 om punkt 1 eller 2 är uppfylld. Vid byte av klass gäller 3 §. Jämför '+noteLink('345','artikel 48a.1')+'. I led a står ”eller” mellan bokföring och ursprung, medan kommentaren använder ”och”. I led b står ”privatpersoner”, medan lagen anger ”allmänheten”.',
  'K5bP10/2026:1072':'Vid beräkningen av gränsen på 40 miljarder euro undantar '+noteLink('373','artikel 48j.1 andra stycket')+' tillgångar som filialerna innehar i samband med centralbankers marknadstransaktioner med ECBS-centralbanker. Undantaget framgår av '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=224','prop. 2025/26:253 s. 224')+' och kommentaren på s. 405. Det anges inte uttryckligen i 10 §. Paragrafens hänvisningar till artiklarna 48i.2 och 131.3 gäller bedömningen av systemviktighet.',
  'K5bP4/2026:1072':'På s. 402 hänvisar propositionen till kapitalbasinstrument i tillsynsförordningen. För vilka medel som får räknas in, se även '+noteLink('r351','artikel 48e.2')+' och '+orig('https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page=3','6 kap. 1 § FFFS 2026:10')+'. Där anges bland annat kontanter och vissa statsobligationer.',
@@ -635,11 +692,17 @@ const holdingBan='På '+bankPage(256)+' anser regeringen att FI kan besluta om t
 const needSection='2020/21:36/11.2.2';
 const decisionSection='2025/26:253/7.2.2';
 const sectionLevels={
+ '2020/21:173/12.3':'clarify',
+ '2020/21:36/10.2':'deviation','2020/21:36/8':'clarify','2013/14:228/10.5':'clarify',
  [needSection]:'clarify','2025/26:253/5.3':'deviation',[decisionSection]:'clarify','2025/26:253/7.4.3':'deviation',
  '2025/26:253/7.3':'deviation','2025/26:253/7.4.1':'clarify','2025/26:253/8.3':'clarify',
  '2025/26:253/8.4':'clarify','2025/26:253/8.5':'deviation','2025/26:253/8.10.3':'deviation'
 };
 const sectionNotes={
+ '2020/21:173/12.3':'Utdraget inleds med värdepappersföretag. För 7 kap. 1 §, se slutet av avsnittet på '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=197','s. 197–198')+'. Regeringen förklarar där varför hänvisningen till 4 kap. 2–4 §§ ändras till 1–3 §§.',
+ '2020/21:36/10.2':'Kontinuitet som skäl för en överenskommelse anges på '+orig('https://data.riksdagen.se/dokument/H80336.pdf#page=95','s. 95')+' med hänvisning till '+noteLink('r473','äldre artikel 111.5')+'. Där saknas det skälet. Det finns i '+noteLink('r477','nya artikel 111.6')+' som anges på s. 96. På s. 97 behandlas kapitalvägledning. För tidsfristen, se '+noteLink('capitalGuidance','artikel 113.2 första stycket c')+'. '+noteLink('r561','Andra stycket')+' gäller riskbedömningar av dotterföretag.',
+ '2013/14:228/10.5':'Enmånadsfristen gäller den äldre likviditetsregeln. Skyldigheten att försöka nå ett gemensamt beslut utesluter inte oenighet. Sedan den 29 december 2020 anger 4 kap. 5 § fyra månader för både likviditet och kapital.',
+ '2020/21:36/8':'Jämför uttrycket ”om ett andra intermediärt moderföretag måste etableras” med villkoren för ett värdepappersföretag i '+noteLink('intermediateFirm','artikel 21b.3 andra stycket')+'. Möjligheten att ha två moderföretag regleras i '+noteLink('468','punkt 2')+'.',
  '2025/26:253/5.3':'Avsnittet gäller rapportering och kvalitetsbedömning. Hänvisningen hit i kommentarerna till 1 a kap. 1–7 §§ leder därmed fel. Se avsnitt 5.5 om holdingföretag i '+bankPage(138)+'.',
  [decisionSection]:'Lagrådets fråga besvaras på '+bankPage(176)+'. Regeringen utgår från att ett positivt fiktivt beslut dokumenteras och överlämnar frågan om vem som får överklaga till rättstillämpningen. För kravet på att ta med andra myndigheters synpunkter i beslutet, se '+noteLink('r248','artikel 27c.4')+' i stället för punkt 2 som anges på s. 175.',
  '2025/26:253/7.4.3':'På '+bankPage(197)+' hänförs den gemensamma bedömningsmetoden till '+noteLink('rev27k197','artikel 27k.3')+'. Den punkten gäller förfaranden, formulär och mallar. Uppdraget om bedömningsmetoden finns i '+noteLink('r240','artikel 27b.7 b')+'.',
@@ -659,10 +722,26 @@ const sectionNotes={
 function reviewNote(key,source=''){
  let text=commentNotes[key];
  if(!text)return '';
+ if(key==='K4P11/2026:1072')text+=compareEdition('K8P2c','2026:1072');
+ if(key==='K3P1/2026:1072')text+=compareEdition('K8P2a','2026:1072');
  if(key==='K2P1c/2021:481')text+=parallelLaw('K2aP3');
  if(key==='K2P1e/2021:481')text+=parallelLaw('K2aP2');
  const compare={
   'K1P3a/2021:481':['K1P2','2021:481'],
+  'K3P1/2020:1213':['K8P2a','2020:1213'],
+  'K3P1/2021:481':['K8P2a','2020:1213'],
+  'K3P1/2026:1072':['K1aP3','2026:1072'],
+  'K3P6/2026:1072':['K8P2b','2026:1072'],
+  'K3P10/2026:1072':['K8P2d','2026:1072'],
+  'K4P3/2021:481':['K4P2','2021:481'],
+  'K4P5/2014:968':['K2P2','2017:705'],
+  'K4P5/2020:1213':['K4P5','2018:1800'],
+  'K4P5/2021:481':['K4P7','2014:968'],
+  'K4P7/2014:968':['K4P5','2018:1800'],
+  'K4P11/2026:1072':['K8P2a','2026:1072'],
+  'K7P1/2014:968':['K7P1','2021:481'],
+  'K7P1/2020:1213':['K7P1','2021:481'],
+  'K7P6/2020:1213':['K7P5','2020:1213'],
   'K1aP4/2026:1072':['K1P10','2020:1213'],
   'K1aP5/2026:1072':['K1aP6','2026:1072'],
   'K1aP19/2026:1072':['K1aP18','2026:1072'],
@@ -671,6 +750,10 @@ function reviewNote(key,source=''){
   'K1aP44/2026:1072':['K1aP40','2026:1072']
  }[key];
  let extra='';
+ if(key==='K3P3/2021:481'){
+  const language=(code,label)=>orig('https://eur-lex.europa.eu/legal-content/'+code+'/TXT/HTML/?uri=CELEX:02013L0036-20260111#art_108',label);
+  extra=editorialNote('För företagskretsen i punkt 2, jämför artikel 108.4 den 11 januari 2026. I '+language('SV','den svenska direktivtexten')+' saknas ”institut” som eget led före ”finansiellt institut”. Båda leden finns på '+language('EN','engelska')+', '+language('DE','tyska')+' och '+language('FR','franska')+'. Svensk lag tar uttryckligen upp motsvarigheter till kreditinstitut i led a.','deviation');
+ }
  if(key==='K1aP1/2026:1072'){
   extra=editorialNote('Vid utebliven ansökan hänvisar 8 kap. 2 c § första stycket 1 uttryckligen till 1 §. Sanktionsavgift kan komma i fråga. Skyldigheten att ingripa enligt 8 kap. 2 a § hänvisar däremot bara till 2 och 3 §§. Räcker enbart utebliven ansökan för de åtgärderna? '+holdingBan+compareEdition('K8P2a','2026:1072')+compareEdition('K8P2c','2026:1072'),'question');
  }

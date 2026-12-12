@@ -185,6 +185,9 @@ tableData.tabeller.forEach((t,ti)=>(t.rader||[]).forEach((x,ri)=>{
 // Keep the original table cell intact in both views. The draft's numbering
 // is assessed against its own proposal, not against the later SFS alone.
 function tableSourceNote(t,x){
+ if(t.dokument==='prop. 2025/26:253'&&x.artikel==='3.1.29a'){
+  return editorialNote('Tabellen hänvisar till 8 kap. 2 c § vid definitionen av fristående institut i unionen. Sambandet med sanktionsavgiften i den paragrafen är oklart. För lämplighetsprövningen av personer som avses i 3 kap. 11 §, jämför 8 kap. 2 d §.','question');
+ }
  if(!['91a.1','91a.2','91a.4'].includes(x.artikel)||!x.svenska_bestammelser?.includes('1 a kap. 2 § 3 a'))return '';
  const draft=t.dokument==='promemoria EU:s bankpaket (Fi2025/01199)';
  if(!draft&&t.dokument!=='prop. 2025/26:253')return '';
@@ -448,7 +451,7 @@ function reasonPreview(x,commentUrl){
   '<p class="notice">'+prepSource(full)+'</p>'+linkedReasonText(full.text,full.eu,limit)+'</details>':'';
  const excerpt=chunks?'<p class="notice">'+e(x.excerptKind+(x.excerptPage&&x.excerptPage!==x.page?' · från s. '+x.excerptPage:''))+'</p><blockquote>'+chunks+continuation+(x.excerptTruncated&&!more?'<p class="notice">[Utdraget fortsätter i propositionen.]</p>':'')+'</blockquote>':'';
  const guide=x.children?.length&&!excerpt?'<p class="notice">Det här är ett huvudavsnitt med flera underavsnitt. Öppna propositionen för att läsa dem i sitt sammanhang.</p>':'';
- return '<section class="reason-section"><p class="reason-label">'+title+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+editorialNote(sectionNotes[x.prop+'/'+x.sec])+'</section>';
+ return '<section class="reason-section"><p class="reason-label">'+title+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+editorialNote(sectionNotes[x.prop+'/'+x.sec],x.prop+'/'+x.sec===needSection?'clarify':null)+'</section>';
 }
 const sourcePreviewLabels={comment:'Författningskommentar',council:'Lagrådets yttrande',bill:'Lagförslag'};
 function sourcePreview(x,commentUrl){
@@ -464,7 +467,10 @@ function sourcePreview(x,commentUrl){
  const row=x.kind==='comment'&&x.targetLawId?lookup.get(x.targetLawId):null;
  const law=row&&[...row.versions,...row.superseded].filter(v=>v.sfs===x.targetSfs&&v.change!=='repeal');
  const lawBox=law?.length===1?framedLaw(law[0]):'';
- const main='<p class="reason-label">'+e(title)+'</p>'+line(x)+note;
+ const correction=commentUrl==='https://data.riksdagen.se/dokument/H803173.pdf#page=265'&&
+  x.targetLawId==='K2aP2'&&'K2P1c';
+ const main='<p class="reason-label">'+e(title)+'</p>'+line(x)+note+
+  (correction?reviewNote(correction+'/2021:481'):'');
  if(x.unverified)return '<section class="reason-section">'+main+(x.note?'':'<p class="notice">Hänvisningen kunde inte knytas till en exakt passage.</p>')+
   '<p class="notice">'+orig(commentUrl,'Öppna kommentaren som hänvisar hit')+'</p></section>';
  const answer=x.response?'<div class="reason-related"><p class="reason-label">Regeringens svar'+(x.response.title?' · '+e(x.response.title):'')+'</p>'+line(x.response)+
@@ -497,7 +503,9 @@ function supplementalPropLinks(s){
 }
 // Notes are rendered outside the reproduced text. Key them by source edition,
 // so a later comment or a renumbered provision cannot inherit a note by mistake.
-function editorialNote(content){
+const reviewLabels={clarify:'Förtydligande',question:'Tolkningsfråga',deviation:'Konstaterad avvikelse'};
+function editorialNote(content,kind){
+ if(kind&&content)return '<div class="editorial-note review-'+kind+'" role="note"><strong>Redaktionell källanmärkning · '+reviewLabels[kind]+'</strong>'+content+'</div>';
  return content?'<div class="editorial-note" role="note"><strong>Redaktionell källanmärkning</strong>'+content+'</div>':'';
 }
 function noteLink(key,label){
@@ -509,7 +517,42 @@ const branchNote='I prop. 2025/26:253 s. 210 och 229 beskrivs återkallelse som 
 const transferNote='Enligt '+noteLink('89','artikel 27f.1')+' ska varje berört företag lämna en skriftlig förhandsanmälan. I 21 § krävs en ansökan om tillstånd. Enligt prop. 2025/26:253 s. 372 ska tillstånd ha beviljats före överföringen. Pröva vardera parten för sig.';
 const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar för skriftlig bekräftelse av underrättelsen. I 24 § omfattar fristen även bekräftelse av kompletteringar. Det är ingen frist för tillståndsbeslutet.';
 const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
+// These comparisons are editorial, independent of the proposition's own links.
+for(const [key,citation,id,index] of [
+ ['floor8','Artikel 104a.8','C26/104a',-1],
+ ['floorGuidance','Artikel 104b.4a','C26/104b',6],
+ ['tradingDesk','Artikel 101.3','C26/101',2]
+]){
+ data.directive_previews[key]={citation,editorial:true,items:[{id,scope:'Redaktionell jämförelse',extract:[data.directive_articles[id].lines.at(index)]}]};
+}
+const floorRule=orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/','9 § andra stycket förordningen (2014:993)');
+const reviewLevels={
+ 'K2P1/2020:1213':'clarify','K2P2/2021:481':'clarify','K2P3/2021:481':'clarify','K2P1b/2020:1213':'clarify',
+ 'K2P1c/2021:481':'deviation','K2P1e/2021:481':'deviation',
+ 'K5P1/2014:968':'clarify','K5P2/2014:968':'clarify','K5P3/2014:968':'deviation',
+ 'K5P4/2014:968':'question','K5P5/2014:968':'question','K5P6/2014:968':'question',
+ 'K8P1/2021:481':'clarify','K8P1a/2026:1072':'clarify','K8P2a/2026:1072':'question','K8P2b/2026:1072':'clarify',
+ 'K8P2c/2020:1213':'deviation','K8P2c/2026:1072':'deviation',
+ 'K8P2d/2026:1072':'clarify','K8P4/2021:481':'clarify'
+};
+function parallelLaw(id){
+ const v=lookup.get(id).versions.find(x=>x.sfs==='2021:481');
+ const src=data.legacy_comments[id].find(x=>x.sfs===v.sfs);
+ return '<details class="review-more"><summary>Jämför med '+e(label(lookup.get(id)))+'</summary>'+framedLaw(v)+orig(src.url,'Prop. '+src.prop+', '+page(src))+'</details>';
+}
 const commentNotes={
+ 'K8P2b/2026:1072':'I första stycket prövas den enskildes lämplighet och i andra stycket styrelsen som helhet. Enligt kommentaren riktas beslutet enligt första stycket till företaget. Håll isär följden för uppdraget där och det tidsbegränsade förbudet i 2 c § tredje stycket.',
+ 'K2P2/2021:481':'Äldre förarbeten hänvisar till dåvarande 3 §. Sedan SFS 2017:705 finns likviditetskravet i 2 §. När ett särskilt krav behövs för att täcka befintliga eller möjliga likviditetsrisker ska FI besluta om det. Följderna av att ett beslutat krav inte uppfylls behandlas i 3 §.',
+ 'K2P3/2021:481':'Första stycket gäller överträdelse av ett beslutat särskilt kapitalbas- eller likviditetskrav. En avvikelse från en underrättelse enligt 1 c § räcker inte för detta. När kapitalbaskraven är uppfyllda men en buffert brister, pröva i stället förutsättningarna i andra stycket.',
+ 'K2P1b/2020:1213':'Vid ett krav på 100 för andra risker ska minst 75 vara primärkapital. Av dessa 75 ska minst 56,25 vara kärnprimärkapital. För risken för alltför låg bruttosoliditet gäller i stället 1 a §. Jämför '+noteLink('203','artikel 104a.4')+'.',
+ 'K2P1c/2021:481':'På s. 265 hänvisar propositionen till 2 a kap. 2 §. Möjligheten att bestämma en kapitalbasnivå för värdepappersbolag finns i <b>2 a kap. 3 §</b> och gäller inte små och icke-sammanlänkade värdepappersbolag. För kreditinstitut ska FI vid översyn och utvärdering bestämma lämpliga nivåer och underrätta institutet om skillnaden mot kraven.',
+ 'K2P1e/2021:481':'Propositionen hänvisar på s. 265 till 2 a kap. 1 § tredje och fjärde styckena. Motsvarande regler för värdepappersbolag finns i <b>2 a kap. 2 §</b>. För kreditinstitut får FI avstå enligt 1 e § första stycket. Om överträdelsen är så allvarlig att tillståndet i stället ska återkallas gäller inte 1 § enligt andra stycket.',
+ 'K5P1/2014:968':'FI ska granska metoderna löpande. Tre år är den längsta tiden mellan granskningarna. FI ska särskilt beakta förändringar i verksamheten och hur metoderna används för nya produkter. Se '+noteLink('326','artikel 101.1')+'.',
+ 'K8P1/2021:481':'När förutsättningarna i första stycket är uppfyllda ska FI förelägga företaget att vidta en åtgärd inom viss tid. FI har utrymme att välja åtgärd. För kreditinstitut och värdepappersbolag gäller dessutom rörelselagarnas ingripanderegler enligt andra stycket.',
+ 'K8P2a/2026:1072':'Vilken skyldighet har företaget åsidosatt? Före den 1 juli 2026 hänvisade 2 a § till 1 kap. 7 och 8 §§ (ansökan och godkännande). Nu anges 1 a kap. 2 och 3 §§ (godkännande och undantag). Pröva särskilt stödet för ett ingripande vid enbart utebliven ansökan. I 8 kap. 2 c § första stycket 1 nämns även 1 a kap. 1 §.',
+ 'K8P2c/2020:1213':'På s. 186 beskrivs ett förbud att utföra uppdrag i företaget. Tredje stycket andra meningen avser vissa uppdrag i <b>ett kreditinstitut</b>. Vid en överträdelse enligt dåvarande första stycket 2 kan förbudet avse uppdrag som styrelseledamot, vd eller ersättare för någon av dem under tre till tio år.',
+ 'K8P2c/2026:1072':'På s. 410 talas om godkännande enligt 1 a kap. 1 §. Den paragrafen gäller ansökan. Villkoren för godkännande finns i 2 § och för undantag i 3 §. Utgå från företagskretsen i 8 kap. 2 c § första stycket. Enligt tredje stycket kan punkt 1 leda till rösträttsförbud för medverkande ägare och punkterna 2 eller 3 till förbud mot vissa ledningsuppdrag i kreditinstitut under tre till tio år.',
+ 'K8P2d/2026:1072':'Punkt 1 gäller förbud för en styrelseledamot eller vd att påbörja uppdraget eller anställningen. Punkt 2 gäller att en nyckelperson inte längre får ha funktionen. Skilj FI:s beslut från företagets egen lämplighetsbedömning. Se 3 kap. 10–11 §§ och '+noteLink('492','artikel 91a.6')+' om nyckelpersoner.',
  'K10P2/2021:481':'De två sista meningarna, från ”Ikraftträdandebestämmelsen”, står under en egen rubrik på '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=288','s. 288')+'. De avser ikraftträdandet den 26 juni 2021. Kommentaren till bemyndigandena i 10 kap. 2 § slutar vid hänvisningen till 1 kap. 2 §.',
  'K5bP12/2026:1072':'På s. 406 hänförs underrättelsen till andra stycket. Den står i tredje stycket. Andra stycket gäller FI:s eget beslut när myndigheterna inte enas i tid. Jämför '+noteLink('378','artikel 48j.4')+', där det andra stycket anger när en motiverad underrättelse ska lämnas.',
  'K1aP2/2026:1072':'I parallelluppställningen på '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=756','s. 756–757')+' anges 3 a för artiklarna '+noteLink('53','91a.1')+', '+noteLink('54','91a.2')+' och '+noteLink('55','91a.4')+'. De avser nyckelpersoner, som behandlas i 3 b. Se även 10 kap. 2 § 2 och 5 om bemyndiganden.',
@@ -532,15 +575,17 @@ const commentNotes={
  'K5aP4/2021:481':planNote,
  'K5aP5/2021:481':noteLink('340','Artikel 37.2')+' kräver både upprepade överskridanden och en indikation på otillräcklig precision. Alternativet till återkallelse förutsätter åtgärder för snabb förbättring inom en bestämd tidsram.',
  'K2P1/2020:1213':'I '+noteLink('192','artikel 104a.1 c och d')+' gäller led c värderingsjusteringar. Led d förutsätter att utvärderingen enligt artikel 101.4 visar att bristande efterlevnad av metodkraven sannolikt leder till otillräckliga kapitalbaskrav.',
- 'K5P2/2014:968':'Exemplen på åtgärder finns i '+noteLink('327','artikel 101.1 tredje meningen')+' i kapitaltäckningsdirektivet. För särskilt kapitalbaskrav vid brister i en tillåten metod, se även 2 kap. 1 § andra stycket 2 och tredje stycket i lydelsen enligt SFS 2020:1213 samt '+noteLink('192','artikel 104a.1, särskilt led d')+' i direktivets senare lydelse.',
+ 'K5P2/2014:968':'Kommentaren talar om risktäckning. Pröva om det finns väsentliga brister i att identifiera risker enligt lagtexten. Exemplen på åtgärder finns i '+noteLink('327','artikel 101.1 tredje meningen')+' i kapitaltäckningsdirektivet. För särskilt kapitalbaskrav vid brister i en tillåten metod, se även 2 kap. 1 § andra stycket 2 och tredje stycket i lydelsen enligt SFS 2020:1213 samt '+noteLink('192','artikel 104a.1, särskilt led d')+' i direktivets senare lydelse. I '+orig('https://www.fi.se/contentassets/c4504ab518594fd59be526ed37daf423/beslut-forelaggande-26-994.pdf#page=13','beslutet i ärende 26-994, s. 13')+' bedömde FI att väsentliga brister i riskidentifieringen var tillräckliga enligt 2 §. FI skiljde detta från kravet i 6 § på en klart fastställd underskattning. Beslutet visar hur FI tillämpade bestämmelsen i ett enskilt fall.',
  'K5P3/2014:968':'Prop. 2013/14:228 s. 277 hänvisar till artikel 164 i tillsynsförordningen, som gäller förlust vid fallissemang. För intern riskklassificering (IRK) finns reglerna om åtgärdsplan och oväsentlig effekt i '+noteLink('compare146','artikel 146, leden a och b')+'. Se även '+noteLink('328','artikel 101.4 första meningen')+' i kapitaltäckningsdirektivet.',
- 'K5P4/2014:968':'I 5 kap. 4 § andra meningen används ”eller”. I '+noteLink('329','artikel 101.4 tredje meningen')+' används ”och, i tillämpliga fall”. För internmetoden för kreditrisk, jämför alternativen i 5 kap. 3 § och '+noteLink('compare146','artikel 146 a och b i tillsynsförordningen')+'. Artikel 146 reglerar institutets skyldigheter. Andra meningen i 4 § gäller när tillståndet ska återkallas eller begränsas. Skillnaden får betydelse om bara ett av de två negativa villkoren är uppfyllt.',
- 'K5P5/2014:968':'Bestämmelsen avser interna marknadsriskmodeller. Både lagtexten och '+noteLink('330','artikel 101.3')+' anger att myndigheten kan vidta lämpliga åtgärder för att säkerställa en snabb förbättring som alternativ till återkallelse.',
- 'K5P6/2014:968':'I '+noteLink('331','artikel 78.4')+' används ”ska” i samband med tillsynsmyndighetens jämförelse av interna metoder. I 5 kap. 6 § används ”får”. Skilj utredningen av avvikelser från förutsättningarna för korrigerande åtgärder.',
- 'K8P1a/2026:1072':branchNote,
- 'K8P4/2021:481':noteLink('493','Artikel 53.1')+' gäller holdingföretag med blandad verksamhet. För åtgärder mot värdepappersinriktade holdingföretag, se särskilt '+noteLink('494','artikel 54')+' i värdepappersbolagsdirektivet.'
+ 'K5P4/2014:968':'Kommentaren sammanfattar övergången till begränsning eller återkallelse med ”Om detta inte är tillräckligt”. Pröva först om planen behöver förbättras. För ett ingrepp i tillståndet behöver FI bedöma förutsättningarna i andra meningen särskilt. I 5 kap. 4 § andra meningen används ”eller”. I '+noteLink('329','artikel 101.4 tredje meningen')+' används ”och, i tillämpliga fall”. För internmetoden för kreditrisk, jämför alternativen i 5 kap. 3 § och '+noteLink('compare146','artikel 146 a och b i tillsynsförordningen')+'. Artikel 146 reglerar institutets skyldigheter. Andra meningen i 4 § gäller när tillståndet ska återkallas eller begränsas. Skillnaden får betydelse om bara ett av de två negativa villkoren är uppfyllt.',
+ 'K5P5/2014:968':'Bestämmelsen avser interna marknadsriskmodeller. Både lagtexten och '+noteLink('330','artikel 101.3')+' anger att myndigheten kan vidta lämpliga åtgärder för att säkerställa en snabb förbättring som alternativ till återkallelse. Kommentaren beskriver en ordningsföljd som inte uttryckligen står i 5 §. Hänvisningen ovan visar direktivtexten den 20 mars 2014. Jämför '+noteLink('tradingDesk','artikel 101.3 i 2026 års lydelse')+' om handlarbord och översyn av tillståndsvillkor. Kontrollera tillämpliga övergångsregler för marknadsrisk.',
+ 'K5P6/2014:968':'I '+noteLink('331','artikel 78.4')+' används ”ska” i samband med tillsynsmyndighetens jämförelse av interna metoder. I 5 kap. 6 § används ”får”. Skilj utredningen av avvikelser från förutsättningarna för korrigerande åtgärder. Det ska stå klart att metoden leder till en underskattning av kapitalbaskraven som inte beror på skillnader i underliggande risker. Se även '+noteLink('332','artikel 78.5')+' om att bevara metodens syfte och undvika felaktiga incitament.',
+ 'K8P1a/2026:1072':'Från den 11 januari 2027 ska FI förelägga filialen enligt första stycket om förutsättningarna är uppfyllda. Andra stycket ger FI möjlighet att ingripa därutöver. Sanktionsavgift för filialen eller en vd förutsätter någon av grunderna i punkt 2. '+branchNote,
+ 'K8P4/2021:481':noteLink('493','Artikel 53.1')+' gäller holdingföretag med blandad verksamhet. För åtgärder mot värdepappersinriktade holdingföretag, se särskilt '+noteLink('494','artikel 54')+' i värdepappersbolagsdirektivet. Förseningsavgiften är högst 100 000 kr. Betalningstiden enligt 5 § och femårsfristen enligt 8 § räknas från laga kraft. För betalning kan beslutet ange en längre tid än 30 dagar.'
 };
+const needSection='2020/21:36/11.2.2';
 const sectionNotes={
+ '2020/21:36/11.2.2':'Ett extra krav på behov föreslogs av två remissinstanser. Regeringen avvisar det i nästa mening på '+orig('https://data.riksdagen.se/dokument/H80336.pdf#page=110','s. 110')+'. Bedöm varje grund i 2 kap. 1 § för sig och beakta även 1 e §.',
  '2025/26:253/8.7':'På s. 214 anges 10 respektive 5 miljarder euro även i beskrivningen av direktivet. De fasta minimibeloppen i '+noteLink('r349','artikel 48e.1 a')+' och '+noteLink('r350','48e.1 b')+' är 10 respektive 5 miljoner euro. I 5 b kap. 4 och 5 §§ står det miljarder.',
  '2025/26:253/7.4.1':'Hänvisningen till artiklarna 119.2 och 160 b avser '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02017L1132-20200101','det kodifierade bolagsrättsliga direktivet (EU) 2017/1132')+'.',
  '2025/26:253/8.4':'Hänvisningen till artikel 15 avser '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32014L0049','direktiv 2014/49/EU om insättningsgarantisystem')+'.',
@@ -553,16 +598,32 @@ const sectionNotes={
 };
 // The 2021 changes concern the institutions covered. Keep the substantive
 // note visible above collapsed older material, with its own source attribution.
+function reviewNote(key,source=''){
+ let text=commentNotes[key];
+ if(!text)return '';
+ if(key==='K2P1c/2021:481')text+=parallelLaw('K2aP3');
+ if(key==='K2P1e/2021:481')text+=parallelLaw('K2aP2');
+ return editorialNote(text+source,reviewLevels[key]);
+}
+function capitalComparison(id,sfs){
+ if(sfs!=='2021:481')return '';
+ if(id==='K2P1c')return editorialNote('Från den 1 juli 2026 gäller även '+floorRule+'. När institutet blir bundet av kapitalgolvet <b>får</b> FI enligt '+noteLink('floorGuidance','artikel 104b.4a')+' se över den redan meddelade vägledningen. Det är en annan fråga än den ordinarie bedömningen enligt 1 c §.','clarify');
+ if(id!=='K2P1')return '';
+ return '<details class="review-more"><summary>Vägledning, tillsynsmässiga betänkligheter och kapitalgolvet</summary>'+
+  editorialNote('Punkt 4 kräver upprepade avvikelser från underrättelsen enligt 1 c §. Enligt '+noteLink('196','artikel 104a.1 e')+' och '+noteLink('187','artikel 104a.5')+' ska FI då särskilt förklara varför vägledning inte längre är tillräcklig. Om övriga krav är uppfyllda utlöser en avvikelse inte i sig de automatiska begränsningarna enligt '+noteLink('r509','artikel 104b.6')+'.','clarify')+
+  editorialNote('I punkt 5 anges betänkligheter från tillsynssynpunkt. I '+noteLink('197','artikel 104a.1 f')+' anges att situationen ska vara institutspecifik och betänkligheterna väsentliga. Hur allvarliga omständigheterna behöver vara måste bedömas i det enskilda fallet. Se '+orig('https://data.riksdagen.se/dokument/H80336.pdf#page=110','prop. 2020/21:36 s. 110')+'.','question')+
+  editorialNote('När kapitalgolvet blir bindande får det inte i sig höja det nominella kravet för andra risker än alltför låg bruttosoliditet före översynen. FI ska göra översynen utan dröjsmål, senast vid slutet av nästa översyns- och utvärderingsprocess. FI ska ta bort dubbelräkning av risker som golvet täcker fullt ut och undvika sådan dubbelräkning vid nya krav så länge golvet binder. Se '+floorRule+' från den 1 juli 2026 samt '+noteLink('r419','artikel 104a.6')+' och '+noteLink('floor8','artikel 104a.8')+'.','clarify')+'</details>';
+}
 function commentNote(s,v,withCopy){
  const id=commentSourceKeys.get(s);
- if(withCopy&&v.commentSfs==='2021:481'&&(id==='K2P1'||/^K5P[2-6]$/.test(id))){
+ if(withCopy&&v.commentSfs==='2021:481'&&(id==='K2P1'||/^K5P[1-6]$/.test(id))){
   if(s.sfs!==v.commentSfs)return '';
   const sourceSfs=id==='K2P1'?'2020:1213':'2014:968';
   const src=data.legacy_comments[id].find(x=>x.sfs===sourceSfs);
   if(!src)return '';
-  return editorialNote(commentNotes[id+'/'+src.sfs]+' '+orig(src.url,'Prop. '+src.prop+', '+page(src)));
+  return reviewNote(id+'/'+src.sfs,' '+orig(src.url,'Prop. '+src.prop+', '+page(src)))+capitalComparison(id,s.sfs);
  }
- return editorialNote(commentNotes[id+'/'+s.sfs]);
+ return reviewNote(id+'/'+s.sfs)+capitalComparison(id,s.sfs);
 }
 function commentBody(s,i,k,v,withCopy=true){
  return '<div class="source-meta">'+orig(s.url,'Prop. '+s.prop+', '+page(s))+
@@ -606,7 +667,7 @@ function prepEntry(x){
   (x.note?'<p class="notice">'+e(x.note)+'</p>':'')+
   (x.text?(x.summary?'<p class="prep-summary"><span>Sammanfattning: </span>'+e(x.text)+'</p>':
     '<blockquote class="legal">'+linkedReasonText(x.text,x.eu)+'</blockquote>'):'')+
-  editorialNote(notesByPassage.get(x))+'</div>';
+  editorialNote(notesByPassage.get(x),x===data.prep_material[needSection]?'clarify':null)+'</div>';
  return '<details class="prep-entry"><summary>'+title+'</summary>'+body+'</details>';
 }
 function propositionHtml(r,v){
@@ -951,7 +1012,7 @@ function showEU(anchor,pin=false){
    '<div class="eu-scroll">'+preview.notes+(preview.options.length>1?'<label>Välj bestämmelse<select class="eu-pick">'+preview.options.map((x,i)=>'<option value="'+i+'">'+e(x.label)+'</option>').join('')+'</select></label>':'')+
    '<div class="eu-entry">'+preview.options[0].html+'</div></div>';
  }else euPanel.innerHTML='<header class="eu-head"><div><h3 id="eu-peek-title">'+e(ref.citation)+'</h3>'+
- '<div class="eu-meta">Prop. '+e(ref.prop)+(ref.date?' · '+e(formatDate(ref.date)):'')+'</div></div>'+
+ '<div class="eu-meta">'+(ref.editorial?'Redaktionell jämförelse':'Prop. '+e(ref.prop))+(ref.date?' · '+e(formatDate(ref.date)):'')+'</div></div>'+
  '<button type="button" class="eu-close" aria-label="Stäng direktivtext">×</button></header>'+
  '<div class="eu-scroll">'+(ref.unverified?'<p>'+e(ref.warning||'Hänvisningen kunde inte verifieras i den historiska lydelsen. Ingen annan lydelse visas i stället.')+'</p><p>'+orig(ref.url,'Kontrollera originalet hos EUR-Lex')+'</p>':
  (ref.items.length>1?'<label>Välj artikel<select class="eu-pick">'+ref.items.map((x,i)=>'<option value="'+i+'">Artikel '+e(x.id.split('/')[1])+'</option>').join('')+'</select></label>':'')+

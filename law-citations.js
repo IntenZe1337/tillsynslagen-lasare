@@ -40,7 +40,10 @@ function findEUEdition(code,date){
  return [name,pinned?editions[0]:editions.findLast(row=>row[0]<=date)||editions[0],editions,pinned];
 }
 function lawEUPreview([code,tokens,raw,date]){
- const [name,row,editions,pinned]=findEUEdition(code,date);
+ // The statutory reference is printed as 4.1.26. Keep that reference, show
+ // the original act named by 1:1 and label the separate comparison explicitly.
+ const mixedHolding=code==='IFD'&&raw==='4.1.26';
+ const [name,row,editions,pinned]=findEUEdition(code,mixedHolding?'2019-12-05':date);
  const [stamp,celex,arts,available]=row;
  const options=[...new Set(tokens.map(articleNumber))].map(num=>{
   const found=arts[num];
@@ -54,17 +57,23 @@ function lawEUPreview([code,tokens,raw,date]){
   }
   const [title,lines]=lawCitations.articles[found[0]];
   const url=base+'#'+found[1], clean=displayLines(lines);
-  const extract=scoped.flatMap(t=>euScope(t,lines)||[]);
+  const extract=mixedHolding?[]:scoped.flatMap(t=>euScope(t,lines)||[]);
   const marks=extract.length?markedEUArticle(clean,[...new Set(extract)]):'<div class="eu-law">'+clean.map(t=>'<p>'+e(t)+'</p>').join('')+'</div>';
   return {label,url,html:'<h4>'+e(label+(title?' · '+title:''))+'</h4>'+marks+'<p>'+orig(url,'Öppna artikeln hos EUR-Lex')+'</p>'};
  });
+ if(mixedHolding){
+  const comparison=data.directive_previews['9'], article=data.directive_articles[comparison.items[0].id];
+  options.unshift({label:'Artikel 3.1.26 · jämförelse',url:article.url,html:euArticle(comparison,0)});
+ }
  const broad=/^(\d+)[–-](\d+)$/.exec(raw);
- const notes=(code==='FiCo'?'<p class="eu-note">Lagtexten hänvisar uttryckligen till direktivets ursprungliga lydelse. '+orig(refUrl+'02002L0087-20240109','Se även den senare konsolideringen hos EUR-Lex')+'.</p>':'')+
+ const notes=(mixedHolding?editorialNote('I lagtexten står 4.1.26. Artikel 4 gäller behöriga myndigheter och saknar ett sådant led. Definitionen finns i artikel 3.1.26. Välj artikel 4 för att kontrollera originalhänvisningen.','deviation'):'')+
+  (code==='FiCo'?'<p class="eu-note">Lagtexten hänvisar uttryckligen till direktivets ursprungliga lydelse. '+orig(refUrl+'02002L0087-20240109','Se även den senare konsolideringen hos EUR-Lex')+'.</p>':'')+
   (code==='SCE'?'<p class="eu-note">Lagtexten anger 1435/2010. Datumet och titeln i bestämmelsen motsvarar förordning (EG) nr 1435/2003. Lagtexten är återgiven oförändrad.</p>':'')+
   (broad&&+broad[2]-+broad[1]>30?'<p class="eu-note">Första och sista artikelnumret visas här. '+orig(refUrl+celex,'Se hela intervallet i rättsakten')+'.</p>':'');
- return {citation:name+' · '+raw,meta:pinned?'Originalakt · '+formatDate(stamp):'EUR-Lex · '+(celex.startsWith('3')?'originalakt ':'konsolidering ')+formatDate(stamp),notes,options};
+ return {citation:name+' · '+raw,meta:mixedHolding?'Ursprunglig lydelse · redaktionell jämförelse':pinned?'Originalakt · '+formatDate(stamp):'EUR-Lex · '+(celex.startsWith('3')?'originalakt ':'konsolidering ')+formatDate(stamp),notes,options};
 }
 
+const terrorAct=[/terroristbrottslagen\s*\(2022:666\)/i,'2022:666','Terroristbrottslagen'];
 const externalLaws=[
  [/lagen(?: \(2004:297\))? om bank- och finansieringsrörelse/i,'2004:297','Bank- och finansieringsrörelselagen'],
  [/lagen(?: \(2007:528\))? om värdepappersmarknaden/i,'2007:528','Lagen om värdepappersmarknaden'],
@@ -107,20 +116,21 @@ function swLawPreview([scope,date,targets,sfs,name]){
  const url=sfs?extURL(sfs):'';
  const options=targets.map(target=>{
   if(sfs){
-   const raw=published?.[target],link=url+(raw?'#'+target:'');
+   const raw=published?.[target],link=url+(raw||sfs===terrorAct[1]?'#'+target:'');
+   if(sfs===terrorAct[1])return {label:target.slice(1)+' §',html:'<p>'+orig(link,'Öppna '+target.slice(1)+' § terroristbrottslagen hos riksdagen')+'</p><p class="eu-note">Kontrollera lydelsen för valt datum i originalkällan.</p>'};
    const haveText=raw&&date===TODAY;
    return {label:raw?.[0]||target.replace(/^K(\w+)P(\w+)$/,'$1 kap. $2 §').replace(/^P/,'')+(target.startsWith('P')?' §':''),html:(haveText?'<div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'<p class="eu-note">Läs bestämmelsen hos Riksdagen. En separat historisk lydelse visas inte här.</p>')+'<p>'+orig(link,'Öppna författningen hos Riksdagen')+'</p>'};
   }
   const row=lookup.get(target),v=showVersion(row,date),link=dateLink(target,'~global',date);
   return {label:label(row),html:(v?.text?'<div class="eu-law">'+displayLaw(v).split('\n').map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'<p class="eu-note">Bestämmelsen saknas i den valda lydelsen.</p>')+'<p><a href="'+e(link)+'" data-law-go>Gå till bestämmelsen</a>'+(v?.url?' · '+orig(v.url,'SFS '+v.sfs):'')+'</p>'};
  });
- return {citation:sfs?name:scope,meta:sfs?(date===TODAY?'Riksdagens publicerade lagtext · SFS '+sfs:'SFS '+sfs+' · historisk text visas inte'):'Tillsynslagen · '+formatDate(date),notes:'',options};
+ return {citation:sfs?name:scope,meta:sfs?(sfs===terrorAct[1]?'Extern lag · SFS '+sfs:date===TODAY?'Riksdagens publicerade lagtext · SFS '+sfs:'SFS '+sfs+' · historisk text visas inte'):'Tillsynslagen · '+formatDate(date),notes:'',options};
 }
 function sourceReferences(t,date,provisionId){
  const refs=[];
  const eu=lawCitations.lines[provisionId]?.[t]||[];
  for(const [lo,hi,code,tokens,raw] of eu){
-  const [,row]=findEUEdition(code,date);
+  const [,row]=findEUEdition(code,code==='IFD'&&raw==='4.1.26'?'2019-12-05':date);
   const art=row[2][articleNumber(tokens[0])];
   const href=refUrl+row[1]+(art?'#'+art[1]:'');
   refs.push([lo,hi,refAnchor(t.slice(lo,hi),['eu',code,tokens,raw,date],href,'eu-cite')]);
@@ -129,6 +139,9 @@ function sourceReferences(t,date,provisionId){
  const groups=[...t.matchAll(sectionGroup)].map(m=>{
   const end=m.index+m[0].length,rest=t.slice(end).replace(qualifierHead,'');
   let ext=externalLaws.find(([pattern])=>rest.search(pattern)===0);
+  // Both references in this limb belong to the same external act.
+  if(/^K1aP(?:11|30|40|49|58)$/.test(provisionId)&&
+     (rest.search(terrorAct[0])===0||(/^samma lag\b/.test(rest)&&terrorAct[0].test(t.slice(0,m.index)))))ext=terrorAct;
   // In this provision both conditions explicitly refer to the same external act.
   if(!ext&&provisionId==='K1aP27'&&/^3 kap\. 2 §$/.test(m[0]))ext=externalLaws[0];
   return {m,end,rest,ext,cap:m.groups.chapter?.replace(/\s/g,'')};
@@ -148,7 +161,7 @@ function sourceReferences(t,date,provisionId){
    const known=Object.keys(lawCitations.sw?.[sfs]||{}).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
    const targets=sectionNums(m.groups.group,known).map(n=>prefix+n);
    if(targets.length){
-    const target=targets[0],link=extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]?'#'+target:'');
+    const target=targets[0],link=extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]||sfs===terrorAct[1]?'#'+target:'');
     refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,targets,sfs,name],link,'xref')]);
    }
   }else if(cap&&!/^(?:lagen|förordningen|kapitaltäckningslagen|aktiebolagslagen|offentlighets- och sekretesslagen|rättegångsbalken)\b/i.test(rest)){

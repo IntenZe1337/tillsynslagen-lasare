@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = "https://intenze1337.github.io/tillsynslagen-lasare/"
 CSV_FIELDS = {
     "kallor": "id typ beteckning url alternativa_lankar",
-    "lydelser": "id paragraf kapitel sfs dokument_sfs fran till change url soklank text_sha256",
+    "lydelser": "id paragraf kapitel overordnad_rubrik rubrik sfs dokument_sfs fran till change url soklank text_sha256",
     "passager": "id kalla typ talare sida_tom sida_fran avsnitt url text_sha256",
     "kopplingar": "id paragraf lydelse passage kalltyp ursprung citatoverskrift omfang kalla_avvikelse",
     "tackning": "id kalla underlag sfs omfang indexstatus granskningsstatus",
@@ -197,6 +197,8 @@ def extract(data, supplements, html, registry, tables=None):
                                            f"{PAGES}?lydelse={v['from']}#{rid}"),
                                   historiklank=f"{PAGES}#{rid}~versions", lasarvy_paragraf_id=rid,
                                   kommentarsnyckel=key, kommentar_sfs=sfs)
+            if v.get("parentHeading"):
+                versions[ident]["overordnad_rubrik"] = v["parentHeading"]
             by_row_sfs[(rid, v["sfs"])].append(ident)
             if key and sfs and v["change"] != "repeal":
                 by_comment[f"{key}/{sfs}"].append(ident)
@@ -372,6 +374,12 @@ def extract(data, supplements, html, registry, tables=None):
             link(rid, None, tran[x["rule"]], "Övergångsbestämmelse",
                  "Läsarens tillämpningskoppling på paragrafnivå", villkor=x)
 
+    for x in data.get("lawOverview", []):
+        item = dict(x, text=x["text"] + "\n\n" + x["conclusion"])
+        p = passage("Lagrådets yttrande", item, "Lagrådet · " + x["source"],
+                    x["section"], "Lagrådet")
+        link(None, None, p, "Förarbeten på lagnivå", "Förarbetsförteckningen")
+
     # Propositionernas parallelluppställningar (tabeller.js). Utredningars och promemoriors
     # tabeller avser förslag med egen numrering och knyts därför inte till lydelser.
     for t in (tables or {}).get("tabeller", []):
@@ -406,6 +414,14 @@ def extract(data, supplements, html, registry, tables=None):
                     link(rid, f"{rid}/{v['sfs']}", p, "Parallelluppställning",
                          "Tabellrad i propositionens bilaga" if i == i0 else "Tabellrad som läsaren visar vid senare lydelse",
                          omfang=x["artikel"], citatoverskrift=t["id"])
+                    # Skilj tabelluppgifter från uttryckliga hänvisningar i motivtext.
+                    for part in x.get("euRows", []):
+                        article = part["id"]
+                        fail(article in articles, f"Okänd direktivartikel {article}")
+                        link(rid, f"{rid}/{v['sfs']}", articles[article], "Direktivartikel i tabell",
+                             "Parallelluppställning", via_passage=p, citatoverskrift=t["id"],
+                             omfang=part["label"], referenstyp=p, markering=part.get("mark"),
+                             forsta_meningen=part.get("firstSentence", False), anmarkning=x.get("euNote"))
 
     missing = set(data["register"]) ^ set(registry["sfs"])
     if missing:

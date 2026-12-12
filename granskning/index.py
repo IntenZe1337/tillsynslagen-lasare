@@ -474,6 +474,11 @@ def load(ref=None):
         inputs["tabeller.js"] = read("tabeller.js")
     except (OSError, subprocess.CalledProcessError):
         pass  # Äldre versioner saknar tabellsamlingen.
+    try:
+        inputs["law-citations-prep.js"] = read("law-citations-prep.js")
+    except (OSError, subprocess.CalledProcessError):
+        if "law-citations-prep.js" in inputs["index.html"]:
+            raise
     index = extract(js_json(inputs["data.js"], "window.TILLSYN="),
                     js_json(inputs["app.js"], "const reviewedPropLinks="), inputs["index.html"],
                     json.loads(inputs["granskning/sfs-register.json"]),
@@ -539,7 +544,7 @@ def main():
     try:
         # HEAD does not identify a dirty working tree; inputs always have individual hashes.
         clean = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all", "--",
-                                         "app.js", "data.js", "index.html", "tabeller.js", "granskning"], cwd=ROOT,
+                                         "app.js", "data.js", "index.html", "tabeller.js", "law-citations-prep.js", "granskning"], cwd=ROOT,
                                         stderr=subprocess.DEVNULL).strip() == b""
         if clean:
             idx["genererad_for_commit"] = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT).decode().strip()

@@ -297,11 +297,73 @@ function render(){
 }
 function refText(s){return 'Prop. '+s.prop+', '+page(s)+', avsnitt '+s.section+' ('+s.heading+'). '+s.url}
 let reasonPanelSerial=0;
+// Passages shared by different views must retain the same editorial choice of act and date.
+// Match the entire UTF-16 text first, then check the literal citation before using its offsets.
+const prepReg=window.TILLSYN_PREP_REGULATIONS;
+function regulationLinks(text){
+ if(!prepReg||!text)return [];
+ let hash=2166136261;
+ for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619);
+ const rows=prepReg.rows[text.length+'-'+(hash>>>0)]||[];
+ return rows.flatMap(([lo,hi,key])=>{
+  const ref=prepReg.refs[key];
+  if(!ref||ref.label!==text.slice(lo,hi))return [];
+  const url=regulationUrl(ref,ref.items[0]);
+  return [[lo,hi,'<a class="eu-cite" data-eu-ref="'+e(key)+'" href="'+e(url)+'" aria-haspopup="dialog">'+e(ref.label)+'</a>']];
+ });
+}
+function regulationText(text){
+ return linkedRange(text,0,text.length,regulationLinks(text));
+}
+function regulationUrl(ref,item){
+ const number=ref.code==='CRR'?'02013R0575':'02019R2033';
+ return 'https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:'+number+'-'+item.id.split('/')[0]+'#'+prepReg.articles[item.id].fragment;
+}
+function regulationLine(line){
+ return e(line).replace(/⟦([FTUD])([a-f0-9]+)⟧/g,(_,kind,key)=>{
+  const asset=prepReg.assets[kind+key];
+  if(kind==='F')return '<img class="reg-formula" src="data:image/jpeg;base64,'+asset+'" alt="Formel från EUR-Lex">';
+  if(kind==='T')return '<div class="reg-table" tabindex="0"><table>'+asset.map(row=>'<tr>'+row.map(([cell,h,w])=>
+   '<td rowspan="'+h+'" colspan="'+w+'">'+regulationLine(cell)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+  const tag=kind==='U'?'sup':'sub';
+  return '<'+tag+'>'+e(asset)+'</'+tag+'>';
+ });
+}
+function regulationArticle(ref,item){
+ const a=prepReg.articles[item.id];
+ const [stamp,num]=item.id.split('/');
+ const date=stamp.slice(0,4)+'-'+stamp.slice(4,6)+'-'+stamp.slice(6);
+ const note=ref.date&&date>ref.date?'<p class="eu-note">Förarbetet från '+formatDate(ref.date)+' behandlar en ändring som syns i en senare konsolidering.</p>':'';
+ const body=a.lines.map((line,i)=>{
+  const hit=item.marks?.find(([start,,end])=>i>=start&&i<end);
+  const x=hit&&hit[0]===i?hit[1]:0;
+  if(line.startsWith('⟦T'))return regulationLine(line);
+  return '<p>'+(hit?regulationLine(line.slice(0,x))+'<mark class="eu-highlight">'+regulationLine(line.slice(x))+'</mark>':regulationLine(line))+'</p>';
+ }).join('');
+ const url=regulationUrl(ref,item);
+ return note+'<p class="eu-meta">'+orig(url,'EUR-Lex · konsolidering '+formatDate(date))+'</p>'+
+  '<h4>Artikel '+e(num)+' · '+e(a.title)+'</h4>'+
+  (item.scope?'<p class="eu-scope">Markerat · '+e(item.scope)+'</p>':'')+
+  '<div class="eu-primary"><div class="eu-law">'+body+'</div></div><p>'+orig(url,'Öppna lydelsen i EUR-Lex')+'</p>';
+}
+function regulationMeta(ref,item){
+ const name=ref.code==='CRR'?'Tillsynsförordningen (EU) nr 575/2013':'Värdepappersbolagsförordningen (EU) 2019/2033';
+ const stamp=item.id.split('/')[0];
+ const date=stamp.slice(0,4)+'-'+stamp.slice(4,6)+'-'+stamp.slice(6);
+ return name+' · '+ref.source+' · '+(ref.date&&date>ref.date?'Senare konsolidering ':'EU-text ')+formatDate(date);
+}
+function regulationPreview(ref){
+ return {citation:ref.code+' · '+ref.label,meta:regulationMeta(ref,ref.items[0]),
+  notes:ref.note?'<p class="eu-note">'+e(ref.note)+'</p>':'',
+  // A range can comprise 295 articles. Only render the selected one.
+  options:ref.items.map(item=>({label:'Artikel '+item.id.split('/')[1],get html(){return regulationArticle(ref,item);}}))};
+}
 function euLinks(text,refs=[]){
- return refs.flatMap(([lo,hi,k])=>{
+ const directives=refs.flatMap(([lo,hi,k])=>{
   const ref=data.directive_previews[k],first=ref?.items?.[0],source=first?data.directive_articles[first.id]?.url:ref?.url;
   return source?[[lo,hi,'<a class="eu-cite" data-eu-ref="'+e(k)+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(text.slice(lo,hi))+'</a>']]:[];
  });
+ return directives.concat(regulationLinks(text)).sort((a,b)=>a[0]-b[0]);
 }
 function linkedRange(text,lo,hi,refs){
  let html='',pos=lo;
@@ -312,10 +374,10 @@ function linkedRange(text,lo,hi,refs){
  }
  return html+e(text.slice(pos,hi));
 }
-function linkedReasonText(text,eu){
+function linkedReasonText(text,eu,from=0){
  const refs=euLinks(text,eu);
- let start=0,html='';
- for(const part of text.split(/(\n{2,})/)){
+ let start=from,html='';
+ for(const part of text.slice(from).split(/(\n{2,})/)){
   const end=start+part.length;
   if(part&&!part.startsWith('\n'))html+='<p>'+linkedRange(text,start,end,refs.filter(([lo,hi])=>lo>=start&&hi<=end))+'</p>';
   start=end;
@@ -348,12 +410,19 @@ function linkedComment(s){
 function reasonPreview(x,commentUrl){
  const citation='Prop. '+x.prop+' · avsnitt '+x.sec;
  if(x.unverified)return '<section class="reason-section"><p class="reason-label">'+e(citation)+'</p><p class="notice">'+e(x.note||'Avsnittsnumret står i författningskommentaren men kunde inte beläggas i den publicerade propositionen.')+'</p>'+orig(commentUrl,'Öppna författningskommentaren i original')+'</section>';
- const title='Avsnitt '+x.sec+' · '+x.title;
+ const title=e('Avsnitt '+x.sec+' · ')+regulationText(x.title);
  const pages='s. '+x.page+(x.end>x.page?'–'+x.end:'');
  const chunks=linkedReasonText(x.excerpt||'',x.eu);
- const excerpt=chunks?'<p class="notice">'+e(x.excerptKind+(x.excerptPage&&x.excerptPage!==x.page?' · från s. '+x.excerptPage:''))+'</p><blockquote>'+chunks+(x.excerptTruncated?'<p class="notice">[Utdraget fortsätter i propositionen.]</p>':'')+'</blockquote>':'';
+ // A shorter inline excerpt can hide citations found in the longer extract from the same section.
+ const full=data.prep_material[x.prop+'/'+x.sec];
+ const limit=x.excerpt?.length;
+ const more=x.excerptTruncated&&limit&&full?.text?.startsWith(x.excerpt)&&
+  regulationLinks(full.text).some(([lo])=>lo>=limit);
+ const continuation=more?'<details class="reason-related"><summary>Fortsätt läsa utdraget med fler förordningshänvisningar</summary>'+
+  '<p class="notice">'+prepSource(full)+'</p>'+linkedReasonText(full.text,full.eu,limit)+'</details>':'';
+ const excerpt=chunks?'<p class="notice">'+e(x.excerptKind+(x.excerptPage&&x.excerptPage!==x.page?' · från s. '+x.excerptPage:''))+'</p><blockquote>'+chunks+continuation+(x.excerptTruncated&&!more?'<p class="notice">[Utdraget fortsätter i propositionen.]</p>':'')+'</blockquote>':'';
  const guide=x.children?.length&&!excerpt?'<p class="notice">Det här är ett huvudavsnitt med flera underavsnitt. Öppna propositionen för att läsa dem i sitt sammanhang.</p>':'';
- return '<section class="reason-section"><p class="reason-label">'+e(title)+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+'</section>';
+ return '<section class="reason-section"><p class="reason-label">'+title+'</p><div class="reason-source">'+orig(x.url,'Öppna Prop. '+x.prop+', '+pages)+'</div>'+excerpt+guide+'</section>';
 }
 const sourcePreviewLabels={comment:'Författningskommentar',council:'Lagrådets yttrande',bill:'Lagförslag'};
 function sourcePreview(x,commentUrl){
@@ -362,7 +431,7 @@ function sourcePreview(x,commentUrl){
   const pages=src.page?' · s. '+src.page+(src.end>src.page?'–'+src.end:''):'';
   return src.url?'<div class="reason-source">'+orig(src.url,label+pages)+'</div>':(src.source?'<p class="notice">'+e(label+pages)+'</p>':'');
  };
- const quote=(text,extra='')=>text?'<blockquote'+(extra?' class="'+extra+'"':'')+'>'+text.split(/\n{2,}/).filter(Boolean).map(p=>'<p>'+e(p)+'</p>').join('')+'</blockquote>':'';
+ const quote=(text,extra='')=>text?'<blockquote'+(extra?' class="'+extra+'"':'')+'>'+linkedReasonText(text)+'</blockquote>':'';
  const note=x.note?'<p class="notice">'+e(x.note)+'</p>':'';
  const base=sourcePreviewLabels[x.kind];
  const title=x.title?.toLocaleLowerCase('sv').startsWith(base.toLocaleLowerCase('sv'))?x.title:base+(x.title?' · '+x.title:'');
@@ -435,7 +504,7 @@ function prepSource(x){
 }
 function prepEntry(x){
  const title=x.kind==='later'?'<span class="prop-type">Uttalande i senare proposition</span> '+e(x.heading):
-  e((prepKind[x.kind]?prepKind[x.kind]+' · ':'')+(x.heading||x.source));
+  e(prepKind[x.kind]?prepKind[x.kind]+' · ':'')+regulationText(x.heading||x.source);
  const body='<div class="prep-entry-body"><p class="source-meta">'+prepSource(x)+'</p>'+
   (x.note?'<p class="notice">'+e(x.note)+'</p>':'')+
   (x.text?(x.summary?'<p class="prep-summary"><span>Sammanfattning: </span>'+e(x.text)+'</p>':
@@ -768,7 +837,8 @@ function showEU(anchor,pin=false){
  }
  const ref=data.directive_previews[anchor.dataset.euRef];
  const row=tablePreviews.get(anchor.dataset.euRef);
- let preview=row?tablePreview(row):null;
+ const regulation=prepReg?.refs[anchor.dataset.euRef];
+ let preview=regulation?regulationPreview(regulation):row?tablePreview(row):null;
  if(anchor.dataset.lawCite){
   const [kind,...bits]=JSON.parse(anchor.dataset.lawCite);
   preview=kind==='eu'?lawEUPreview(bits):swLawPreview(bits);
@@ -794,6 +864,7 @@ function showEU(anchor,pin=false){
  const pick=euPanel.querySelector('.eu-pick');
  if(pick)pick.onchange=()=>{
   euPanel.querySelector('.eu-entry').innerHTML=(preview?preview.options[Number(pick.value)].html:euArticle(ref,Number(pick.value)));
+  if(regulation)euPanel.querySelector('.eu-head .eu-meta').textContent=regulationMeta(regulation,regulation.items[Number(pick.value)]);
   revealEUPassage();
  };
  revealEUPassage();
@@ -804,6 +875,7 @@ function revealEUPassage(){
  scroll.scrollTop=0;
  placeEU();
  if(!euPanel.matches(':popover-open'))return;
+ if(prepReg?.refs[euTrigger?.dataset.euRef]?.note)return;
  const mark=scroll.querySelector('.eu-primary .eu-highlight');
  const pos=mark?.getClientRects()[0];
  if(!pos)return;

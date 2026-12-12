@@ -1,8 +1,10 @@
 # Granskningsstatus för tillsynslagsläsaren
 
-Uppdaterad 12 december 2026 efter körning 15. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 15](KORNING-15.md)
+Uppdaterad 12 december 2026 efter körning 16. [Öppna läsaren](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 16](KORNING-16.md)
 
 ## Slutsats
+
+Körning 16 gäller kapitalbaskraven för tredjelandsfilialer i 5 b kap. 4 och 5 §§. De svenska miljardbeloppen är korrekt återgivna från SFS. I artikel 48e.1 anges beloppen i miljoner. Jämförelsen i läsaren omfattar nu även hur direktivet återges i propositionen.
 
 Körning 15 omfattar 1 a och 5 a kap. Två saknade direktivhänvisningar har lagts till. Läsaren har fått mer precisa markeringar och källanmärkningar om bland annat beslutsfrister och modellkrav. Lagtext och förarbetsutdrag är oförändrade.
 
@@ -14,7 +16,7 @@ Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lyd
 
 **Aktualitet.** Den 12 december 2026 stämde alla 18 poster med Regeringskansliets register, till och med SFS 2026:1081. Grundvyn använder svenskt datum när läsaren öppnas. Ändringar som ännu inte finns i underlaget behöver föras in separat.
 
-**Rättsfråga utanför läsaren.** I 5 b kap. 4 och 5 §§ enligt [SFS 2026:1072 s. 19](https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1072.pdf#page=19) anges högre fasta minimibelopp än i [artikel 48e.1 i kapitaltäckningsdirektivet](https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:02013L0036-20270111#art_48e). Läsaren upplyser om skillnaden. En bedömning av genomförandet kräver en separat utredning.
+**Uppföljning av minimibeloppen.** I 5 b kap. 4 och 5 §§ enligt [SFS 2026:1072 s. 19](https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1072.pdf#page=19) anges högre fasta minimibelopp än i [artikel 48e.1 i kapitaltäckningsdirektivet](https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:02013L0036-20270111#art_48e). Källkontrollen finns i [körning 16](KORNING-16.md). En separat bedömning finns under [Rättsutredningar](https://intenze1337.github.io/tillsynslagen-lasare/#rattsutredningar).
 
 ## Vad som har granskats
 
@@ -37,8 +39,9 @@ Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lyd
 | 13 | Ö8, förordningshänvisningar i förarbetena | 182 hänvisningar till CRR och 97 till IFR, med 449 historiska artikeltexter. | [Körning 13](KORNING-13.md) |
 | 14 | Ö11a, redaktionella åtgärder i 2, 5 och 8 kap. | Kompletterade markeringar, källanmärkningar och artikel 18 i värdepappersbolagsdirektivet. | [Körning 14](KORNING-14.md) |
 | 15 | EU-genomförandet i 1 a och 5 a kap., 64 lydelser | Kompletterade hänvisningar, snävare markeringar och källanmärkningar. | [Körning 15](KORNING-15.md) |
+| 16 | 5 b kap. 4 och 5 §§ | Verifierade minimibelopp, källanmärkningar och markeringar i artikel 48e.1. | [Körning 16](KORNING-16.md) |
 
-Efter körning 15 innehåller indexet 124 källor, 296 lydelser, 1 589 passager, 6 030 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
+Efter körning 16 innehåller indexet 124 källor, 296 lydelser, 1 589 passager, 6 030 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
 
 ## Tidigare rättelser i PR 1–6
 
@@ -87,4 +90,4 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 
 - Körning 1–10 utfördes av Claude och körning 11–13 av ChatGPT. Tidigare rapporter och rådata finns i ägarens privata granskningsmapp. Rapporten för körning 11 skrevs innan PR 8 publicerades.
 - [Körning 12](KORNING-12.md) innehåller metod, källor och avgränsningar. [Kontrollistan](tabellpar-6c.json) bygger på de 90 posterna från körning 6c och tillägget från 6d.
-- [Granskningsanvisningarna](README.md) beskriver hur man bygger indexet, jämför versioner, kör testerna och kontrollerar registret. [Körning 15](KORNING-15.md) omfattar 39 automatiska tester.
+- [Granskningsanvisningarna](README.md) beskriver hur man bygger indexet, jämför versioner, kör testerna och kontrollerar registret. [Körning 16](KORNING-16.md) omfattar 43 automatiska tester.

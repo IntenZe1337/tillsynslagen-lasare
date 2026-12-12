@@ -263,3 +263,6 @@ body:has(#studies[open]){overflow:hidden}
   .side-menu button{padding:.68rem .9rem;font-size:.95rem}
 }
 @media print{.side-menu,#studies{display:none!important}}
+.capital-note details{margin-top:.45rem}
+.capital-note summary{color:var(--green);cursor:pointer;font-size:.88rem;font-weight:600}
+.capital-note details p{margin:.5rem 0 0}

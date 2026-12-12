@@ -60,9 +60,15 @@ function exactCommentLaw(s,v){
  return options.length===1?options[0]:null;
 }
 function sourceNotice(v){
- if(!['K5bP4','K5bP5'].includes(v.id)||v.sfs!=='2026:1072')return '';
- const amount=v.id==='K5bP4'?'10':'5';
- return '<p class="notice"><strong>Skillnad mellan källorna.</strong> I den svenska lagtexten står '+amount+' miljarder euro. I '+orig(data.directive_articles['C27/48e'].url,'artikel 48e.1 i kapitaltäckningsdirektivet')+' anges '+amount+' miljoner euro som fast minimibelopp. Kontrollera tillämplig lydelse inför en bedömning.</p>';
+ if(v.sfs!=='2026:1072'||!['K5bP4','K5bP5'].includes(v.id))return '';
+ const first=v.id==='K5bP4';
+ const amount=first?'10':'5',ref=first?'r349':'r350',letter=first?'a':'b';
+ const sec=data.comment_reason_sections['2025/26:253/8.7'];
+ return '<div class="editorial-note capital-note" role="note"><strong>Skillnad mellan källorna · fast minimibelopp</strong>'+
+  orig(v.url,'SFS 2026:1072')+' anger '+amount+' miljarder euro. I '+noteLink(ref,'artikel 48e.1 '+letter)+' i kapitaltäckningsdirektivet anges '+amount+' miljoner euro.'+
+  '<details><summary>Jämför beloppen och förarbetena</summary>'+
+  '<p>Båda texterna anger '+(first?'2,5':'0,5')+' procent av skuldunderlaget. Det högsta av procentbeloppet och respektive minimibelopp gäller. Skillnaden på 1 000 gånger avser de fasta beloppen.</p>'+
+  '<p>I '+orig(sec.url.replace(/#page=\d+$/,'#page=214'),'prop. 2025/26:253 s. 214')+' återges även direktivets belopp i miljarder. Direktivet anger miljoner i både den svenska och den engelska versionen. Se även '+orig('https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1619','direktiv (EU) 2024/1619, artikel 1.13')+'.</p></details></div>';
 }
 function framedLaw(v){
  if(!v)return '<p class="notice">Ingen exakt laglydelse kunde knytas till den här kommentaren.</p>';
@@ -495,6 +501,7 @@ const transferNote='Enligt '+noteLink('89','artikel 27f.1')+' ska varje berört 
 const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar för skriftlig bekräftelse av underrättelsen. I 24 § omfattar fristen även bekräftelse av kompletteringar. Det är ingen frist för tillståndsbeslutet.';
 const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
 const commentNotes={
+ 'K5bP4/2026:1072':'På s. 402 hänvisar propositionen till kapitalbasinstrument i tillsynsförordningen. För vilka medel som får räknas in, se även '+noteLink('r351','artikel 48e.2')+' och '+orig('https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page=3','6 kap. 1 § FFFS 2026:10')+'. Där anges bland annat kontanter och vissa statsobligationer.',
  'K1aP1/2026:1072':'För godkännande av holdingföretag, se '+noteLink('45','artikel 21a.1')+' och '+orig('https://www.regeringen.se/contentassets/cd9136b04f8d49bb99ada4c99cb1e655/eus-bankpaket-prop.-202526253.pdf#page=139','prop. 2025/26:253 avsnitt 5.5, s. 139')+'. Den hänvisning till avsnitt 5.3 som står i kommentaren avser ett annat ämne.',
  'K1aP10/2026:1072':noteLink('70','Artikel 27a.7')+' skiljer mellan företag i samma grupp enligt artikel 113.6 och företag i samma institutionella skyddssystem enligt artikel 113.7 i tillsynsförordningen. I 10 § används ett gemensamt uttryck för båda hänvisningarna. Bestämmelsen rör FI:s prövning av en ansökan.',
  'K1aP42/2026:1072':noteLink('131','Artikel 27i.8')+' räknar två arbetsdagar från avslutad bedömning. I 42 § räknas fristen för underrättelse från bedömningsperiodens utgång. Se kommentaren nedan om en bedömning som avslutas tidigare.',
@@ -519,6 +526,7 @@ const commentNotes={
  'K8P4/2021:481':noteLink('493','Artikel 53.1')+' gäller holdingföretag med blandad verksamhet. För åtgärder mot värdepappersinriktade holdingföretag, se särskilt '+noteLink('494','artikel 54')+' i värdepappersbolagsdirektivet.'
 };
 const sectionNotes={
+ '2025/26:253/8.7':'På s. 214 anges 10 respektive 5 miljarder euro även i beskrivningen av direktivet. De fasta minimibeloppen i '+noteLink('r349','artikel 48e.1 a')+' och '+noteLink('r350','48e.1 b')+' är 10 respektive 5 miljoner euro. I 5 b kap. 4 och 5 §§ står det miljarder.',
  '2025/26:253/7.4.1':'Hänvisningen till artiklarna 119.2 och 160 b avser '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02017L1132-20200101','det kodifierade bolagsrättsliga direktivet (EU) 2017/1132')+'.',
  '2025/26:253/8.4':'Hänvisningen till artikel 15 avser '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32014L0049','direktiv 2014/49/EU om insättningsgarantisystem')+'.',
  '2025/26:253/7.3':'I avsnittet hänförs tioprocentsgränsen till punkt 1. Den står i '+noteLink('r269','artikel 27f.2 första stycket')+' och avser tillgångar eller skulder var för sig. '+transferTime,

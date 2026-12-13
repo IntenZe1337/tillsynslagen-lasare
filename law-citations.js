@@ -13,6 +13,10 @@ function euScope(token,lines){
   if(index<0)return null;
   selected=lines.slice(starts[index][1],starts[index+1]?.[1]??lines.length);narrow=true;
  }
+ // In CRD 48i(2) the second subparagraph includes its list of indicators.
+ if(token==='48i.2 andra stycket'&&selected[1]?.startsWith('Vid tillämpning av punkt 1 b och c')&&selected.at(-1)?.startsWith('i) ')){
+  return displayLines(selected.slice(1));
+ }
  if(definition){
   const idx=selected.findIndex(l=>l.startsWith('('+definition+') ')||l.startsWith('\x01'+definition+'. ')||l.startsWith(definition+') '));
   if(idx<0)return null;
@@ -111,7 +115,18 @@ function sectionNums(group,candidates=[]){
 function refAnchor(label,spec,href,kind){
  return '<a class="'+kind+'" data-law-cite="'+e(JSON.stringify(spec))+'" href="'+e(href)+'" aria-haspopup="dialog">'+e(label)+'</a>';
 }
+// The consolidated act uses the same anchor for the outgoing and incoming texts.
+function branchResolution(sfs,target,date){
+ return sfs==='2015:1016'&&target==='K8P12'&&date>='2027-01-11'?
+  'https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1073.pdf#page=5':'';
+}
 function swLawPreview([scope,date,targets,sfs,name]){
+ const resolution=targets.length===1&&branchResolution(sfs,targets[0],date);
+ if(resolution){
+  const html='<p class="eu-note">Riksgäldskontoret får under särskilda förutsättningar vidta åtgärder mot en EES-filial. Bestämmelsen omfattar flera åtgärder. Kontrollera särskilt om verksamheten upphör enligt 5 b kap. 7 § tillsynslagen.</p>'+
+   '<p>'+orig(resolution,'Öppna 8 kap. 12 § i SFS 2026:1073, s. 5')+' · '+orig(extURL(sfs),'Kontrollera senare ändringar hos riksdagen')+'</p>';
+  return {citation:name,meta:'Redaktionellt förtydligande · ändringen den 11 januari 2027',notes:'',options:[{label:'8 kap. 12 §',html}]};
+ }
  const published=lawCitations.sw?.[sfs];
  const url=sfs?extURL(sfs):'';
  const options=targets.map(target=>{
@@ -161,7 +176,7 @@ function sourceReferences(t,date,provisionId){
    const known=Object.keys(lawCitations.sw?.[sfs]||{}).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
    const targets=sectionNums(m.groups.group,known).map(n=>prefix+n);
    if(targets.length){
-    const target=targets[0],link=extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]||sfs===terrorAct[1]?'#'+target:'');
+    const target=targets[0],link=branchResolution(sfs,target,date)||extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]||sfs===terrorAct[1]?'#'+target:'');
     refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,targets,sfs,name],link,'xref')]);
    }
   }else if(cap&&!/^(?:lagen|förordningen|kapitaltäckningslagen|aktiebolagslagen|offentlighets- och sekretesslagen|rättegångsbalken)\b/i.test(rest)){

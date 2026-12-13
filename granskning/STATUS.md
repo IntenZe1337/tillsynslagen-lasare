@@ -1,12 +1,16 @@
 # Granskningsstatus för Tillsynslagen
 
-Uppdaterad 13 december 2026 efter körning 21. [Öppna Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 21](KORNING-21.md)
+Uppdaterad 13 december 2026 efter körning 22. [Öppna Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/) · [Rapport för körning 22](KORNING-22.md)
 
 ## Slutsats
 
+**Körning 22, P6.7.** Samtliga 14 lydelser i [5 b kap. den 11 januari 2027](https://intenze1337.github.io/tillsynslagen-lasare/?lydelse=2027-01-11#K5bP1) och 61 förarbetsposter har granskats. Hänvisningen till resolutionslagen och markeringen av artikel 48i.2 andra stycket är rättade. Anmärkningar vid tolv kommentarer, två avsnitt och två tabellrader skiljer källfel och tolkningsfrågor åt. Originaltexterna och indexet är oförändrade. Se [rapporten](KORNING-22.md), [rapporteringsdagarna](KORNING-22.md#rapportering) och [144 protokollrader](sakprovning-22.csv).
+
+**Prioritera före den 11 januari 2027** en oberoende bedömning av [kapitalbeloppen](https://intenze1337.github.io/tillsynslagen-lasare/?lydelse=2027-01-11#K5bP4), tillståndsplikten vid befintliga avtal och återkallelse i förhållande till krav på dotterföretag. Följ upp kundkrets, klassbyte, deposition och undantag från rapportering. Nästa etapp är P6.8 om värdepappersbolag och värdepappersföretagskoncerner i 2 a, 3 a, 4 a, 5 a och 7 a kap.
+
 **Körning 21, P6.6.** De 51 lydelserna i 6, 9, 10 och 11 kap. och 273 förarbetsposter har granskats. En saknad tabellkoppling och två tillhörande EU-kopplingar har återställts vid [10 kap. 2 § den 10 januari 2030](https://intenze1337.github.io/tillsynslagen-lasare/?lydelse=2030-01-10#K10P2~tables). Tolv kommentarer och sex tabellrader har fått separata källanmärkningar. Lagtext och källutdrag är oförändrade. Se [rapporten](KORNING-21.md) och [494 protokollrader](sakprovning-21.csv).
 
-**Prioritera i uppföljningen** vilken part som avses vid förlängning och när ett avslagsbeslut måste kommuniceras vid [väsentliga förvärv](https://intenze1337.github.io/tillsynslagen-lasare/#K10P3~tables). Pröva även stödet för [hänskjutande till EBA](https://intenze1337.github.io/tillsynslagen-lasare/#K6P4~comment). P6.7 bör samordna granskningen av 5 b kap. med [rapportering](https://intenze1337.github.io/tillsynslagen-lasare/?lydelse=2027-01-11#K6P1~comment) och [avgifter](https://intenze1337.github.io/tillsynslagen-lasare/#K9P1~comment) vid övergången till de nya filialreglerna.
+**Prioritera i uppföljningen** vilken part som avses vid förlängning och när ett avslagsbeslut måste kommuniceras vid [väsentliga förvärv](https://intenze1337.github.io/tillsynslagen-lasare/#K10P3~tables). Pröva även stödet för [hänskjutande till EBA](https://intenze1337.github.io/tillsynslagen-lasare/#K6P4~comment).
 
 **Körning 20, P6.5.** Granskningen av 3, 4 och 7 kap. omfattar 55 lydelser och 140 förarbetsposter. I modulen har markeringen av artikel 113.2 andra stycket avgränsats. Fel i de officiella källorna har fått separata jämförelser. Lagtext och kopplingar är oförändrade. Se [rapporten](KORNING-20.md) och [284 protokollrader](sakprovning-20.csv).
 
@@ -61,8 +65,9 @@ Tidigare kontroller omfattade lagtext, giltighetstider och rubriker för 296 lyd
 | 19 | P6.4, 1 och 1 a kap. | 619 kontrollrader. Återställd lagtext, rättade länkar och tabellkopplingar, fördjupade källanmärkningar. | [Körning 19](KORNING-19.md) |
 | 20 | P6.5, 3, 4 och 7 kap. | 284 kontrollrader. Rättad EU-markering, jämförelser mellan lydelser och språk samt konsekvenskontroll mot 1 a och 8 kap. | [Körning 20](KORNING-20.md) |
 | 21 | P6.6, 6, 9, 10 och 11 kap. | 494 kontrollrader. Återställd tabellkoppling. Jämförelse med förordningar och myndighetsföreskrifter, bl.a. om frister, uppgiftskrav och avgifter. | [Körning 21](KORNING-21.md) |
+| 22 | P6.7, 5 b kap. | 144 kontrollrader. Tillämpning i tiden, klass, kapital, likviditet, styrning, rapportering och tillsyn. Två hänvisningsfel i modulen rättade. | [Körning 22](KORNING-22.md) |
 
-Efter körning 21 innehåller indexet 124 källor, 296 lydelser, 1 617 passager, 6 147 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
+Efter körning 22 innehåller indexet 124 källor, 296 lydelser, 1 617 passager, 6 147 kopplingar och 287 maskinella observationer. En observation kan exempelvis vara en tabellrad som gäller ett helt kapitel. Samma direktivartikel kan förekomma i flera tabeller och vid flera lydelser.
 
 ## Tidigare rättelser i PR 1–6
 
@@ -88,17 +93,17 @@ Fel i originalen som läsaren inte återger, och som därför inte kräver någo
 
 | Nr | Bedömning den 12 december 2026 | Kvar att göra |
 |---|---|---|
-| Ö1 | Alla 88 förekomster har en reservlänk. Sex SFS-tryck finns som PDF och SFS 2014:969 som text. | Även i körning 21 misslyckades försöken att nå de sex PDF-originalen. Riksdagens text för 2014:969 har använts. Behåll reserverna. |
+| Ö1 | Alla 88 förekomster har en reservlänk. Sex SFS-tryck finns som PDF och SFS 2014:969 som text. | Även i körning 22 misslyckades försöken att nå de sex PDF-originalen. Riksdagens text för 2014:969 har använts. Behåll reserverna. |
 | Ö2 | Samtliga 678 ställen jämfördes i körning 11. De motsvarade 317 olika förhandsvisningar. Upprepningar granskades tillsammans. | Ingen ny stickprovskörning planerad. Se även Ö11. |
 | Ö3 | Remissvar från sex äldre remisser är bara delvis tillgängliga. | Begär vid behov ut svaren från Finansdepartementet. |
 | Ö4 | Hemställan och framställan bakom A09, A14 och A16 återges i propositionerna. | Hämta originalen om ett ärende kräver det. |
 | Ö5 | Åtgärdad. Överordnade rubriker visas vid 42 paragrafer i 1 a kap. | Kontrollera rubrikhierarkin vid framtida ändringar. |
 | Ö6 | Åtgärdad. Lagrådets allmänna synpunkter 2014 finns i förarbetsförteckningen. | Lägg till nya lagövergripande uttalanden vid behov. |
-| Ö7 | Körning 17 återställde två saknade propositionssidor. 340 klickbara hänvisningar på 325 rader i sex propositionstabeller. | Körning 19 rättade mål vid artikel 27i.2. I körning 20 särredovisas kapitelhänvisningen vid artikel 110a. Körning 21 återställde kopplingen till 10 kap. 2 § vid artikel 44a.1 och 44a.2. Kontrollera varje uppräknad paragraf i cellen. |
-| Ö8 | Åtgärdad för numrerade artikelhänvisningar i läsarens utdrag. I körning 20 preciserades markeringen av CRD 113.2 andra stycket. Antalen inkluderar upprepningar mellan korta och långa utdrag. | Vid nya utdrag behöver rättsakt, lydelse och markering kontrolleras. |
-| Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Registerkontrollen i körning 21 gav 18 matchande poster t.o.m. 2026:1081. Bevakning och baslinje är oförändrade. |
-| Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Körning 19–21 avser tillsynslagens del av blandade rader. Övriga lagar kvarstår. |
-| Ö11 | Körning 17 omfattar 904 förarbetsposter. 130 avgränsade iakttagelser har förts in i [kontrollistan](kallkontroll-17.csv). | [Körning 18](KORNING-18.md) och [19](KORNING-19.md) omfattar 2, 5 och 8 respektive 1 och 1 a kap. [20](KORNING-20.md) omfattar 3, 4 och 7 kap. [21](KORNING-21.md) omfattar 6, 9, 10 och 11 kap. Fortsätt med P6.7. Oberoende granskning kvarstår, särskilt av 5 kap. 4 § och 8 kap. 2 a och 2 c §§. |
+| Ö7 | Körning 17 återställde två saknade propositionssidor. 340 klickbara hänvisningar på 325 rader i sex propositionstabeller. | Körning 19 rättade mål vid artikel 27i.2. I körning 20 särredovisas kapitelhänvisningen vid artikel 110a. Körning 21 återställde kopplingen till 10 kap. 2 § vid artikel 44a.1 och 44a.2. Körning 22 skiljer kapitelraden för artikel 47.1 från 32 paragrafanknutna rader. Kontrollera varje uppräknad paragraf i cellen. |
+| Ö8 | Åtgärdad för numrerade artikelhänvisningar i läsarens utdrag. I körning 20 preciserades markeringen av CRD 113.2 andra stycket. Körning 22 rättade markeringen av artikel 48i.2 andra stycket i lagtexten. Antalen inkluderar upprepningar mellan korta och långa utdrag. | Vid nya utdrag behöver rättsakt, lydelse och markering kontrolleras. |
+| Ö9 | Daglig extern bevakning är aktiv kl. 09 svensk tid. Den meddelar avvikelser. | Registerkontrollen i körning 22 gav 18 matchande poster t.o.m. 2026:1081. Bevakning och baslinje är oförändrade. |
+| Ö10 | Rader om andra lagar har inte korrekturlästs systematiskt. | Körning 19–22 avser tillsynslagens del av blandade rader. Övriga lagar kvarstår. |
+| Ö11 | Körning 17 omfattar 904 förarbetsposter. 130 avgränsade iakttagelser har förts in i [kontrollistan](kallkontroll-17.csv). | [Körning 18](KORNING-18.md) och [19](KORNING-19.md) omfattar 2, 5 och 8 respektive 1 och 1 a kap. [20](KORNING-20.md) omfattar 3, 4 och 7 kap. [21](KORNING-21.md) omfattar 6, 9, 10 och 11 kap. [22](KORNING-22.md) omfattar 5 b kap. Fortsätt med P6.8. Oberoende granskning kvarstår, särskilt av 5 kap. 4 § och 8 kap. 2 a och 2 c §§. |
 
 ## Förbehåll om granskningen
 

@@ -185,6 +185,23 @@ tableData.tabeller.forEach((t,ti)=>(t.rader||[]).forEach((x,ri)=>{
 // Keep the original table cell intact in both views. The draft's numbering
 // is assessed against its own proposal, not against the later SFS alone.
 function tableSourceNote(t,x){
+ if(t.dokument==='prop. 2025/26:124'&&x.artikel==='44a.1 och 44a.2'){
+  return editorialNote('I den ursprungliga ändringslagen stod bemyndigandet i 10 kap. 2 § 3. När uppgiftskravet börjar gälla den 10 januari 2030 finns det i punkt 11 enligt SFS 2026:1081.','clarify');
+ }
+ if(t.dokument==='prop. 2025/26:253'){
+  switch(x.artikel){
+   case '27a.13':
+    return editorialNote('Vid invändning kräver artikel 27a.13 skriftlig underrättelse inom två arbetsdagar efter avslutad bedömning och före bedömningsperiodens slut. '+supervisionOrder('9 e § förordningen (2014:993)')+' räknar två arbetsdagar för expediering från beslutet. Hur ska kraven förenas om FI beslutar sista dagen? Se 1 a kap. 14 §.','question');
+   case '48e.2':
+    return editorialNote('Tabellen anger punkt 8 om depositionskontot. Vilka poster som får räknas in regleras med stöd av 10 kap. 2 § 7. Jämför '+bankPage(413)+' och '+orig('https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page=3','6 kap. 1–2 §§ FFFS 2026:10')+'.','deviation');
+   case '65.4a vi':
+    return editorialNote('Uppdragstagare står i 6 kap. 1 § första stycket 5 till och med den 10 januari 2027 och i punkt 6 från den 11 januari. Undersökningsbefogenheten står kvar i 8 § 2.','clarify');
+   case '97.4, 98.1 k, 98.9 och 98.10':
+    return editorialNote('Punkt 11 avser information från moderföretag. För översyn och utvärdering enligt artiklarna 97–101, se '+supervisionOrder('9 § förordningen (2014:993)')+'.','deviation');
+   case '104b.4a':
+    return editorialNote('Artikel 104b.4a gäller översyn av vägledningen om ytterligare kapitalbas när kapitalgolvet binder. Punkt 12 gäller särskilda kapitalbaskrav. Se även 2 kap. 1 c § och '+supervisionOrder('9 § andra stycket förordningen (2014:993)')+'.','question');
+  }
+ }
  if(t.dokument==='prop. 2020/21:173'&&x.artikel==='12'){
   return editorialNote('Artikel 12 gäller hemlandstillsyn. I 1 kap. 6 § står en upplysning om betalningsinstitut. För FI:s behörighet, jämför 1 kap. 4 § och '+orig(tablePage(t,263),'kommentaren på s. 263')+'.','deviation');
  }
@@ -525,6 +542,11 @@ const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar
 const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
 // These comparisons are editorial, independent of the proposition's own links.
 for(const [key,citation,id,index] of [
+ ['delayedExchange','Artikel 49.2 första stycket','I21/49',6],
+ ['branchStandards','Artikel 48l.1 fjärde stycket','C26/48l',3],
+ ['confidentialExchange','Artikel 58a.3','C26/58a',10],
+ ['authorisationNotice','Artikel 8a.3a andra stycket','C26/8a',4],
+ ['esapReporting','Artikel 44a.1 första stycket','I26/44a',0],
  ['temporaryGroup','Artikel 21a.6 d','C26/21a',38],
  ['participation','Artikel 108.4','C21/108',4],
  ['protectionScheme','Artikel 91.4 b i','C26/91',47],
@@ -550,7 +572,10 @@ for(const [key,citation,id,index] of [
 ]){
  data.directive_previews[key]={citation,editorial:true,items:[{id,scope:'Redaktionell jämförelse',extract:[data.directive_articles[id].lines.at(index)]}]};
 }
-const floorRule=orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/','9 § andra stycket förordningen (2014:993)');
+function supervisionOrder(title){
+ return orig('https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014993-om-sarskild-tillsyn-och_sfs-2014-993/',title);
+}
+const floorRule=supervisionOrder('9 § andra stycket förordningen (2014:993)');
 // The comparison always uses the specified historical edition, even in the timeline.
 function compareEdition(id,sfs){
  const v=lookup.get(id).versions.find(x=>x.sfs===sfs);
@@ -561,6 +586,18 @@ function bankPage(n){
 }
 const definitionNote='I 1 kap. 2 § första stycket 4 a står artikel 4.1.26 i värdepappersbolagsdirektivet. Artikel 4 gäller behöriga myndigheter. Definitionen av holdingföretag med blandad verksamhet finns i '+noteLink('9','artikel 3.1.26')+'. Se även '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=643','prop. 2020/21:173 s. 643')+'.';
 const reviewLevels={
+ 'K6P1/2026:1072':'deviation',
+ 'K6P2/2026:637':'question',
+ 'K6P3/2026:1072':'clarify',
+ 'K6P4/2014:968':'deviation',
+ 'K6P4/2021:481':'question',
+ 'K6P10a/2025:186':'clarify',
+ 'K6P12/2024:876':'clarify',
+ 'K9P1/2021:481':'clarify',
+ 'K10P2/2026:1072':'deviation',
+ 'K10P2/2026:1081':'deviation',
+ 'K10P3/2026:1072':'deviation',
+ 'K11P1/2018:856':'clarify',
  'K3P6/2026:1072':'clarify',
  'K3P1/2020:1213':'deviation','K3P1/2021:481':'deviation','K3P1/2026:1072':'clarify',
  'K3P3/2021:481':'question','K3P4/2020:1213':'question','K3P4/2021:481':'question',
@@ -599,6 +636,18 @@ const controlsAbroad='För undantag krävs ansökan från ett ansvarigt företag
 const thirdCountrySupervisor='Hänvisningen till 4 kap. 2–4 §§ missar huvudregeln i 1 § och tar med rapporten i 4 §. Den ändrades till 1–3 §§ den 26 juni 2021. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=197','prop. 2020/21:173 s. 197–198')+'. Den senare lydelsen visas för jämförelse.';
 const thresholdGroup='Minst två företag i den angivna kretsen inom EES krävs, varav minst ett i Sverige. Filialerna räknas med i tillgångsbeloppet, inte som ytterligare företag. Exakt 40 miljarder euro räcker. Fristen den 30 december 2023 gällde bara grupper som uppfyllde villkoren den 27 juni 2019. Se '+orig(data.transition_rules['2020:1213-3'].url,'övergångspunkt 3')+' och '+noteLink('intermediateDate','artikel 21b.8')+'.';
 const commentNotes={
+ 'K6P1/2026:1072':'Punkt 3 gäller från den 11 januari 2027 när FI begär upplysningar. För återkommande rapportering hänvisar '+orig('https://www.fi.se/contentassets/5ee61b8c01c84660a03edf1dc61cd08f/fs2620.pdf#page=2','3 § FFFS 2020:27 i lydelsen enligt FFFS 2026:20')+' till en delegerad förordning. '+noteLink('branchStandards','Artikel 48l.1 i kapitaltäckningsdirektivet')+' avser tekniska standarder för genomförande. '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:32026R1757','Genomförandeförordning (EU) 2026/1757')+' tillämpas från den 28 mars 2027. Se artiklarna 1–5 och 7.',
+ 'K6P2/2026:637':'”Även” i tredje stycket anger ingen tidpunkt. Kommentaren och '+noteLink('esapReporting','artikel 44a.1 i värdepappersbolagsdirektivet')+' anger samtidigt med offentliggörandet. Direktivet gäller information enligt artikel 44. Hur långt sträcker sig inlämningskravet för moderföretag som bara omfattas av första stycket?',
+ 'K6P3/2026:1072':'Första stycket är en skyldighet i den utsträckning EU-rätten anger. Vid en begäran om undantag enligt '+noteLink('authorisationNotice','artikel 8a.3a')+' ska FI underrätta EBA vid mottagandet. Månaden gäller EBA:s yttrande. Andra stycket ger en möjlighet under särskilda villkor. Enligt '+noteLink('confidentialExchange','artikel 58a.3')+' får andra uppgifter än aggregerade eller anonymiserade bara utbytas i myndighetens lokaler.',
+ 'K6P4/2021:481':'Artikel 48.7 gäller oenighet om ett tillsynskollegiums funktion. Vid dröjsmål eller en avslagen begäran om samarbete finns en särskild möjlighet att hänskjuta ärendet enligt '+noteLink('delayedExchange','artikel 49.2 i värdepappersbolagsdirektivet')+'. Varken 4 eller 5 § nämner den artikeln. Pröva även 3 § och '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/PDF/?uri=CELEX%3A02010R1093-20251110','artikel 19.1 i EBA-förordningen')+'.',
+ 'K6P4/2014:968':'I kommentaren till 4 § nämns också artiklarna 43.5, 50 och 51. I lagtexten finns hänvisningarna till 43.5, 50.4 och 51.2 i 5 §, som trädde i kraft först den 1 oktober 2015.',
+ 'K6P10a/2025:186':'Ett års fängelse ska ingå i straffskalan. Det krävs inte ett minimistraff på ett år. Enligt '+orig('https://data.riksdagen.se/dokument/HC0365.pdf#page=211','prop. 2024/25:65 s. 211–212')+' bedömer myndigheten behovet i det enskilda fallet och företaget prövar formellt om begäran uppfyller kraven. Tystnadsplikten omfattar redan begäran. Vid utlämnande enligt 11 § kräver ett meddelandeförbud enligt 12 § ett särskilt beslut.',
+ 'K6P12/2024:876':'Kommentaren nämner både undersökningsledare och åklagare. Vid självständigt förverkande är det åklagaren som begär uppgifterna enligt 11 § 2 och kan besluta om förbud. Pröva behov, varaktighet och upphörande särskilt. För straffansvaret, se 8 kap. 9 §.',
+ 'K9P1/2021:481':'Skilj mellan '+orig('https://data.riksdagen.se/dokument/sfs-2007-1135.html','årliga avgifter')+', '+orig('https://data.riksdagen.se/dokument/sfs-2001-911.html','avgift för ett visst prövningsärende')+' och kostnaden för särskild fackkunskap. Bemyndigandet i 10 kap. 3 § avser bara de två första styckena. Först den 11 januari 2027 tillkommer ärendena enligt 1 a kap. 38 och 56 §§ i '+orig('https://svenskforfattningssamling.se/sites/default/files/sfs/2026-11/SFS2026-1936.pdf#page=3','avgiftstabellen')+'.',
+ 'K10P2/2026:1072':'På '+bankPage(412)+' står att tidigare punkt 2 blir punkt 5. Offentliggörandet finns i punkt 4. Punkt 5 gäller upplysningar till FI. Kontrollera även '+supervisionOrder('17 och 17 a §§ förordningen (2014:993)')+'. I 17 § 13 anges enbart kreditinstitut, i lagens punkt 13 även värdepappersbolag. Föreskrifter enligt punkt 14 om hur uppgifter lämnas får meddelas av Polismyndigheten.',
+ 'K10P2/2026:1081':'I lagförslaget på '+bankPage(126)+' och i SFS 2026:1081 står ”en filial” i punkt 9. Vid kommentaren på '+bankPage(426)+' och i '+orig('https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1093.pdf','17 § 9 i SFS 2026:1093')+' står ”en tredjelandsfilial”. Hänvisningen till 5 b kap. 8 och 9 §§ talar mot en utvidgning. Punkt 11 omfattar nu också information till FI.',
+ 'K10P3/2026:1072':'Kommentaren nämner underrättelse om avyttring. Den regleras i 1 a kap. 20 § och saknas i uppräkningen av handläggningsärenden. I '+supervisionOrder('9 f § förordningen (2014:993)')+' hänvisas till 1 a kap. 25 § vid fusion. Ansökningsskyldigheten finns i 27 §. Se även 36 § om helägt dotterbolag.',
+ 'K11P1/2018:856':'Det strukna undantaget öppnar inte för överklagande av FI:s normbeslut. Se '+orig('https://data.riksdagen.se/dokument/sfs-2007-515.html','30 § myndighetsförordningen')+'. För enskilda beslut, pröva även '+orig('https://data.riksdagen.se/dokument/sfs-2017-900.html','41–44 §§ förvaltningslagen')+'. FI får bestämma att beslutet gäller omedelbart. Domstolen kan tillfälligt stoppa verkan enligt '+orig('https://data.riksdagen.se/dokument/sfs-1971-291.html','28 § förvaltningsprocesslagen')+'.',
  'K3P6/2026:1072':'Skilj tillsynen över lämplighet från FI:s möjligheter att ingripa. I 8 kap. 2 b § anges styrelseledamot och verkställande direktör. För nyckelpersoner måste även personkretsen i 3 kap. 11 § kontrolleras innan 8 kap. 2 d § tillämpas.',
  'K3P1/2020:1213':temporaryResponsibility,
  'K3P1/2021:481':temporaryResponsibility,
@@ -727,6 +776,16 @@ function reviewNote(key,source=''){
  if(key==='K2P1c/2021:481')text+=parallelLaw('K2aP3');
  if(key==='K2P1e/2021:481')text+=parallelLaw('K2aP2');
  const compare={
+  'K6P1/2026:1072':['K1aP56','2026:1072'],
+  'K6P2/2026:637':['K10P2','2026:1081'],
+  'K6P4/2014:968':['K6P5','2014:968'],
+  'K6P10a/2025:186':['K6P12','2024:876'],
+  'K6P12/2024:876':['K6P11','2024:876'],
+  'K9P1/2021:481':['K10P3','2014:968'],
+  'K10P2/2026:1072':['K10P2','2025:186'],
+  'K10P2/2026:1081':['K10P2','2026:1072'],
+  'K10P3/2026:1072':['K1aP20','2026:1072'],
+  'K11P1/2018:856':['K11P1','2014:968'],
   'K1P3a/2021:481':['K1P2','2021:481'],
   'K3P1/2020:1213':['K8P2a','2020:1213'],
   'K3P1/2021:481':['K8P2a','2020:1213'],

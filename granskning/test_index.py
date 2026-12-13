@@ -75,8 +75,8 @@ class AuditTests(unittest.TestCase):
         self.assertNotIn("K5aP1/2021:481", pack["lydelser"])
         with tempfile.TemporaryDirectory() as out:
             export(self.index, Path(out))
-            self.assertEqual(json.loads((Path(out)/"index.json").read_text()), self.index)
-            self.assertEqual(json.loads((Path(out)/"kapitel/5.json").read_text()), pack)
+            self.assertEqual(json.loads((Path(out)/"index.json").read_text(encoding="utf-8")), self.index)
+            self.assertEqual(json.loads((Path(out)/"kapitel/5.json").read_text(encoding="utf-8")), pack)
 
     def test_changes_ignore_order_and_track_source_edit(self):
         j = self.index

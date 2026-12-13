@@ -349,6 +349,10 @@ function euScope(token,lines){
   if(index<0)return null;
   selected=lines.slice(starts[index][1],starts[index+1]?.[1]??lines.length);narrow=true;
  }
+ // In CRD 48i(2) the second subparagraph includes its list of indicators.
+ if(token==='48i.2 andra stycket'&&selected[1]?.startsWith('Vid tillämpning av punkt 1 b och c')&&selected.at(-1)?.startsWith('i) ')){
+  return displayLines(selected.slice(1));
+ }
  if(definition){
   const idx=selected.findIndex(l=>l.startsWith('('+definition+') ')||l.startsWith('\x01'+definition+'. ')||l.startsWith(definition+') '));
   if(idx<0)return null;
@@ -447,7 +451,18 @@ function sectionNums(group,candidates=[]){
 function refAnchor(label,spec,href,kind){
  return '<a class="'+kind+'" data-law-cite="'+e(JSON.stringify(spec))+'" href="'+e(href)+'" aria-haspopup="dialog">'+e(label)+'</a>';
 }
+// The consolidated act uses the same anchor for the outgoing and incoming texts.
+function branchResolution(sfs,target,date){
+ return sfs==='2015:1016'&&target==='K8P12'&&date>='2027-01-11'?
+  'https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1073.pdf#page=5':'';
+}
 function swLawPreview([scope,date,targets,sfs,name]){
+ const resolution=targets.length===1&&branchResolution(sfs,targets[0],date);
+ if(resolution){
+  const html='<p class="eu-note">Riksgäldskontoret får under särskilda förutsättningar vidta åtgärder mot en EES-filial. Bestämmelsen omfattar flera åtgärder. Kontrollera särskilt om verksamheten upphör enligt 5 b kap. 7 § tillsynslagen.</p>'+
+   '<p>'+orig(resolution,'Öppna 8 kap. 12 § i SFS 2026:1073, s. 5')+' · '+orig(extURL(sfs),'Kontrollera senare ändringar hos riksdagen')+'</p>';
+  return {citation:name,meta:'Redaktionellt förtydligande · ändringen den 11 januari 2027',notes:'',options:[{label:'8 kap. 12 §',html}]};
+ }
  const published=lawCitations.sw?.[sfs];
  const url=sfs?extURL(sfs):'';
  const options=targets.map(target=>{
@@ -497,7 +512,7 @@ function sourceReferences(t,date,provisionId){
    const known=Object.keys(lawCitations.sw?.[sfs]||{}).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
    const targets=sectionNums(m.groups.group,known).map(n=>prefix+n);
    if(targets.length){
-    const target=targets[0],link=extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]||sfs===terrorAct[1]?'#'+target:'');
+    const target=targets[0],link=branchResolution(sfs,target,date)||extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]||sfs===terrorAct[1]?'#'+target:'');
     refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,targets,sfs,name],link,'xref')]);
    }
   }else if(cap&&!/^(?:lagen|förordningen|kapitaltäckningslagen|aktiebolagslagen|offentlighets- och sekretesslagen|rättegångsbalken)\b/i.test(rest)){
@@ -589,10 +604,10 @@ function sourceNotice(v){
  const first=v.id==='K5bP4';
  const amount=first?'10':'5',ref=first?'r349':'r350',letter=first?'a':'b';
  const sec=data.comment_reason_sections['2025/26:253/8.7'];
- return '<div class="editorial-note capital-note" role="note"><strong>Skillnad mellan källorna · fast minimibelopp</strong>'+
+ return '<div class="editorial-note capital-note review-deviation" role="note"><strong>Konstaterad avvikelse · fast minimibelopp</strong>'+
   orig(v.url,'SFS 2026:1072')+' anger '+amount+' miljarder euro. I '+noteLink(ref,'artikel 48e.1 '+letter)+' i kapitaltäckningsdirektivet anges '+amount+' miljoner euro.'+
   '<details><summary>Jämför beloppen och förarbetena</summary>'+
-  '<p>Båda texterna anger '+(first?'2,5':'0,5')+' procent av skuldunderlaget. Det högsta av procentbeloppet och respektive minimibelopp gäller. Skillnaden på 1 000 gånger avser de fasta beloppen.</p>'+
+  '<p>Båda texterna anger '+(first?'2,5':'0,5')+' procent av skuldunderlaget. Det högsta av procentbeloppet och respektive minimibelopp gäller. Skillnaden på 1 000 gånger avser de fasta beloppen. Direktivet anger miniminivåer. Skillnaden ger inte i sig stöd att ersätta det svenska beloppet med direktivets.</p>'+
   '<p>I '+orig(sec.url.replace(/#page=\d+$/,'#page=214'),'prop. 2025/26:253 s. 214')+' återges även direktivets belopp i miljarder. Direktivet anger miljoner i både den svenska och den engelska versionen. Se även '+orig('https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L1619','direktiv (EU) 2024/1619, artikel 1.13')+'.</p></details></div>';
 }
 function framedLaw(v){
@@ -717,6 +732,10 @@ function tableSourceNote(t,x){
   switch(x.artikel){
    case '27a.13':
     return editorialNote('Vid invändning kräver artikel 27a.13 skriftlig underrättelse inom två arbetsdagar efter avslutad bedömning och före bedömningsperiodens slut. '+supervisionOrder('9 e § förordningen (2014:993)')+' räknar två arbetsdagar för expediering från beslutet. Hur ska kraven förenas om FI beslutar sista dagen? Se 1 a kap. 14 §.','question');
+   case '48g.8':
+    return editorialNote('I '+branchRules(2,'4 kap. 1 § FFFS 2026:10')+' gäller granskningen 2 och 3 kap. Rapporten lämnas på FI:s begäran. Artikel 48g.8 avser kraven i hela artikeln och nämner inte detta villkor. Hur säkerställs att kraven täcks?','question');
+   case '48j.3':
+    return editorialNote('Läs 11 § när FI gör bedömningen, 13 § när FI invänder mot en annan myndighets bedömning och 12 § andra stycket när enighet uteblir. Se även '+bankPage(740)+' om Lagrådets förslag.','clarify');
    case '48e.2':
     return editorialNote('Tabellen anger punkt 8 om depositionskontot. Vilka poster som får räknas in regleras med stöd av 10 kap. 2 § 7. Jämför '+bankPage(413)+' och '+orig('https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page=3','6 kap. 1–2 §§ FFFS 2026:10')+'.','deviation');
    case '65.4a vi':
@@ -1067,6 +1086,11 @@ const transferTime='I '+noteLink('93','artikel 27f.3')+' gäller tio arbetsdagar
 const planNote='I '+noteLink('337','artikel 37.3')+' skiljs förbättring av en plan från återkallelse eller begränsning av tillståndet. Den lämpliga tidsfristen i 4 § andra meningen bestäms av FI och kan avvika från bolagets förslag. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=182','prop. 2020/21:173 s. 182')+'.';
 // These comparisons are editorial, independent of the proposition's own links.
 for(const [key,citation,id,index] of [
+ ['branchControls','Artikel 48g.8','C27/48g',8],
+ ['branchBooks','Artikel 48h.3','C27/48h',2],
+ ['branchAlternative','Artikel 48i.1 andra stycket','C27/48i',4],
+ ['branchDecision','Artikel 48j.3 tredje stycket','C27/48j',7],
+ ['branchReasons','Artikel 48j.4 andra stycket','C27/48j',11],
  ['delayedExchange','Artikel 49.2 första stycket','I21/49',6],
  ['branchStandards','Artikel 48l.1 fjärde stycket','C26/48l',3],
  ['confidentialExchange','Artikel 58a.3','C26/58a',10],
@@ -1111,6 +1135,18 @@ function bankPage(n){
 }
 const definitionNote='I 1 kap. 2 § första stycket 4 a står artikel 4.1.26 i värdepappersbolagsdirektivet. Artikel 4 gäller behöriga myndigheter. Definitionen av holdingföretag med blandad verksamhet finns i '+noteLink('9','artikel 3.1.26')+'. Se även '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=643','prop. 2020/21:173 s. 643')+'.';
 const reviewLevels={
+ 'K5bP1/2026:1072':'clarify',
+ 'K5bP2/2026:1072':'deviation',
+ 'K5bP4/2026:1072':'clarify',
+ 'K5bP6/2026:1072':'clarify',
+ 'K5bP7/2026:1072':'question',
+ 'K5bP8/2026:1072':'deviation',
+ 'K5bP9/2026:1072':'question',
+ 'K5bP10/2026:1072':'question',
+ 'K5bP11/2026:1072':'deviation',
+ 'K5bP12/2026:1072':'deviation',
+ 'K5bP13/2026:1072':'clarify',
+ 'K5bP14/2026:1072':'question',
  'K6P1/2026:1072':'deviation',
  'K6P2/2026:637':'question',
  'K6P3/2026:1072':'clarify',
@@ -1160,7 +1196,24 @@ const temporaryResponsibility='Hänvisningen i punkt 4 till 8 kap. 2 a § först
 const controlsAbroad='För undantag krävs ansökan från ett ansvarigt företag och att företaget visar att införandet strider mot lagen i etableringslandet. Då ska FI besluta om undantag från andra stycket. '+noteLink('251','Artikel 109.3')+' anger moderinstitutet inom EU och ett tredjeland. Pröva särskilt om en annan sökande eller en etablering inom EES omfattas.';
 const thirdCountrySupervisor='Hänvisningen till 4 kap. 2–4 §§ missar huvudregeln i 1 § och tar med rapporten i 4 §. Den ändrades till 1–3 §§ den 26 juni 2021. Se '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=197','prop. 2020/21:173 s. 197–198')+'. Den senare lydelsen visas för jämförelse.';
 const thresholdGroup='Minst två företag i den angivna kretsen inom EES krävs, varav minst ett i Sverige. Filialerna räknas med i tillgångsbeloppet, inte som ytterligare företag. Exakt 40 miljarder euro räcker. Fristen den 30 december 2023 gällde bara grupper som uppfyllde villkoren den 27 juni 2019. Se '+orig(data.transition_rules['2020:1213-3'].url,'övergångspunkt 3')+' och '+noteLink('intermediateDate','artikel 21b.8')+'.';
+function branchRules(page,label){
+ return orig('https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page='+page,label);
+}
+const branchReports='<details class="review-more"><summary>Första rapporteringen 2027 · ordinarie kalenderår</summary>'+
+ '<p>Skilj FI:s begäran enligt 6 kap. 1 § från återkommande rapportering. För en rapporteringsskyldig filial i klass 1 eller 2 är den första ordinarie referensdagen den 31 mars 2027.</p>'+
+ '<ul><li>15 april. Filialens månadsrapport, mall 9.1 för klass 1 eller 9.2 för klass 2.</li>'+
+ '<li>12 maj. Filialens kvartalsrapporter enligt bilaga I.</li>'+
+ '<li>11 juni. Uppgifter om huvudföretaget enligt bilaga II, mallarna 1 och 2. Pröva eventuellt undantag separat.</li></ul>'+
+ '<p>Kontrollera avvikande räkenskapsår, helgdagar och eventuella särskilda rapporteringskrav. Se '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:32026R1757','artiklarna 1–4 och 7 i EU 2026/1757')+' och '+orig('https://www.fi.se/sv/publicerat/nyheter/2026/eba-publicerar-nytt-paket-for-rapportering/','FI om första referensdag')+'.</p></details>';
 const commentNotes={
+ 'K5bP1/2026:1072':'Tillsynen enligt 5 b kap. börjar den 11 januari 2027. Den tidigare tillämpningen på ansökningar gäller 1 a kap. 56–59 §§. Se '+orig(data.transition_rules['2026:1072-2'].url,'övergångspunkterna 1–4')+'. I '+bankPage(746)+' avser hänvisningen vid '+noteLink('342','artikel 47.1')+' hela 5 b kap. För översyn och utvärdering, se '+supervisionOrder('9 § förordningen (2014:993)')+'.'+branchReports,
+ 'K5bP6/2026:1072':'Även kvalificerade filialer omfattas. Sverige har avstått från möjligheten i '+noteLink('r535','artikel 48f.4')+' att medge undantag, se '+bankPage(216)+'. I EU 2015/61 gäller artikel 4 likviditetstäckningskvoten och artikel 7 de likvida tillgångarna. Skilj '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:02015R0061-20220708#id-b9954b52-09e3-4fe4-b89e-2fbc6695ef9d','utflöden i artikel 22')+' från '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:02015R0061-20220708#id-15c6e1a0-fa4c-4a18-b8cd-82371778f09c','nettoutflöden i artikel 20')+'.',
+ 'K5bP7/2026:1072':noteLink('365','Artikel 48e.3')+' och '+noteLink('363','48f.3')+' anger att kontot ska finnas i auktorisationslandet. Platsen anges inte uttryckligen i 7 §. Likvida tillgångar täcker utflöden först. '+branchRules(3,'6 kap. 2 § FFFS 2026:10')+' gäller återbetalning av kapitalmedel. Vilka åtgärder enligt '+orig('https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1073.pdf#page=5','8 kap. 12 § lagen om resolution')+' medför att verksamheten upphör?',
+ 'K5bP8/2026:1072':'I '+orig('https://data.riksdagen.se/dokument/sfs-1999-1078.html#K1P2','1 kap. 2 § bokföringslagen')+' definieras filial. Bokföringsskyldigheten följer av '+orig('https://data.riksdagen.se/dokument/sfs-1999-1078.html#K2P7','2 kap. 7 §')+'. Filialens register omfattar även tillgångar och skulder som har sitt ursprung hos filialen men bokförs någon annanstans.',
+ 'K5bP9/2026:1072':noteLink('372','Artikel 48g.1')+' kräver förhandsgodkännande av dem som faktiskt leder verksamheten. Vid tillstånd prövas 9 § genom 1 a kap. 58 § 2. Hur sker förhandsgodkännandet vid ett senare byte? Skilj från den löpande lämplighetstillsynen enligt 1 §.',
+ 'K5bP11/2026:1072':'Kommentaren talar om en filial som överskrider tröskeln. Enligt 10 § räcker det att gruppens filialer inom EES tillsammans når exakt 40 miljarder euro enligt någon av beräkningsmetoderna. '+noteLink('377','Artikel 48j.3')+' kräver samråd och en motiverad bedömning. Tremånadersfristen räknas från invändningen.',
+ 'K5bP13/2026:1072':'Om FI har invändningar ska FI invända inom tio arbetsdagar från mottagandet. Det gäller en annan myndighets bedömning. Skilj fristen från de tre månaderna för att nå enighet enligt '+noteLink('branchDecision','artikel 48j.3 tredje stycket')+'.',
+ 'K5bP14/2026:1072':'Beloppsgränserna i punkterna 2 och 3 är alternativa grunder. Ett krav på dotterföretag följer inte automatiskt. FI ska också bedöma andra åtgärders tillräcklighet och ge berörda myndigheter och EBA tillfälle att yttra sig. Vilka andra skäl krävs enligt '+noteLink('branchAlternative','artikel 48i.1 andra stycket')+' om åtgärderna inte har prövats?',
  'K6P1/2026:1072':'Punkt 3 gäller från den 11 januari 2027 när FI begär upplysningar. För återkommande rapportering hänvisar '+orig('https://www.fi.se/contentassets/5ee61b8c01c84660a03edf1dc61cd08f/fs2620.pdf#page=2','3 § FFFS 2020:27 i lydelsen enligt FFFS 2026:20')+' till en delegerad förordning. '+noteLink('branchStandards','Artikel 48l.1 i kapitaltäckningsdirektivet')+' avser tekniska standarder för genomförande. '+orig('https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:32026R1757','Genomförandeförordning (EU) 2026/1757')+' tillämpas från den 28 mars 2027. Se artiklarna 1–5 och 7.',
  'K6P2/2026:637':'”Även” i tredje stycket anger ingen tidpunkt. Kommentaren och '+noteLink('esapReporting','artikel 44a.1 i värdepappersbolagsdirektivet')+' anger samtidigt med offentliggörandet. Direktivet gäller information enligt artikel 44. Hur långt sträcker sig inlämningskravet för moderföretag som bara omfattas av första stycket?',
  'K6P3/2026:1072':'Första stycket är en skyldighet i den utsträckning EU-rätten anger. Vid en begäran om undantag enligt '+noteLink('authorisationNotice','artikel 8a.3a')+' ska FI underrätta EBA vid mottagandet. Månaden gäller EBA:s yttrande. Andra stycket ger en möjlighet under särskilda villkor. Enligt '+noteLink('confidentialExchange','artikel 58a.3')+' får andra uppgifter än aggregerade eller anonymiserade bara utbytas i myndighetens lokaler.',
@@ -1266,6 +1319,7 @@ const holdingBan='På '+bankPage(256)+' anser regeringen att FI kan besluta om t
 const needSection='2020/21:36/11.2.2';
 const decisionSection='2025/26:253/7.2.2';
 const sectionLevels={
+ '2025/26:253/8.6':'deviation','2025/26:253/8.7':'deviation',
  '2020/21:173/12.3':'clarify',
  '2020/21:36/10.2':'deviation','2020/21:36/8':'clarify','2013/14:228/10.5':'clarify',
  [needSection]:'clarify','2025/26:253/5.3':'deviation',[decisionSection]:'clarify','2025/26:253/7.4.3':'deviation',
@@ -1273,6 +1327,7 @@ const sectionLevels={
  '2025/26:253/8.4':'clarify','2025/26:253/8.5':'deviation','2025/26:253/8.10.3':'deviation'
 };
 const sectionNotes={
+ '2025/26:253/8.6':'På '+bankPage(213)+' beskrivs bristande kvalificering som nödvändig för klass 1. Det är en av tre alternativa grunder i 5 b kap. 2 §. Skilj den första klassificeringen i väntan på kommissionens beslut enligt '+noteLink('349','artikel 48b.5')+' från ett senare byte av klass enligt 3 §.',
  '2020/21:173/12.3':'Utdraget inleds med värdepappersföretag. För 7 kap. 1 §, se slutet av avsnittet på '+orig('https://data.riksdagen.se/dokument/H803173.pdf#page=197','s. 197–198')+'. Regeringen förklarar där varför hänvisningen till 4 kap. 2–4 §§ ändras till 1–3 §§.',
  '2020/21:36/10.2':'Kontinuitet som skäl för en överenskommelse anges på '+orig('https://data.riksdagen.se/dokument/H80336.pdf#page=95','s. 95')+' med hänvisning till '+noteLink('r473','äldre artikel 111.5')+'. Där saknas det skälet. Det finns i '+noteLink('r477','nya artikel 111.6')+' som anges på s. 96. På s. 97 behandlas kapitalvägledning. För tidsfristen, se '+noteLink('capitalGuidance','artikel 113.2 första stycket c')+'. '+noteLink('r561','Andra stycket')+' gäller riskbedömningar av dotterföretag.',
  '2013/14:228/10.5':'Enmånadsfristen gäller den äldre likviditetsregeln. Skyldigheten att försöka nå ett gemensamt beslut utesluter inte oenighet. Sedan den 29 december 2020 anger 4 kap. 5 § fyra månader för både likviditet och kapital.',
@@ -1300,7 +1355,18 @@ function reviewNote(key,source=''){
  if(key==='K3P1/2026:1072')text+=compareEdition('K8P2a','2026:1072');
  if(key==='K2P1c/2021:481')text+=parallelLaw('K2aP3');
  if(key==='K2P1e/2021:481')text+=parallelLaw('K2aP2');
+ if(key==='K5bP1/2026:1072')text+=compareEdition('K1aP56','2026:1072');
+ if(key==='K5bP8/2026:1072')text+='<details class="review-more"><summary>Två olika granskningshandlingar</summary>'+
+  '<p>Rapporten om styrning och uppdragsavtal lämnas till FI på begäran enligt '+branchRules(2,'4 kap. 1 § FFFS 2026:10')+'. I '+noteLink('branchControls','artikel 48g.8')+' finns inget uttryckligt villkor om begäran. Kontrollera även granskningens omfattning.</p>'+
+  '<p>Det skriftliga yttrandet om registret och policyn ska skickas till FI med tillhörande underlag enligt '+branchRules(3,'5 kap. 3 § i samma föreskrifter')+'. Jämför '+noteLink('branchBooks','artikel 48h.3')+'.</p></details>';
+ if(key==='K5bP12/2026:1072')text+='<details class="review-more"><summary>När ska andra myndigheter underrättas?</summary>'+
+  '<p>I tredje stycket hänvisas till 10 § första stycket och till att åtgärder enligt 12 § första stycket uteblir. I '+noteLink('branchReasons','artikel 48j.4 andra stycket')+' anges en systemviktig filial och befogenheterna i led a eller artikel 48i. Kontrollera särskilt fallet där FI bara begär upplysningar.</p></details>';
  const compare={
+  'K5bP2/2026:1072':['K5bP3','2026:1072'],
+  'K5bP9/2026:1072':['K1aP58','2026:1072'],
+  'K5bP11/2026:1072':['K5bP10','2026:1072'],
+  'K5bP13/2026:1072':['K5bP11','2026:1072'],
+  'K5bP14/2026:1072':['K5bP12','2026:1072'],
   'K6P1/2026:1072':['K1aP56','2026:1072'],
   'K6P2/2026:637':['K10P2','2026:1081'],
   'K6P4/2014:968':['K6P5','2014:968'],

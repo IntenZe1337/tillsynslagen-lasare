@@ -5,11 +5,31 @@ const commentLabel='Författningskommentar';
 const localVersions=new Map();
 const STORE='tillsyn-968-v1', TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 // Set to null to restore the saved theme and show the theme picker.
-const THEME_LOCK='christmas';
+const THEME_LOCK=null;
 let saved={}, theme='light', side=false, toast, searchValue='';
-try{const q=JSON.parse(localStorage.getItem(STORE)||'{}'); saved=q.saved||{};theme=['light','dark','christmas'].includes(q.theme)?q.theme:'light';side=!!q.side;}catch{}
+let previous=null,locked=false;
+try{
+ previous=localStorage.getItem(STORE);
+ const q=JSON.parse(previous??'{}');
+ if(!q||typeof q!=='object'||Array.isArray(q)||('saved' in q&&(!q.saved||typeof q.saved!=='object'||Array.isArray(q.saved))))throw Error();
+ saved=q.saved||{};theme=['light','dark','christmas'].includes(q.theme)?q.theme:'light';side=!!q.side;
+}catch{locked=true;}
 document.documentElement.dataset.theme=THEME_LOCK||theme;document.documentElement.dataset.side=String(side);
-const save=()=>{try{localStorage.setItem(STORE,JSON.stringify({saved,theme,side}));}catch{} $('#pin-count').textContent=Object.keys(saved).length||''};
+const countPins=()=>{$('#pin-count').textContent=Object.keys(saved).length||''};
+function save(entries=saved){
+ try{
+  if(locked||localStorage.getItem(STORE)!==previous)throw Error();
+  const raw=JSON.stringify({...JSON.parse(previous??'{}'),saved:entries,theme,side});
+  localStorage.setItem(STORE,raw);previous=raw;saved=entries;countPins();return true;
+ }catch{
+  const msg='Inget sparat. Lagringen är otillgänglig eller ändrad i en annan flik. Ta en säkerhetskopia och ladda om.';
+  if($('#dialog').open){
+   $('#save-error')?.remove();
+   $('#dialog-body').insertAdjacentHTML('beforeend','<p role="alert" id="save-error">'+msg+'</p>');
+  }else toastText(msg);
+  return false;
+ }
+}
 const page=s=>s.page?'s. '+s.page+(s.end>s.page?'–'+s.end:''):'';
 const label=x=>x.c.replace(/([a-z])/,' $1')+' kap. '+x.n.replace(/(\d)([a-z])/,'$1 $2')+' §';
 const id=(c,p)=>'K'+c.replace(/\s/g,'')+'P'+p.replace(/\s/g,'');
@@ -23,11 +43,20 @@ function showVersion(r,date=dates.value){
 const headingAt=(v,date)=>(v.hh||[]).reduce((h,[from,title])=>from<=date?title:h,v.h);
 const period=v=>v.change==='superseded'?'Trädde aldrig i kraft':v.change==='repeal'?'Upphävd från '+formatDate(v.from):formatDate(v.from)+(v.until?'–'+formatDate(dateBefore(v.until)):' och framåt');
 const chapterTitle=(c,date)=>[...(data.chapters_by_date[c]||[])].reverse().find(x=>x.from<=date)?.title||data.chapters[c];
-function dateLink(k,suffix='',date=dates.value){let u=new URL(location.href);u.searchParams.delete('lydelse');if(date!==TODAY)u.searchParams.set('lydelse',date);u.hash=k+suffix;return u.href}
+function dateLink(k,suffix='',date=dates.value,line=0){
+ const u=new URL(location.href);
+ u.search='';u.searchParams.set('lydelse',date);
+ if(line)u.searchParams.set('rad',line);
+ u.hash=k+suffix;return u.href;
+}
+function validDate(d){
+ return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&
+  new Date(d).toISOString().slice(0,10)===d&&d>=Object.keys(data.dated_changes)[0];
+}
 const displayLaw=v=>v.change==='repeal'?'Har upphävts genom SFS '+v.sfs+'.':v.text;
 const statusText=v=>v.change==='superseded'?'Trädde aldrig i kraft':v.change==='repeal'?'Upphävd från '+formatDate(v.from):'Gäller från '+formatDate(v.from);
 function chooseDate(d){
- if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||d<Object.keys(data.dated_changes)[0])return false;
+ if(!validDate(d))return false;
  if(![...dates.options].some(o=>o.value===d))dates.add(new Option(formatDate(d),d),1);
  dates.value=d;document.querySelector('#any-date').value=d;return true;
 }
@@ -295,11 +324,12 @@ function articleHtml(r,open=false,transitionOpen=false){
  const additional=otherMaterials(r,v), committee=additional.some(group=>group.sfs===v.sfs&&group.items.some(x=>x.kind==='committee'&&x.changed!==false));
  const otherButton=additional.length?'<button type="button" class="other-prep" data-act="other-prep" data-id="'+r.id+'" aria-haspopup="dialog">Övriga förarbeten</button>':'';
  return '<article id="'+r.id+'"'+(repealed?' class="repealed"':'')+'><div class="art-head"><div><h3>'+e(label(r))+(repealed?'<span class="chip">Upphävd</span>':'')+'</h3>'+
- headingsHtml(v,d)+'</div><div class="art-actions">'+(hasHistory?btn('history','Jämför'):'')+btn('copylaw','Kopiera')+
- (v.change==='superseded'?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara'))+'</div></div>'+
+ headingsHtml(v,d)+'</div><div class="art-actions">'+(hasHistory?btn('history','Jämför'):'')+
+ (repealed?'':btn('copylaw','Kopiera'))+
+ (v.change==='superseded'||repealed?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara')+btn('quote','Citera rad')+btn('parallel','Fäst intill'))+'</div></div>'+
  versionRail(r,v)+
  '<p class="metadata edition-source" aria-live="polite">'+orig(v.url,'SFS '+v.sfs)+(v.textUrl?' · '+orig(v.textUrl,'texten tryckt i SFS '+v.docSfs):'')+' · '+e(historical?period(v):statusText(v))+' · '+btn('link','Kopiera länk')+'</p>'+transitionHtml(r,transitionOpen)+tableRowsHtml(r,v)+
- sourceNotice(v)+'<div class="legal">'+displayLaw(v).split('\n').map(l=>'<p>'+readText(l,historical&&v.change!=='superseded'?d:'',v.id)+'</p>').join('')+'</div>'+
+ sourceNotice(v)+'<div class="legal">'+lawLines(v,d)+'</div>'+
  '<div class="prep" id="'+r.id+'-prep"'+(open?' data-open':'')+'><div class="prep-actions">'+
  '<button type="button" class="prep-toggle" data-act="toggle-comment" data-id="'+r.id+'" aria-expanded="'+open+'" aria-controls="'+r.id+'-materials">'+
  '<span class="prep-arrow" aria-hidden="true"></span>'+commentLabel+' m.m.'+
@@ -1084,18 +1114,54 @@ function historyDialog(r){
 }
 function popup(t,s){$('#dialog-body').innerHTML='<h2>'+e(t)+'</h2>'+s;if(!$('#dialog').open)$('#dialog').showModal()}
 function lookupJump(q){
- let m=q.trim().toLowerCase().match(/^(\d+\s*[ab]?)\s*(?:kap\.?|:|\.)\s*(\d+\s*[a-z]?)\s*§?$/);if(m)return paragraph(m[1],m[2]);
+ const m=provisionQuery(q);
+ if(m)return paragraph(m[1],m[2]);
  return lookup.get(q.trim());
+}
+function provisionQuery(q,d=dates.value){
+ const raw=q.trim().toLowerCase()
+  .replace(/^(?:tillsynslagen|(?:sfs )?2014:968)\s+/,'')
+  .replace(/\s+(?:i\s+)?(?:tillsynslagen|(?:sfs )?2014:968)$/,'');
+ const m=raw.match(/^(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+(?:\s*[a-z](?![a-zåäö]))?)\s*§?(?:\s+(.+))?$/);
+ if(!m||!m[3])return m;
+ const byLine=m[3].match(/^rad\s+([1-9]\d*)$/);
+ if(byLine)m[3]=byLine[1];
+ else m[3]=findUnit(showVersion(paragraph(m[1],m[2]),d),m[3]);
+ return m;
+}
+function missing(reason,r){
+ const first=r?.versions[0];
+ $('#results').innerHTML='<section class="panel" role="alert">'+e(reason)+' '+
+  (first?'<a href="'+e(dateLink(r.id,'',first.from))+'">Första lydelsen · '+e(first.from)+'</a> · ':'')+
+  orig(first?.url||data.reg,'Kontrollera originalet')+'</section>';
+ $('#results').scrollIntoView();
 }
 function openHash({scroll=false}={}){
  let raw=location.hash.slice(1);try{raw=decodeURIComponent(raw)}catch{}let [k,t]=raw.split('~');
+ const params=new URL(location.href).searchParams;
+ if(params.has('lydelse')&&!validDate(params.get('lydelse'))){
+  law.hidden=true;
+  return missing('Ogiltigt datum eller datum före första lydelsen. Välj ett nytt datum.');
+ }
+ law.hidden=false;
+ if($('#results [role="alert"]'))$('#results').replaceChildren();
+ document.querySelectorAll('#law .aim').forEach(p=>p.classList.remove('aim'));
  const r=lookup.get(k);
- if(!r){if(scroll&&k)document.getElementById(k)?.scrollIntoView();return}
+ if(!r){
+  if(/^K\d+[a-z]?P/i.test(k))return missing('Okänt lagrum i tillsynslagen.');
+  if(scroll&&k)document.getElementById(k)?.scrollIntoView();return
+ }
  if(!showVersion(r)){
    const v=r.versions[0];
-   if(v&&chooseDate(v.from)){history.replaceState(null,'',dateLink(k,t?'~'+t:''));render();}
+   if(params.has('lydelse')||!v)return missing(label(r)+' saknas '+dates.value+'.',r);
+   if(chooseDate(v.from)){
+    history.replaceState(null,'',dateLink(k,t?'~'+t:'',v.from,params.get('rad')));render();
+    toastText('Bestämmelsen saknas i grundvyn. Visar första lydelsen '+v.from+'.');
+   }
  }
- if(t?.startsWith('edition='))setEdition(r,t.slice(8));
+ if(t?.startsWith('edition=')){
+  if(!setEdition(r,t.slice(8)))return missing('Den begärda lydelsen finns inte i läsaren.',r);
+ }else if(localVersions.has(k))setEdition(r,versionKey(showVersion(r)));
  if(t==='versions'){historyDialog(r);}
  if(t==='comments'){commentReading(r);}
  if(t==='other'&&otherMaterials(r,activeVersion(r)).length)otherPrepDialog(r);
@@ -1103,26 +1169,18 @@ function openHash({scroll=false}={}){
  if(t==='transition'){const box=document.getElementById(k+'-transitions');if(box)box.open=true;}
  if(t==='global'||t==='comment'){if(localVersions.has(r.id))setEdition(r,versionKey(showVersion(r)));}
  if(t==='comment'||t==='reason'||t==='council')setCommentOpen(k,true);
- if(scroll)requestAnimationFrame(()=>document.getElementById(k)?.scrollIntoView());
-}
-function search(scroll=true){
- const out=$('#results'); if(!searchValue){out.innerHTML='';return}
- const q=searchValue.toLocaleLowerCase('sv'),hits=[];
- const snippet=(str,p)=>{let br=str.slice(Math.max(0,p-56),p+q.length+85).replace(/\s+/g,' ');return (p>56?'…':'')+br+'…'};
- for(const r of data.lawrecords){const v=showVersion(r);if(!v)continue;const a=v.text.toLocaleLowerCase('sv').indexOf(q);
-  if(a>=0)hits.push([r,'','Lagtext',snippet(v.text,a)]);
-  for(const s of getComments(r,v)){
-   const i=s.text.toLocaleLowerCase('sv').indexOf(q);
-   if(i>=0)hits.push([r,'comment',commentLabel+' · prop. '+s.prop+' · '+page(s),snippet(s.text,i)]);
-  }
+ const article=document.getElementById(k);
+ let target=article;
+ if(params.has('rad')){
+  const n=params.get('rad');
+  target=/^[1-9]\d*$/.test(n)&&article.querySelector(':scope > .legal > p[data-line="'+n+'"]');
+  if(!target||activeVersion(r).change==='repeal')return missing('Textraden saknas i vald lydelse.',r);
  }
- out.innerHTML='<section class="panel"><div class="art-head"><b>'+hits.length+' träffar för ”'+e(searchValue)+'”</b><button data-act="clear">Rensa</button></div>'+(hits.length?'<ul>'+hits.slice(0,100).map(([r,k,t,s])=>'<li><a href="#'+r.id+(k?'~'+k:'~global')+'">'+e(label(r))+'</a> · '+e(t)+'<br><span class="notice">'+e(s)+'</span></li>').join('')+'</ul>':'<p>Ingen träff i vald lydelse eller i författningskommentarerna.</p>')+'</section>';
- if(scroll)out.scrollIntoView();
+ target.classList.add('aim');
+ rememberRead(r,activeVersion(r),target.dataset.line);
+ if(scroll)target.scrollIntoView();
 }
-function htmlDoc(){
- const items=Object.entries(saved).map(([k,x])=>'<h2>'+e(x.label)+'</h2><p>'+e(x.citation)+'</p><p>'+e(x.text).replace(/\n/g,'<br>')+'</p><p>'+e(x.note).replace(/\n/g,'<br>')+'</p>');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<!doctype html><meta charset="utf-8"><h1>Sparade utdrag ur tillsynslagen</h1>'+items.join('')],{type:'application/msword'}));a.download='tillsynslagen-utdrag.doc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
-}
+function search(scroll=true){runSearch(scroll)}
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button[data-act],a[data-act],a[data-xref]');
  if(!b)return;
@@ -1137,10 +1195,20 @@ document.addEventListener('click',ev=>{
  switch(b.dataset.act){
  case 'edition':
   if(b.tagName==='A'){if(ev.altKey||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();}
-  setEdition(r,b.dataset.version,true);break;
+  if(setEdition(r,b.dataset.version,true)){
+   const chosen=activeVersion(r);
+   const suffix=chosen===showVersion(r)?'':'~edition='+versionKey(chosen);
+   history.pushState(null,'',dateLink(r.id,suffix,dates.value));
+   document.querySelectorAll('#law .aim').forEach(p=>p.classList.remove('aim'));
+   document.getElementById(r.id).classList.add('aim');
+   rememberRead(r,chosen);
+  }
+  break;
  case 'clear': searchValue=''; $('#query').value='';search();break;
- case 'copylaw': copy(displayLaw(v)+'\n\n'+cite(r,v)+'.');break;
- case 'link': copy(dateLink(r.id,localVersions.has(r.id)?'~edition='+versionKey(v):''));break;
+ case 'copylaw': copy(citationText(r,v));break;
+ case 'link': copy(publicReadingLink(quoteLink(r,v)));break;
+ case 'parallel': pinProvision(r.id,d);break;
+ case 'quote': chooseLine(r,v);break;
  case 'history': historyDialog(r);break;
  case 'toggle-comment': setCommentOpen(r.id,b.getAttribute('aria-expanded')!=='true');break;
  case 'other-prep': otherPrepDialog(r);break;
@@ -1149,8 +1217,8 @@ document.addEventListener('click',ev=>{
  case 'cite': {const s=getComments(r,v)[+b.dataset.index];if(s)copy(refText(s));break}
  case 'note':
   popup('Spara '+label(r),'<p class="notice">Anteckningen och utdraget sparas bara i den här webbläsaren.</p><label for="note">Anteckning</label><textarea id="note">'+e(saved[k]?.note)+'</textarea><button id="saven">Spara utdrag</button> '+(saved[k]?'<button id="deln">Ta bort</button>':''));
-  $('#saven').onclick=()=>{saved[k]={label:label(r),citation:cite(r,v),text:displayLaw(v),note:$('#note').value,id:r.id,date:d};save();b.textContent='Sparad';$('#dialog').close();toastText('Sparat')};
-  if($('#deln'))$('#deln').onclick=()=>{delete saved[k];save();b.textContent='Spara';$('#dialog').close();toastText('Borttaget')};
+  $('#saven').onclick=()=>{if(storeQuote(r,v,0,$('#note').value)){b.textContent='Sparad';$('#dialog').close();toastText('Sparat')}};
+  if($('#deln'))$('#deln').onclick=()=>{const entries={...saved};delete entries[k];if(save(entries)){b.textContent='Spara';$('#dialog').close();toastText('Borttaget')}};
  }
 });
 $('#dialog').addEventListener('click',ev=>{
@@ -1161,19 +1229,22 @@ $('#dialog').addEventListener('click',ev=>{
  }
  if(ev.target.closest('[data-go]'))$('#dialog').close();
 });
-function jumpToProvision(r){
- const target='#'+r.id;
- if(location.hash===target)openHash({scroll:true});
- else location.hash=target; // The hashchange handler opens and scrolls to the provision.
+function jumpToProvision(r,line){
+ if(line===null)return missing('Stycket, punkten eller ledet kan inte avgränsas i vald lydelse.',r);
+ const url=dateLink(r.id,'',dates.value,line);
+ if(location.href!==url)history.pushState(null,'',url);
+ openHash({scroll:true});
 }
 function handleSearch(ev,input,freeText=false){
  ev.preventDefault();
  const q=$(input).value.trim(),r=lookupJump(q);
  if(r){
   if(searchValue){searchValue='';search(false);}
-  jumpToProvision(r);
+  jumpToProvision(r,provisionQuery(q)?.[3]);
+ }else if(provisionQuery(q)||/^K\d+[a-z]?P\d+/i.test(q)){
+  searchValue='';missing('Okänt lagrum i tillsynslagen.');
  }else if(freeText){
-  searchValue=q;search();
+  searchValue=q.replace(/^["”](.+)["”]$/,'$1');search();
  }else toastText('Ingen paragraf hittades. Prova 2:3 eller 2 kap. 3 §.');
 }
 $('#jump').addEventListener('submit',ev=>handleSearch(ev,'#jumpbox'));
@@ -1184,7 +1255,9 @@ function wireProvisionSuggestion(inputId,formId){
  const refresh=()=>{
   const r=lookupJump(input.value);
   if(!r){hide();return;}
-  title.textContent=label(r);
+  const line=provisionQuery(input.value)?.[3];
+  if(line===null){hide();return}
+  title.textContent=label(r)+(line?' · rad '+line:'');
   hit.hidden=false;
  };
  input.addEventListener('input',refresh);
@@ -1271,7 +1344,7 @@ function showEU(anchor,pin=false){
  let preview=regulation?regulationPreview(regulation):row?tablePreview(row):null;
  if(anchor.dataset.lawCite){
   const [kind,...bits]=JSON.parse(anchor.dataset.lawCite);
-  preview=kind==='eu'?lawEUPreview(bits):swLawPreview(bits);
+  preview=kind==='eu'?lawEUPreview(bits):kind==='definition'?termPreview(bits):swLawPreview(bits);
  }
  if(!ref&&!preview)return;
  const host=anchor.closest('dialog[open]')||document.body;
@@ -1301,6 +1374,7 @@ function showEU(anchor,pin=false){
 }
 // Position the selected wording within the preview, never in the outer page.
 function revealEUPassage(){
+ pinPreview();
  const scroll=euPanel.querySelector('.eu-scroll');
  scroll.scrollTop=0;
  placeEU();
@@ -1337,7 +1411,7 @@ window.addEventListener('resize',()=>{if(euTrigger)placeEU();});
 window.addEventListener('scroll',()=>{if(euTrigger)placeEU();},{capture:true,passive:true});
 $('#dialog').addEventListener('close',()=>{if(euTrigger&&!euTrigger.getClientRects().length)closeEU();});
 if($('#tables'))$('#tables').onclick=tablesDialog;
-$('#pins').onclick=()=>{const entries=Object.values(saved);popup('Sparade utdrag',(entries.length?'<p><button id="export">Exportera till Word</button></p><ul>'+entries.map(x=>'<li><a href="'+e(dateLink(x.id,'',x.date))+'" data-date-go>'+e(x.label)+'</a> · '+e(x.date)+(x.note?'<br>'+e(x.note):'')+'</li>').join('')+'</ul>':'<p>Inga sparade utdrag än. Använd Spara intill en paragraf.</p>'));if($('#export'))$('#export').onclick=htmlDoc};
+$('#pins').onclick=savedDialog;
 $('#settings').onclick=()=>{
  popup('Inställningar',(THEME_LOCK?'':'<div class="theme-setting"><label for="reader-theme">Tema</label><select id="reader-theme"><option value="light">Original (ljust)</option><option value="dark">Mörkt</option><option value="christmas">Jul</option></select></div>')+'<p><button id="toggleSide">Växla läge sida vid sida</button></p><p><a href="offline.html" download="tillsynslagen-offline.html">Hämta hela läsaren som offlinefil</a></p>');
  const picker=$('#reader-theme');
@@ -1352,11 +1426,11 @@ dates.innerHTML='<option value="'+TODAY+'">'+e(formatDate(TODAY))+' (grundvy)</o
  knownDates.filter(d=>d!==TODAY).reverse().map(d=>'<option value="'+d+'">'+e(formatDate(d)+' · '+data.dated_changes[d].join(', ')+(d>TODAY?' (kommande)':''))+'</option>').join('');
 const any=$('#any-date');any.min=knownDates[0];
 function selectDate(d){
- if(!chooseDate(d))return;
+ if(!chooseDate(d))return missing('Datumet saknas i underlaget.');
  localVersions.clear();
  const [k,suffix]=location.hash.slice(1).split('~');const r=lookup.get(k);
- const u=new URL(dateLink(r&&!showVersion(r)?'reader':k,suffix&&r&&showVersion(r)&&!suffix.startsWith('edition=')?'~'+suffix:'',d));
- history.replaceState(null,'',u);render();openHash();
+ const u=new URL(dateLink(k,suffix&&r&&!suffix.startsWith('edition=')?'~'+suffix:'',d));
+ history.pushState(null,'',u);render();openHash({scroll:true});
 }
 dates.onchange=()=>selectDate(dates.value);
 any.onchange=()=>selectDate(any.value);
@@ -1366,7 +1440,7 @@ chooseDate(new URL(location.href).searchParams.get('lydelse')||TODAY)||chooseDat
 $('#transition').textContent=data.transition;
 $('#registry').innerHTML='<p>'+orig(data.law,'Lagtext hos Riksdagen')+' · '+orig(data.reg,'Officiellt ändringsregister')+'</p><ul>'+Object.entries(data.register).map(([s,x])=>'<li><b>SFS '+e(s)+'</b>'+(x.date?' · '+e(x.date):'')+(x.prop&&data.props[x.prop]?' · '+orig(data.props[x.prop].url,'prop. '+x.prop):'')+(x.url?' · '+orig(x.url,'SFS-original'):'')+(x.scope?'<br><span class="notice">'+e(x.scope)+'</span>':'')+'</li>').join('')+'</ul>';
 if(matchMedia('(max-width:780px)').matches)$('#toc').open=false;
-render();save();openHash({scroll:true});
+render();countPins();
 
 $('#law-overview').innerHTML=data.lawOverview.map(x=>
  '<h3>'+e(x.title)+'</h3><div class="catalog-meta">'+e(x.source+' · '+x.date)+'</div>'+
@@ -1375,15 +1449,17 @@ $('#law-overview').innerHTML=data.lawOverview.map(x=>
 // Catalogue links also work from a copied address and never change the selected wording.
 function revealCatalogHash(){
  const key=location.hash.slice(1);
- if(key!=='forarbetsforteckning'&&key!=='allmanna-synpunkter'&&!/^forarbete-[ABC]\d{2}$/.test(key))return;
+ if(!/^sfs-\d{4}-\d+$/.test(key)&&key!=='forarbetsforteckning'&&key!=='allmanna-synpunkter'&&!/^forarbete-[ABC]\d{2}$/.test(key))return;
  const target=document.getElementById(key);
  if(!target)return;
  $('#catalog-disclosure').open=true;
  for(let p=target;p&&p.id!=='forarbetsforteckning';p=p.parentElement){
   if(p.tagName==='DETAILS')p.open=true;
  }
- requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+ target.scrollIntoView({block:'start'});
 }
+initReading();
+openHash({scroll:true});
 window.addEventListener('hashchange',revealCatalogHash);
 revealCatalogHash();
 

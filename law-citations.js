@@ -1,4 +1,7 @@
 const lawCitations=window.TILLSYN_LAW_CITATIONS;
+for(const [sfs,entries] of Object.entries(window.TILLSYN_UTDRAG||{})){
+ lawCitations.sw[sfs]={...lawCitations.sw[sfs],...entries};
+}
 const refUrl='https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:';
 const displayLines=ls=>ls.map(s=>s.replace(/^\x01/,''));
 const articleNumber=s=>s.split(/[. ]/)[0];
@@ -79,6 +82,7 @@ function lawEUPreview([code,tokens,raw,date]){
 
 const terrorAct=[/terroristbrottslagen\s*\(2022:666\)/i,'2022:666','Terroristbrottslagen'];
 const externalLaws=[
+ [/brottsbalken\b/i,'1962:700','Brottsbalken'],
  [/lagen(?: \(2004:297\))? om bank- och finansieringsrörelse/i,'2004:297','Bank- och finansieringsrörelselagen'],
  [/lagen(?: \(2007:528\))? om värdepappersmarknaden/i,'2007:528','Lagen om värdepappersmarknaden'],
  [/lagen(?: \(2014:966\))? om kapitalbuffertar/i,'2014:966','Lagen om kapitalbuffertar'],
@@ -100,6 +104,13 @@ const sectionNo='\\d+(?: ?[a-z](?![a-zåäö]))?';
 const sectionGroup=new RegExp('(?<![\\d.])(?:(?<chapter>'+chapterNo+')\\s+kap\\.\\s*)?(?<group>'+sectionNo+'(?:[–-]'+sectionNo+')?(?:(?:, | och | eller )'+sectionNo+'(?:[–-]'+sectionNo+')?)*)\\s+§{1,2}','gi');
 const qualifierHead=/^(?:\s+(?:första|andra|tredje|fjärde|femte|sjätte)(?: (?:och|eller) (?:första|andra|tredje|fjärde))? stycke(?:t|na))?(?:\s+\d+(?:\s+eller \d+)?)?\s*/i;
 function extURL(sfs){return 'https://data.riksdagen.se/dokument/sfs-'+sfs.replace(':','-')+'.html';}
+function swTarget(sfs,target,date){
+ if(sfs==='2004:46'&&date<'2018-01-01'&&['K2P10','K2P10a'].includes(target))
+  return 'https://rkrattsdb.gov.se/SFSdoc/14/140981.PDF#page=1';
+ const row=lawCitations.sw?.[sfs]?.[target];
+ return branchResolution(sfs,target,date)||extURL(sfs)+
+  (row||sfs===terrorAct[1]?'#'+(row?.[3]||target):'');
+}
 function sectionNums(group,candidates=[]){
  const nums=[];
  const order=(x,y)=>x.localeCompare(y,'sv',{numeric:true});
@@ -131,15 +142,35 @@ function swLawPreview([scope,date,targets,sfs,name]){
  const url=sfs?extURL(sfs):'';
  const options=targets.map(target=>{
   if(sfs){
-   const raw=published?.[target],link=url+(raw||sfs===terrorAct[1]?'#'+target:'');
-   if(sfs===terrorAct[1])return {label:target.slice(1)+' §',html:'<p>'+orig(link,'Öppna '+target.slice(1)+' § terroristbrottslagen hos riksdagen')+'</p><p class="eu-note">Kontrollera lydelsen för valt datum i originalkällan.</p>'};
-   const haveText=raw&&date===TODAY;
-   return {label:raw?.[0]||target.replace(/^K(\w+)P(\w+)$/,'$1 kap. $2 §').replace(/^P/,'')+(target.startsWith('P')?' §':''),html:(haveText?'<div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'<p class="eu-note">Läs bestämmelsen hos Riksdagen. En separat historisk lydelse visas inte här.</p>')+'<p>'+orig(link,'Öppna författningen hos Riksdagen')+'</p>'};
+   const raw=published?.[target],link=swTarget(sfs,target,date);
+   if(raw?.[2]==='2014:981'&&date>='2014-08-02'&&date<'2018-01-01'){
+    const note=target==='K2P10a'?'Beteckningen ändrades till 2 kap. 11 §.':'Bestämmelsen upphävdes. Numret återanvändes.';
+    return {label:raw[0],html:'<p class="eu-note">SFS 2014:981 · 2014-08-02–2017-12-31</p>'+
+     '<div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div><p>'+
+     orig(link,'Original med fotnoter')+'</p><p class="eu-note">Ändring 2018-01-01 · '+note+' '+
+     orig('https://rkrattsbaser.gov.se/sfsr?bet=2004%3A46','Kontrollera SFS 2017:1143')+'</p>'};
+   }
+   const lbf=sfs==='2004:297'&&raw;
+   const haveText=raw&&raw[2]!=='2014:981'&&sfs!=='1986:223'&&(date===TODAY||lbf&&date==='2026-12-18');
+   const notice=lbf?'Utdrag för jämförelse med LBF den 18 december 2026.':
+    (raw?.[2]?'Riksdagens fulltext till SFS '+raw[2]+' · hämtad 2026-12-19. ':'Sparat utdrag från Riksdagen. ')+
+     'Kontrollera lydelsen för valt datum i originalet.';
+   const comparison=lbf?'<p><button data-lbf="'+e(target)+'">Visa LBF intill · 2026-12-18</button></p>':'';
+   return {label:raw?.[0]||target.replace(/^K(\w+)P(\w+)$/,'$1 kap. $2 §').replace(/^P/,'')+(target.startsWith('P')?' §':''),
+    html:(haveText?'<p class="eu-note">'+notice+'</p><div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':
+     '<p class="eu-note">Läs bestämmelsen hos Riksdagen. En separat historisk lydelse visas inte här.</p>')+
+     comparison+'<p>'+orig(link,'Öppna författningen hos Riksdagen')+'</p>'};
   }
   const row=lookup.get(target),v=showVersion(row,date),link=dateLink(target,'~global',date);
+  if(!v&&row?.versions[0]?.from>date){
+   const future=row.versions[0];
+   return {label:label(row),html:'<p class="eu-note">Bestämmelsen har ännu inte trätt i kraft vid valt datum. '+
+    'Se även övergångsreglerna.</p><p><a data-law-go href="'+e(dateLink(target,'~global',future.from))+
+    '">Visa från '+e(future.from)+'</a> · '+orig(future.url,'SFS '+future.sfs)+'</p>'};
+  }
   return {label:label(row),html:(v?.text?'<div class="eu-law">'+displayLaw(v).split('\n').map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'<p class="eu-note">Bestämmelsen saknas i den valda lydelsen.</p>')+'<p><a href="'+e(link)+'" data-law-go>Gå till bestämmelsen</a>'+(v?.url?' · '+orig(v.url,'SFS '+v.sfs):'')+'</p>'};
  });
- return {citation:sfs?name:scope,meta:sfs?(sfs===terrorAct[1]?'Extern lag · SFS '+sfs:date===TODAY?'Riksdagens publicerade lagtext · SFS '+sfs:'SFS '+sfs+' · historisk text visas inte'):'Tillsynslagen · '+formatDate(date),notes:'',options};
+ return {citation:sfs?name:scope,meta:sfs?'Extern lag · SFS '+sfs:'Tillsynslagen · '+formatDate(date),notes:'',options};
 }
 function sourceReferences(t,date,provisionId){
  const refs=[];
@@ -158,7 +189,14 @@ function sourceReferences(t,date,provisionId){
   if(/^K1aP(?:11|30|40|49|58)$/.test(provisionId)&&
      (rest.search(terrorAct[0])===0||(/^samma lag\b/.test(rest)&&terrorAct[0].test(t.slice(0,m.index)))))ext=terrorAct;
   // In this provision both conditions explicitly refer to the same external act.
-  if(!ext&&provisionId==='K1aP27'&&/^3 kap\. 2 §$/.test(m[0]))ext=externalLaws[0];
+  if(!ext&&provisionId==='K1aP27'&&/^3 kap\. 2 §$/.test(m[0]))
+   ext=externalLaws.find(row=>row[1]==='2004:297');
+  if(!ext&&/^K1aP(?:36|47)$/.test(provisionId)&&m[0]==='27 kap. 3 §'&&
+     /^samma lag\b/.test(rest)&&/aktiebolagslagen/.test(t.slice(0,m.index)))
+   ext=externalLaws.find(row=>row[1]==='2005:551');
+  if(!ext&&/^K1aP(?:37|55)$/.test(provisionId)&&m[0]==='7 kap. 51 §'&&
+     /^och (23 kap\. 56|24 kap\. 61) § första stycket aktiebolagslagen/.test(rest))
+   ext=externalLaws.find(row=>row[1]==='2005:551');
   return {m,end,rest,ext,cap:m.groups.chapter?.replace(/\s/g,'')};
  });
  const joined=(a,b)=>{const gap=t.slice(a.end,b.m.index).replace(qualifierHead,'').trim();return /^(?:,|och|eller|samt)$/.test(gap);};
@@ -176,13 +214,18 @@ function sourceReferences(t,date,provisionId){
    const known=Object.keys(lawCitations.sw?.[sfs]||{}).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
    const targets=sectionNums(m.groups.group,known).map(n=>prefix+n);
    if(targets.length){
-    const target=targets[0],link=branchResolution(sfs,target,date)||extURL(sfs)+(lawCitations.sw?.[sfs]?.[target]||sfs===terrorAct[1]?'#'+target:'');
+    const target=targets[0],link=swTarget(sfs,target,date);
     refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,targets,sfs,name],link,'xref')]);
    }
   }else if(cap&&!/^(?:lagen|förordningen|kapitaltäckningslagen|aktiebolagslagen|offentlighets- och sekretesslagen|rättegångsbalken)\b/i.test(rest)){
    const known=data.lawrecords.filter(row=>row.c===cap&&showVersion(row,date)?.text&&showVersion(row,date).change!=='repeal').map(row=>row.n.replace(/\s/g,''));
    const targets=sectionNums(m.groups.group,known).filter(n=>known.includes(n)).map(n=>id(cap,n));
    if(targets.length)refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,targets],dateLink(targets[0],'~global',date),'xref')]);
+   else if(provisionId==='K10P2'&&cap==='5b'&&date>='2026-07-01'&&date<'2027-01-11'){
+    const later=sectionNums(m.groups.group).map(n=>id(cap,n));
+    if(later.every(k=>showVersion(lookup.get(k),'2027-01-11')?.text))
+     refs.push([m.index,end,refAnchor(m[0],['sw',m[0],date,later],dateLink(later[0],'~global',date),'xref')]);
+   }
   }
  }
  if(t.includes('rådets förordning (EG) nr 1435/2010 av den 22 juli 2003')){

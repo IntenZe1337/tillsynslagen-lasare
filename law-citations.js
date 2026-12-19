@@ -41,8 +41,14 @@ function euScope(token,lines){
  }
  return narrow?displayLines(selected):null;
 }
-function findEUEdition(code,date){
- const [name,editions]=lawCitations.acts[code];
+// De svenska lydelserna i 7 kap. 2 och 3 §§ anger intervallet även
+// när ett artikelnummer har utgått. Behåll sådana nummer som upplysningar.
+function crrRange(code,raw){
+ return code==='CRR'&&/^11[–-]24$/.test(raw)?window.TILLSYN_CRR_INTERVAL:null;
+}
+function findEUEdition(code,date,raw=''){
+ const [name,versions]=lawCitations.acts[code];
+ const editions=crrRange(code,raw)?.editions||versions;
  const pinned=['FiCo','SE','SCE'].includes(code);
  return [name,pinned?editions[0]:editions.findLast(row=>row[0]<=date)||editions[0],editions,pinned];
 }
@@ -50,30 +56,47 @@ function lawEUPreview([code,tokens,raw,date]){
  // The statutory reference is printed as 4.1.26. Keep that reference, show
  // the original act named by 1:1 and label the separate comparison explicitly.
  const mixedHolding=code==='IFD'&&raw==='4.1.26';
- const [name,row,editions,pinned]=findEUEdition(code,mixedHolding?'2019-12-05':date);
+ const [name,row,editions,pinned]=findEUEdition(code,mixedHolding?'2019-12-05':date,raw);
  const [stamp,celex,arts,available]=row;
+ const range=crrRange(code,raw),removed=new Map();
+ let notice='';
+ if(range){
+  if(arts['12a']&&!tokens.includes('12a'))tokens=tokens.flatMap(n=>n==='12'?[n,'12a']:[n]);
+  if(date>='2020-12-28')removed.set('12',['2020-12-28','32019R0876','2019/876, artiklarna 1.7 och 3.4']);
+  if(date>='2021-06-26')for(const n of ['15','16','17'])removed.set(n,['2021-06-26','32019R2033','2019/2033, artiklarna 62.7 och 66']);
+  if(removed.size)notice+='<p class="eu-note">Utgångna artikelnummer i intervallet · '+[...removed.keys()].join(', ')+'. Välj numret för ändringsakt och äldre text.</p>';
+  if(date>='2021-06-26'&&date<'2021-06-29')notice+='<p class="eu-note">Konsolideringen föregår valt datum. Kontrollera även '+orig(refUrl+'32019R2033','artikel 62 i 2019/2033')+' och '+orig(refUrl+'32019R0876','tillämpningsdatumen i artikel 3 i 2019/876')+'.</p>';
+ }
  const options=[...new Set(tokens.map(articleNumber))].map(num=>{
-  const found=arts[num];
+  const replacement=range&&num==='12a'&&date>='2022-11-14'&&date<'2023-01-01';
+  const found=replacement?editions.find(v=>v[0]==='2023-01-01')[2][num]:arts[num];
   const base=refUrl+celex;
   const scoped=tokens.filter(x=>articleNumber(x)===num);
   const label='Artikel '+num;
+  if(removed.has(num)){
+   const [until,amendment,article]=removed.get(num);
+   const previous=editions.findLast(v=>v[0]<until&&v[2][num]);
+   const url=refUrl+amendment;
+   return {label:label+' · utgått',url,html:'<p class="eu-note">'+label+' har utgått från '+until+'. '+orig(url,'Se förordning (EU) '+article)+'.</p><p>'+orig(refUrl+previous[1]+'#'+previous[2][num][1],'Äldre konsolidering · '+previous[0])+'</p>'};
+  }
   if(!found){
    const previous=[...editions].reverse().find(x=>x[0]<stamp&&x[2][num]);
    const prevLink=previous?'<p>'+orig(refUrl+previous[1]+'#'+previous[2][num][1],'Äldre lydelse · '+formatDate(previous[0]))+'</p>':'';
    return {label,url:base,html:'<p class="eu-note">'+(available?'Artikeln finns inte i den valda konsolideringen.':'Artikeltexten har inte kunnat verifieras i denna lydelse.')+'</p><p>'+orig(base,'Kontrollera hos EUR-Lex')+'</p>'+prevLink};
   }
-  const [title,lines]=lawCitations.articles[found[0]];
-  const url=base+'#'+found[1], clean=displayLines(lines);
+  const [title,lines]=range?.articles[found[0]]||lawCitations.articles[found[0]];
+  const url=replacement?refUrl+'32022R2036':base+'#'+found[1], clean=displayLines(lines);
   const extract=mixedHolding?[]:scoped.flatMap(t=>euScope(t,lines)||[]);
   const marks=extract.length?markedEUArticle(clean,[...new Set(extract)]):'<div class="eu-law">'+clean.map(t=>'<p>'+e(t)+'</p>').join('')+'</div>';
-  return {label,url,html:'<h4>'+e(label+(title?' · '+title:''))+'</h4>'+marks+'<p>'+orig(url,'Öppna artikeln hos EUR-Lex')+'</p>'};
+  const source=replacement?'<p class="eu-note">Ersatt från 2022-11-14 genom förordning (EU) 2022/2036, artiklarna 1.2 och 4.</p>':'';
+  return {label,url,html:source+'<h4>'+e(label+(title?' · '+title:''))+'</h4>'+marks+'<p>'+orig(url,replacement?'Öppna ändringsakten hos EUR-Lex':'Öppna artikeln hos EUR-Lex')+'</p>'};
  });
  if(mixedHolding){
   const comparison=data.directive_previews['9'], article=data.directive_articles[comparison.items[0].id];
   options.unshift({label:'Artikel 3.1.26 · jämförelse',url:article.url,html:euArticle(comparison,0)});
  }
  const broad=/^(\d+)[–-](\d+)$/.exec(raw);
- const notes=(mixedHolding?editorialNote('I lagtexten står 4.1.26. Artikel 4 gäller behöriga myndigheter och saknar ett sådant led. Definitionen finns i artikel 3.1.26. Välj artikel 4 för att kontrollera originalhänvisningen.','deviation'):'')+
+ const notes=notice+(mixedHolding?editorialNote('I lagtexten står 4.1.26. Artikel 4 gäller behöriga myndigheter och saknar ett sådant led. Definitionen finns i artikel 3.1.26. Välj artikel 4 för att kontrollera originalhänvisningen.','deviation'):'')+
   (code==='FiCo'?'<p class="eu-note">Lagtexten hänvisar uttryckligen till direktivets ursprungliga lydelse. '+orig(refUrl+'02002L0087-20240109','Se även den senare konsolideringen hos EUR-Lex')+'.</p>':'')+
   (code==='SCE'?'<p class="eu-note">Lagtexten anger 1435/2010. Datumet och titeln i bestämmelsen motsvarar förordning (EG) nr 1435/2003. Lagtexten är återgiven oförändrad.</p>':'')+
   (broad&&+broad[2]-+broad[1]>30?'<p class="eu-note">Första och sista artikelnumret visas här. '+orig(refUrl+celex,'Se hela intervallet i rättsakten')+'.</p>':'');
@@ -176,7 +199,7 @@ function sourceReferences(t,date,provisionId){
  const refs=[];
  const eu=lawCitations.lines[provisionId]?.[t]||[];
  for(const [lo,hi,code,tokens,raw] of eu){
-  const [,row]=findEUEdition(code,code==='IFD'&&raw==='4.1.26'?'2019-12-05':date);
+  const [,row]=findEUEdition(code,code==='IFD'&&raw==='4.1.26'?'2019-12-05':date,raw);
   const art=row[2][articleNumber(tokens[0])];
   const href=refUrl+row[1]+(art?'#'+art[1]:'');
   refs.push([lo,hi,refAnchor(t.slice(lo,hi),['eu',code,tokens,raw,date],href,'eu-cite')]);

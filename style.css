@@ -320,6 +320,8 @@ mark.current{background:#153e33;color:#fff;outline:2px solid #d5ab45}
  :root:not(.paired):not(.reading-only){scroll-padding-top:1.5rem}
 }
 @media(max-width:520px){
+ #chapters,.paired #chapters{grid-template-columns:minmax(0,1fr)}
+ #chapters a,#eu-peek .eu-body,.chapter h2{overflow-wrap:anywhere}
  #reader,.paired #reader{grid-template-columns:minmax(0,1fr)}
  .read-tools{gap:.35rem;font-size:.8rem}
  .read-tools a{margin-left:0}

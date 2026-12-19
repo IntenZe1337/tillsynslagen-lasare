@@ -16,3 +16,5 @@ Under **Sparat** finns JSON-kopia, återläsning, Word-kompatibel HTML och flike
 **Förarbetsförteckningen** kan filtreras. Antalen gäller läsarens egna poster. En direktlänk som `#sfs-2021-481` öppnar en registerpost. Äldre omnumreringar, senare motiv och avvikelser behöver fortfarande bedömas i originalkällorna.
 
 Läsarens svenska hänvisningsutdrag ligger i `law-citations-data.js` och `hanvisningar.js`. De senare är ett daterat komplement från Riksdagen och SFS 2014:981. Behåll skillnaden mellan uppslagets datum och datumet för ett externt utdrag. Återbygg offlinefilen efter ändringar enligt granskningsindexets instruktioner.
+
+För intervallet i 7 kap. 2 och 3 §§ innehåller `crr-intervall.js` en förteckning över svenska CRR-konsolideringar från 2013-06-28 till 2027-01-01. Uppslaget återanvänder texter i `law-citations-data.js` när de stämmer med berörd utgåva. Textjämförelsen bortser från blanksteg och ändringsmarkörer. Kontrollera artikelnummer, artikelankare och texter mot nya konsolideringar i EUR-Lex innan förteckningen utökas. Tillämpningsdatum kan ligga mellan två konsolideringar. Kontrollera då även ändringsakten.

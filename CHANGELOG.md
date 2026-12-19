@@ -10,9 +10,13 @@
 - Läs definitionerna i 1 kap. 2 § vid valt datum. Fäst en andra lydelse eller öppna LBF intill via hänvisningar.
 - Filtrera förarbetsförteckningen och gå från ändringsförfattningen till rätt lydelse.
 - Kopiera en daterad läsvy, spara textrader med separat anteckning och säkerhetskopiera utdrag.
+- Följ CRR-intervallet i 7 kap. 2 och 3 §§ inklusive artikel 12a. Utgångna nummer visar ändringsakt och äldre text.
+- Nå lagtext och SFS-register även utan JavaScript.
 
 ### Ändrat
 
 - Ogiltiga datum och saknade lydelser ger besked och väg till originalet. Namnlösa datumval i äldre länkar bevarar den tidigare ingången till framtida bestämmelser med en upplysning.
+- Bakåt från en intern hänvisning återgår till länken i en lång paragraf. Kapitelrubriker och innehållsförteckning kan brytas på en smal skärm.
+- Håll ihop det avstavade ordet ”finansmarknadsområdet” i Lagrådets yttrande om 1 kap. 6 § i 2014 års lagförslag.
 - Hänvisningar till bl.a. aktiebolagslagen och äldre lydelser av fondlagen får tydligare källor. Import av anteckningar avbryts vid konflikt.
 - Inställningarna erbjuder åter ljust och mörkt läge. Jul finns kvar som ett val.

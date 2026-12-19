@@ -961,12 +961,16 @@ function prepSource(x){
 }
 const notesByPassage=new Map(Object.entries(sectionNotes).map(([id,note])=>[data.prep_material[id],[note,sectionLevels[id]]]));
 function prepEntry(x){
+ // Ordet löper över sidbrytningen i Lagrådets yttrande s. 4–5.
+ // I propositionens bilaga 9 s. 629 står det samlat på en rad.
+ const text=x===data.prep_material['lag2014:968-1']?
+  x.text.replace('finansmarknadsområ-\n\ndet','finansmarknadsområdet'):x.text;
  const title=x.kind==='later'?'<span class="prop-type">Uttalande i senare proposition</span> '+e(x.heading):
   e(prepKind[x.kind]?prepKind[x.kind]+' · ':'')+regulationText(x.heading||x.source);
  const body='<div class="prep-entry-body"><p class="source-meta">'+prepSource(x)+'</p>'+
   (x.note?'<p class="notice">'+e(x.note)+'</p>':'')+
   (x.text?(x.summary?'<p class="prep-summary"><span>Sammanfattning: </span>'+e(x.text)+'</p>':
-    '<blockquote class="legal">'+linkedReasonText(x.text,x.eu)+'</blockquote>'):'')+
+    '<blockquote class="legal">'+linkedReasonText(text,x.eu)+'</blockquote>'):'')+
   editorialNote(...(notesByPassage.get(x)||[]))+
   (x.prop==='2025/26:253'&&x.sec==='11.6.2'&&x.page===256?editorialNote(holdingBan+compareEdition('K8P2c','2020:1213'),'question'):'')+'</div>';
  return '<details class="prep-entry"><summary>'+title+'</summary>'+body+'</details>';
@@ -1397,10 +1401,19 @@ document.addEventListener('click',ev=>{
  const go=ev.target.closest('[data-law-go]');
  if(go&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
   ev.preventDefault();const url=new URL(go.href);
+  const article=euTrigger?.closest('#law article');
+  if(article){
+   const index=[...article.querySelectorAll('[data-law-cite]')].indexOf(euTrigger);
+   const backLink={id:article.id,index,top:euTrigger.getBoundingClientRect().top};
+   history.replaceState({...history.state,backLink},'',location.href);
+   history.scrollRestoration='manual';
+  }
   closeEU();if($('#dialog').open)$('#dialog').close();
   const d=url.searchParams.get('lydelse')||TODAY;
   if(d!==dates.value)localVersions.clear();
-  chooseDate(d);history.pushState(null,'',url.href);render();openHash({scroll:true});return;
+  chooseDate(d);history.pushState(null,'',url.href);
+  if(article)history.scrollRestoration='auto';
+  render();openHash({scroll:true});return;
  }
  const a=ev.target.closest('[data-eu-ref],[data-law-cite]');
  if(a&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){ev.preventDefault();showEU(a,true);if(ev.detail===0&&euTrigger===a)euPanel.querySelector('.eu-close').focus({preventScroll:true});}
@@ -1434,8 +1447,21 @@ function selectDate(d){
 }
 dates.onchange=()=>selectDate(dates.value);
 any.onchange=()=>selectDate(any.value);
-window.addEventListener('hashchange',()=>openHash({scroll:true}));
-window.addEventListener('popstate',()=>{const d=new URL(location.href).searchParams.get('lydelse')||TODAY;if(d!==dates.value){localVersions.clear();chooseDate(d);render();}openHash({scroll:true})});
+// Vid bakåtgång kan både popstate och hashchange avfyras. Ge båda
+// samma mål så att stycket inte ersätts av paragrafens början.
+function restoreReading(){
+ const d=new URL(location.href).searchParams.get('lydelse')||TODAY;
+ if(d!==dates.value){localVersions.clear();chooseDate(d);render();}
+ const back=history.state?.backLink;
+ openHash({scroll:!back});
+ if(!back)return;
+ const link=document.getElementById(back.id)?.querySelectorAll('[data-law-cite]')[back.index];
+ if(!link){openHash({scroll:true});return;}
+ const top=back.top>=0&&back.top<innerHeight-30?back.top:innerHeight/2;
+ window.scrollBy(0,link.getBoundingClientRect().top-top);
+}
+window.addEventListener('hashchange',restoreReading);
+window.addEventListener('popstate',restoreReading);
 chooseDate(new URL(location.href).searchParams.get('lydelse')||TODAY)||chooseDate(TODAY);
 $('#transition').textContent=data.transition;
 $('#registry').innerHTML='<p>'+orig(data.law,'Lagtext hos Riksdagen')+' · '+orig(data.reg,'Officiellt ändringsregister')+'</p><ul>'+Object.entries(data.register).map(([s,x])=>'<li><b>SFS '+e(s)+'</b>'+(x.date?' · '+e(x.date):'')+(x.prop&&data.props[x.prop]?' · '+orig(data.props[x.prop].url,'prop. '+x.prop):'')+(x.url?' · '+orig(x.url,'SFS-original'):'')+(x.scope?'<br><span class="notice">'+e(x.scope)+'</span>':'')+'</li>').join('')+'</ul>';

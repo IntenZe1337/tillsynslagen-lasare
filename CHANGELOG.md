@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [2026-12-19.1]
+
+### Tillagt
+
+- Citera stycken, punkter och led med länk till hela urvalet. Spara daterade kommentarer och avgränsade utdrag ur lagförslag, yttranden och överväganden som separata källtyper.
+- Exportera sparade citat till Word (.docx) med länkar till läsvyn och originalet. Egna anteckningar har egen rubrik. Äldre säkerhetskopior kan fortfarande läsas in.
+- Öppna daterade svenska ändringstryck på rätt sida. Se även äldre 7 kap. 6 och 6 a §§ i lagen om förvaltare av alternativa investeringsfonder.
+
+### Rättat
+
+- Ta hänsyn till när mellanliggande paragrafer tillkom i 6 kap. LBF och 8 kap. lagen om värdepappersmarknaden.
+- Återge sju saknade definitionstermer i två CRR-utgåvor och håll rättelse- och ändringsmarkörer utanför brödtexten.
+
 ## [2026-12-19]
 
 ### Tillagt

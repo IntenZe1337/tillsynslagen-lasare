@@ -1,4 +1,27 @@
 const lawCitations=window.TILLSYN_LAW_CITATIONS;
+// CRR i EU:s svenska XHTML. I några av utgåvorna står definitionens
+// term direkt i tabellcellen, utanför första stycket i samma cell.
+for(const [id,terms] of Object.entries({
+ 130:{18:'anknutet företag'},
+ 151:{20:'finansiellt holdingföretag',26:'finansiellt institut',
+  '26a':'renodlat industriellt holdingföretag','52a':'legal risk',
+  75:'bostadsfastighet',152:'exponering mot transaktionsparter'}
+})){
+ const lines=lawCitations.articles[id]?.[1];
+ if(!lines)continue;
+ for(const [number,term] of Object.entries(terms)){
+  const prefix='('+number+') ',index=lines.findIndex(x=>x.startsWith(prefix));
+  if(index<0||lines[index].startsWith(prefix+term))continue;
+  const rest=lines[index].slice(prefix.length);
+  const intro=number==='18'?'ett företag vars huvudsakliga verksamhet, oavsett om den tillhandahålls företag inom gruppen eller kunder utanför gruppen, utgörs av någon av följande: ':'';
+  lines[index]=prefix+term+' : '+intro+rest;
+ }
+}
+// Dessa kontrolltecken anger ändringsakter och ingår inte i brödtexten.
+for(const id of [50,59,60,61,63,72,76,77,137,144,152]){
+ const article=lawCitations.articles[id];
+ if(article)article[1]=article[1].map(t=>t.replace(/\b(?:C2|C3|M17) /g,''));
+}
 for(const [sfs,entries] of Object.entries(window.TILLSYN_UTDRAG||{})){
  lawCitations.sw[sfs]={...lawCitations.sw[sfs],...entries};
 }
@@ -127,7 +150,79 @@ const sectionNo='\\d+(?: ?[a-z](?![a-zåäö]))?';
 const sectionGroup=new RegExp('(?<![\\d.])(?:(?<chapter>'+chapterNo+')\\s+kap\\.\\s*)?(?<group>'+sectionNo+'(?:[–-]'+sectionNo+')?(?:(?:, | och | eller )'+sectionNo+'(?:[–-]'+sectionNo+')?)*)\\s+§{1,2}','gi');
 const qualifierHead=/^(?:\s+(?:första|andra|tredje|fjärde|femte|sjätte)(?: (?:och|eller) (?:första|andra|tredje|fjärde))? stycke(?:t|na))?(?:\s+\d+(?:\s+eller \d+)?)?\s*/i;
 function extURL(sfs){return 'https://data.riksdagen.se/dokument/sfs-'+sfs.replace(':','-')+'.html';}
+// Daterade hänvisningar som skulle landa i nyare text eller fel nummer i
+// den konsoliderade externa lagen. Första dag ingår, sista gränsen ingår inte.
+// Varje rad anger ändringsförfattningen, startsidan och för digital SFS även
+// utgivningsmånad. Övergångsbestämmelser kan styra tillämpningen.
+const historicalLinks={
+ '1962:700/K20P3':[['2023-08-01','2026-08-01','2023:494',1,'06']],
+ '2004:297/K6P2':[
+  ['2007-02-01','2016-02-01','2006:1387',3],
+  ['2016-02-01','2020-12-29','2015:1029',4]
+ ],
+ '2004:297/K6P2a':[
+  ['2014-08-02','2018-05-25','2014:982',4],
+  ['2018-05-25','2025-01-17','2018:327',1,'04']
+ ],
+ '2004:297/K6P2b':[['2016-11-01','2025-01-17','2016:893',1]],
+ '2004:297/K6P5':[['2007-02-01','2026-07-01','2006:1387',4]],
+ '2004:297/K15P8':[['2017-08-02','2026-07-01','2017:691',3]],
+ '2004:297/K15P9d':[['2015-05-01','2024-01-01','2015:184',5]],
+ '2006:595/P21':[
+  ['2011-04-01','2016-07-01','2010:2074',3],
+  ['2016-07-01','2018-07-01','2016:119',1],
+  ['2018-07-01','2019-12-15','2018:727',1,'06']
+ ],
+ '2006:595/P26':[['2006-08-18','2018-07-01','2006:595',7]],
+ '2007:528/K1P4b':[
+  ['2021-06-26','2022-01-01','2021:480',2,'06'],
+  ['2022-01-01','2022-02-28','2021:500',1,'06'],
+  ['2022-02-28','2022-08-12','2021:967',4,'11'],
+  ['2022-08-12','2024-07-01','2022:743',2,'06'],
+  ['2024-07-01','2025-09-29','2024:115',2,'03'],
+  ['2025-09-29','2026-07-01','2025:316',2,'05']
+ ],
+ '2007:528/K8P4':[
+  ['2007-11-01','2016-02-01','2007:528',22],
+  ['2016-02-01','2020-12-29','2015:1032',4],
+  ['2020-12-29','2021-06-26','2020:1210',2,'12']
+ ],
+ '2007:528/K8P4a':[['2014-08-02','2018-05-25','2014:985',5]],
+ '2007:528/K8P5':[['2007-11-01','2021-06-26','2007:528',22]],
+ '2010:751/K3P2':[
+  ['2014-08-02','2018-05-01','2014:988',1],
+  ['2018-05-01','2019-12-15','2018:175',9,'04']
+ ],
+ '2013:561/K7P6':[['2014-08-02','2018-01-01','2014:991',4]],
+ '2013:561/K7P6a':[['2014-08-02','2018-01-01','2014:991',4]],
+ '2014:966/K1P2':[['2021-06-26','2026-07-01','2021:482',1,'06']],
+ '2015:1016/K2P1':[
+  ['2021-06-26','2021-07-01','2021:498',1,'06'],
+  ['2021-07-01','2022-04-01','2021:504',1,'06'],
+  ['2022-04-01','2025-11-01','2022:194',1,'03'],
+  ['2025-11-01','2026-07-01','2025:890',1,'10']
+ ]
+};
+function historicalSw(sfs,key,date){
+ const row=historicalLinks[sfs+'/'+key]?.find(([from,end])=>from<=date&&date<end);
+ if(!row)return;
+ const [from,end,number,page,month]=row,[year,n]=number.split(':'),y=year.slice(2);
+ const pdf=month?'https://svenskforfattningssamling.se/sites/default/files/sfs/'+
+  year+'-'+month+'/SFS'+year+'-'+n+'.pdf':'https://rkrattsdb.gov.se/SFSdoc/'+y+'/'+y+n.padStart(4,'0')+'.PDF';
+ return {from,end,number,page,url:pdf+'#page='+page};
+}
+function existedInRange(sfs,key,date){
+ const since={
+  '2007:528/K8P4b':'2016-11-01','2007:528/K8P4c':'2021-06-26',
+  '2004:297/K6P2b':'2016-11-01','2004:297/K6P2c':'2025-01-17'
+ };
+ return (since[sfs+'/'+key]||'')<=date;
+}
+
+
 function swTarget(sfs,target,date){
+ const history=historicalSw(sfs,target,date);
+ if(history)return history.url;
  if(sfs==='2004:46'&&date<'2018-01-01'&&['K2P10','K2P10a'].includes(target))
   return 'https://rkrattsdb.gov.se/SFSdoc/14/140981.PDF#page=1';
  const row=lawCitations.sw?.[sfs]?.[target];
@@ -174,15 +269,34 @@ function swLawPreview([scope,date,targets,sfs,name]){
      orig('https://rkrattsbaser.gov.se/sfsr?bet=2004%3A46','Kontrollera SFS 2017:1143')+'</p>'};
    }
    const lbf=sfs==='2004:297'&&raw;
-   const haveText=raw&&raw[2]!=='2014:981'&&sfs!=='1986:223'&&(date===TODAY||lbf&&date==='2026-12-18');
+   const haveText=raw&&!['2014:981','2014:991'].includes(raw[2])&&
+    (sfs==='1986:223'?date<'2018-07-01':date===TODAY||lbf&&date==='2026-12-18');
    const notice=lbf?'Utdrag för jämförelse med LBF den 18 december 2026.':
     (raw?.[2]?'Riksdagens fulltext till SFS '+raw[2]+' · hämtad 2026-12-19. ':'Sparat utdrag från Riksdagen. ')+
      'Kontrollera lydelsen för valt datum i originalet.';
-   const comparison=lbf?'<p><button data-lbf="'+e(target)+'">Visa LBF intill · 2026-12-18</button></p>':'';
+   const register=orig('https://rkrattsbaser.gov.se/sfsr?bet='+encodeURIComponent(sfs),'SFS-register och ändringar');
+   const previous=historicalSw(sfs,target,date);
+   const renumbered=previous&&sfs==='2004:297'&&/^K6P2[ab]$/.test(target);
+   const compareKey=renumbered?(target==='K6P2a'?'K6P2b':'K6P2c'):target;
+   const comparison=lbf?'<p><button data-lbf="'+e(compareKey)+'">Visa LBF intill'+
+    (renumbered?' · nytt nummer '+e(published[compareKey][0]):'')+' · 2026-12-18</button></p>':'';
+   if(previous){
+    const oldAif=raw?.[2]==='2014:991';
+    const status=oldAif?(target==='K7P6'?'Paragrafen upphävdes.':
+     'Paragrafen fick det nya numret 7 kap. 6 §.'):renumbered?'Numreringen ändrades.':'Lydelsen ändrades.';
+    return {label:raw[0],html:'<p class="eu-note">Vid uppslagsdatum '+e(date)+
+     ' · äldre lydelse från '+previous.from+'</p>'+
+     (oldAif?'<div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'')+
+     '<p>'+orig(link,'SFS '+previous.number+' · s. '+previous.page+' · öppna originalet')+'</p>'+
+     '<p class="eu-note">'+previous.end+' · '+status+' Kontrollera övergångsreglerna.</p>'+
+     comparison+'<p>'+register+'</p>'};
+   }
+   const expired=sfs==='1986:223';
+   const datedNote=expired?'Förvaltningslagen (1986:223) upphävdes 2018-07-01.':notice;
    return {label:raw?.[0]||target.replace(/^K(\w+)P(\w+)$/,'$1 kap. $2 §').replace(/^P/,'')+(target.startsWith('P')?' §':''),
-    html:(haveText?'<p class="eu-note">'+notice+'</p><div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':
-     '<p class="eu-note">Läs bestämmelsen hos Riksdagen. En separat historisk lydelse visas inte här.</p>')+
-     comparison+'<p>'+orig(link,'Öppna författningen hos Riksdagen')+'</p>'};
+    html:(haveText?'<p class="eu-note">'+datedNote+'</p><div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':
+     '<p class="eu-note">Uppslagsdatum '+e(date)+'. Kontrollera lydelsen och övergångsreglerna. Riksdagens fulltext visar inte en separat version för valt datum.</p>')+
+     comparison+'<p>'+orig(link,'Öppna författningen hos Riksdagen')+' · '+register+'</p>'};
   }
   const row=lookup.get(target),v=showVersion(row,date),link=dateLink(target,'~global',date);
   if(!v&&row?.versions[0]?.from>date){
@@ -234,7 +348,8 @@ function sourceReferences(t,date,provisionId){
   if(ext){
    const [,sfs,name]=ext;
    const prefix=(cap?'K'+cap:'')+'P';
-   const known=Object.keys(lawCitations.sw?.[sfs]||{}).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
+   const known=Object.keys(lawCitations.sw?.[sfs]||{})
+    .filter(k=>k.startsWith(prefix)&&existedInRange(sfs,k,date)).map(k=>k.slice(prefix.length));
    const targets=sectionNums(m.groups.group,known).map(n=>prefix+n);
    if(targets.length){
     const target=targets[0],link=swTarget(sfs,target,date);

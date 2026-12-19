@@ -100,6 +100,11 @@ function citationText(r,v,line=0){
 function resolveEntry(x){
  const r=lookup.get(x.id),v=showVersion(r,x.date);
  if(!v||v.change==='repeal'||(x.sfs&&x.sfs!==v.sfs))return null;
+ if(x.selection){
+  const item=selectedQuote(r,v,x.selection,x.date,x.note);
+  if(!item||['text','label','citation','sfs'].some(k=>item.entry[k]!==x[k]))return null;
+  return item;
+ }
  const line=x.line||0;
  if(x.text!==(line?v.text.split('\n')[line-1]:v.text))return null;
  return {href:dateLink(r.id,'',x.date,line),original:v.url,sfs:v.sfs};
@@ -110,29 +115,6 @@ function storeQuote(r,v,line,note){
   toastText('Äldre utdrag har annan ordalydelse. Det ligger kvar oförändrat.');return false;
  }
  return save({...saved,[key]:entry});
-}
-function chooseLine(r,v){
- const lines=v.text.split('\n'),units=lineUnits(v);
- popup(label(r)+' · citat','<p>Välj en textrad. Numret är läsarens radnummer och kan även avse en punkt eller ett led.</p>'+
-  '<label>Textrad<select id="line-choice">'+lines.map((l,i)=>'<option value="'+(i+1)+'">'+(i+1)+'. '+e(units[i].title)+' · '+e(l.slice(0,75))+'</option>').join('')+
-  '</select></label><blockquote id="line-text"></blockquote><label>Egen anteckning<textarea id="line-note"></textarea></label>'+
-  '<button id="line-copy">Kopiera citat</button> <button id="line-save">Spara utdrag</button> <button id="line-delete">Ta bort</button>');
- const pick=$('#line-choice');
- const selected=document.getElementById(r.id)?.querySelector('p.aim');
- if(selected)pick.value=selected.dataset.line;
- const draw=()=>{
-  const [key,entry]=quoteEntry(r,v,+pick.value);
-  $('#line-text').textContent=entry.text;
-  $('#line-note').value=saved[key]?.note||'';
-  $('#line-delete').hidden=!saved[key];
- };
- pick.onchange=draw;draw();
- $('#line-copy').onclick=()=>copy(citationText(r,v,+pick.value));
- $('#line-save').onclick=()=>{if(storeQuote(r,v,+pick.value,$('#line-note').value))$('#dialog').close()};
- $('#line-delete').onclick=()=>{
-  const entries={...saved};delete entries[quoteEntry(r,v,+pick.value)[0]];
-  if(save(entries))$('#dialog').close();
- };
 }
 function downloadFile(name,type,content){
  const a=document.createElement('a');
@@ -145,7 +127,7 @@ function wordExport(){
   const target=resolveEntry(x);
   return '<h2>'+e(x.label)+'</h2><blockquote>'+paragraphs(x.text)+'</blockquote>'+
    '<p>'+e(x.citation)+' · '+e(x.date)+'</p><p>'+
-   (target?orig(publicReadingLink(target.href),'Till lydelsen')+' · '+orig(target.original,'SFS '+target.sfs):
+   (target?orig(publicReadingLink(target.href),'Till läsvyn')+' · '+orig(target.original,target.sourceTitle||'SFS '+target.sfs):
     'Sparad lydelse kan inte längre kopplas till läsaren.')+'</p>'+
    (x.note?'<h3>Egen anteckning</h3><p>'+paragraphs(x.note)+'</p>':'');
  });
@@ -161,7 +143,9 @@ function restoreEntries(payload){
    !/^K\d+[a-z]?P\d+[a-z]?$/.test(item.id)||!validDate(item.date)||
    (item.sfs!==undefined&&!/^\d{4}:\d+$/.test(item.sfs))||
    (item.line!==undefined&&(!Number.isSafeInteger(item.line)||item.line<0)))throw Error();
-  const key=item.id+'@'+item.date+(item.line?':'+item.line:'');
+  if(item.selection!==undefined&&(!item.selection||typeof item.selection!=='string'||
+   item.line!==undefined||!resolveEntry(item)))throw Error();
+  const key=entryKey(item);
   if(Object.hasOwn(entries,key)){
    if(JSON.stringify(entries[key])!==JSON.stringify(item))throw Error();
    continue;
@@ -171,10 +155,11 @@ function restoreEntries(payload){
  if(!save(entries))throw Error();
 }
 const recentReads=[];
-function rememberRead(r,v,line){
- const href=quoteLink(r,v,Number(line)||0);
+function rememberRead(r,v,line,selection){
+ const selected=selection&&selectedQuote(r,v,selection,dates.value);
+ const href=selected?.href||quoteLink(r,v,Number(line)||0);
  if(recentReads.at(-1)?.href!==href){
-  recentReads.push({href,title:label(r)+' · SFS '+v.sfs+(line?' · rad '+line:'')});
+  recentReads.push({href,title:selected?.entry.label||label(r)+' · SFS '+v.sfs+(line?' · rad '+line:'')});
   if(recentReads.length>30)recentReads.shift();
  }
 }
@@ -183,16 +168,18 @@ function savedDialog(){
   const target=resolveEntry(x);
   return '<li>'+(target?'<a href="'+e(target.href)+'" data-date-go>'+e(x.label)+'</a>':
    e(x.label)+' · äldre sparat utdrag, aktuell koppling saknas')+' · '+e(x.date)+
-   '<details><summary>Visa utdrag</summary><blockquote>'+e(x.text)+'</blockquote></details>'+
+   '<details><summary>Visa utdrag</summary><blockquote class="preserve">'+e(x.text)+'</blockquote>'+
+    '<p>'+e(x.citation)+(target?' · '+orig(target.original,target.sourceTitle||'SFS '+target.sfs):'')+'</p></details>'+
    (x.note?'<p><strong>Egen anteckning</strong> '+e(x.note)+'</p>':'')+'</li>';
  });
- popup('Sparade utdrag',(list.length?'<button id="export">Exportera till Word</button> <button id="backup">Säkerhetskopia</button>'+
+ popup('Sparade utdrag',(list.length?'<button id="export-docx">Exportera till Word (.docx)</button> <button id="export">Word-kompatibel HTML (.doc)</button> <button id="backup">Säkerhetskopia</button>'+
   '<ul>'+list.join('')+'</ul>':'<p>Inga sparade utdrag än.</p>')+
   '<label>Återläs utdrag och anteckningar från JSON<input id="restore" type="file" accept=".json"></label>'+
   '<p id="restore-result" role="status">Identiska poster hoppas över. Vid konflikt avbryts hela importen.</p>'+
   '<h3>Senaste uppslag i den här fliken</h3><ul>'+[...recentReads].reverse().map(x=>
    '<li><a href="'+e(x.href)+'" data-date-go>'+e(x.title)+'</a></li>').join('')+'</ul>');
  if(list.length){
+  $('#export-docx').onclick=window.tillsynWord;
   $('#export').onclick=wordExport;
   $('#backup').onclick=()=>downloadFile('tillsynslagen.json','application/json',
    JSON.stringify({format:'tillsyn-968-v1',poster:Object.values(saved)},null,2));
@@ -318,6 +305,11 @@ function shareReading(){
  const r=lookup.get(aim?.closest('article')?.id)||lookup.get(document.querySelector('article.visible')?.id);
  if(!r)return toastText('Öppna först en bestämmelse.');
  const u=new URL(quoteLink(r,activeVersion(r),+(aim?.dataset.line||0)));
+ const selection=new URL(location.href).searchParams.get('utdrag');
+ if(selection&&location.hash.split('~')[0]==='#'+r.id&&quoteChoices(r,activeVersion(r)).has(selection)){
+  const item=selectedQuote(r,activeVersion(r),selection,versionDate(r,activeVersion(r)));
+  u.href=item.href;
+ }
  if(pinned)u.searchParams.set('intill',pinned);
  copy(publicReadingLink(u.href));
 }

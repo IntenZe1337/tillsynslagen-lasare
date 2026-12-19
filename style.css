@@ -330,3 +330,9 @@ mark.current{background:#153e33;color:#fff;outline:2px solid #d5ab45}
  #parallel h2{font-size:1.12rem}
 }
 #parallel iframe{width:100%;flex:auto;min-height:12rem;border:1px solid var(--line)}
+#dialog-body:has(#line-choice) label{display:block;min-width:0}
+#line-choice{display:block;width:100%;text-overflow:ellipsis}
+#line-text{border-left:.22rem solid var(--green);max-height:34vh;overflow:auto;overscroll-behavior:contain;padding:.35rem 1rem;margin:1rem 0}
+#quote-source,.selected-source h4{margin:.5rem 0;font-size:.95rem}
+.selected-source{border-left:.22rem solid var(--green)}
+.selected-source blockquote,#dialog-body blockquote.preserve{white-space:pre-wrap;overflow-wrap:anywhere;margin-inline:.5rem}

@@ -326,7 +326,7 @@ function articleHtml(r,open=false,transitionOpen=false){
  return '<article id="'+r.id+'"'+(repealed?' class="repealed"':'')+'><div class="art-head"><div><h3>'+e(label(r))+(repealed?'<span class="chip">Upphävd</span>':'')+'</h3>'+
  headingsHtml(v,d)+'</div><div class="art-actions">'+(hasHistory?btn('history','Jämför'):'')+
  (repealed?'':btn('copylaw','Kopiera'))+
- (v.change==='superseded'||repealed?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara')+btn('quote','Citera rad')+btn('parallel','Fäst intill'))+'</div></div>'+
+ (v.change==='superseded'||repealed?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara')+btn('quote','Citera')+btn('parallel','Fäst intill'))+'</div></div>'+
  versionRail(r,v)+
  '<p class="metadata edition-source" aria-live="polite">'+orig(v.url,'SFS '+v.sfs)+(v.textUrl?' · '+orig(v.textUrl,'texten tryckt i SFS '+v.docSfs):'')+' · '+e(historical?period(v):statusText(v))+' · '+btn('link','Kopiera länk')+'</p>'+transitionHtml(r,transitionOpen)+tableRowsHtml(r,v)+
  sourceNotice(v)+'<div class="legal">'+lawLines(v,d)+'</div>'+
@@ -930,6 +930,7 @@ function commentBody(s,i,k,v,withCopy=true){
   ' · '+(s.sfs===v.sfs?'SFS '+e(s.sfs):'Tidigare lydelse (SFS '+e(s.sfs)+')')+
   (s.label?' · '+e(s.label):'')+
   (withCopy?' <button data-act="cite" data-id="'+k+'" data-index="'+i+'">Kopiera hänvisning</button>':'')+
+  (withCopy&&v.change!=='superseded'?' <button data-act="quote" data-id="'+k+'" data-selection="kommentar-'+i+'">Citera kommentaren</button>':'')+
   '</div><div class="legal preserve">'+linkedComment(s)+'</div>'+
   commentNote(s,v,withCopy)+supplementalPropLinks(s);
 }
@@ -961,10 +962,7 @@ function prepSource(x){
 }
 const notesByPassage=new Map(Object.entries(sectionNotes).map(([id,note])=>[data.prep_material[id],[note,sectionLevels[id]]]));
 function prepEntry(x){
- // Ordet löper över sidbrytningen i Lagrådets yttrande s. 4–5.
- // I propositionens bilaga 9 s. 629 står det samlat på en rad.
- const text=x===data.prep_material['lag2014:968-1']?
-  x.text.replace('finansmarknadsområ-\n\ndet','finansmarknadsområdet'):x.text;
+ const text=sourceBody(x);
  const title=x.kind==='later'?'<span class="prop-type">Uttalande i senare proposition</span> '+e(x.heading):
   e(prepKind[x.kind]?prepKind[x.kind]+' · ':'')+regulationText(x.heading||x.source);
  const body='<div class="prep-entry-body"><p class="source-meta">'+prepSource(x)+'</p>'+
@@ -1150,6 +1148,7 @@ function openHash({scroll=false}={}){
  law.hidden=false;
  if($('#results [role="alert"]'))$('#results').replaceChildren();
  document.querySelectorAll('#law .aim').forEach(p=>p.classList.remove('aim'));
+ document.querySelectorAll('#law .selected-source').forEach(p=>p.remove());
  const r=lookup.get(k);
  if(!r){
   if(/^K\d+[a-z]?P/i.test(k))return missing('Okänt lagrum i tillsynslagen.');
@@ -1180,8 +1179,13 @@ function openHash({scroll=false}={}){
   target=/^[1-9]\d*$/.test(n)&&article.querySelector(':scope > .legal > p[data-line="'+n+'"]');
   if(!target||activeVersion(r).change==='repeal')return missing('Textraden saknas i vald lydelse.',r);
  }
+ if(params.has('utdrag')){
+  const v=activeVersion(r);
+  if(!params.has('lydelse')||v.change==='superseded'||v.change==='repeal'||
+   !(target=openSelection(r,v,params,article)))return missing('Utdraget saknas i den valda lydelsen.',r);
+ }
  target.classList.add('aim');
- rememberRead(r,activeVersion(r),target.dataset.line);
+ rememberRead(r,activeVersion(r),target.dataset.line,params.get('utdrag'));
  if(scroll)target.scrollIntoView();
 }
 function search(scroll=true){runSearch(scroll)}
@@ -1212,7 +1216,7 @@ document.addEventListener('click',ev=>{
  case 'copylaw': copy(citationText(r,v));break;
  case 'link': copy(publicReadingLink(quoteLink(r,v)));break;
  case 'parallel': pinProvision(r.id,d);break;
- case 'quote': chooseLine(r,v);break;
+ case 'quote': chooseQuote(r,v,b.dataset.selection);break;
  case 'history': historyDialog(r);break;
  case 'toggle-comment': setCommentOpen(r.id,b.getAttribute('aria-expanded')!=='true');break;
  case 'other-prep': otherPrepDialog(r);break;
@@ -1467,6 +1471,7 @@ $('#transition').textContent=data.transition;
 $('#registry').innerHTML='<p>'+orig(data.law,'Lagtext hos Riksdagen')+' · '+orig(data.reg,'Officiellt ändringsregister')+'</p><ul>'+Object.entries(data.register).map(([s,x])=>'<li><b>SFS '+e(s)+'</b>'+(x.date?' · '+e(x.date):'')+(x.prop&&data.props[x.prop]?' · '+orig(data.props[x.prop].url,'prop. '+x.prop):'')+(x.url?' · '+orig(x.url,'SFS-original'):'')+(x.scope?'<br><span class="notice">'+e(x.scope)+'</span>':'')+'</li>').join('')+'</ul>';
 if(matchMedia('(max-width:780px)').matches)$('#toc').open=false;
 render();countPins();
+for(const nav of ['#pins','#settings','#tables'])$(nav).disabled=false;
 
 $('#law-overview').innerHTML=data.lawOverview.map(x=>
  '<h3>'+e(x.title)+'</h3><div class="catalog-meta">'+e(x.source+' · '+x.date)+'</div>'+

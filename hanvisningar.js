@@ -1,5 +1,32 @@
-// Riksdagens fulltext hämtad 2026-12-19 och SFS 2014:981.
+// Riksdagens fulltext hämtad 2026-12-19 samt SFS 2014:981 och 2014:991.
 window.TILLSYN_UTDRAG = {
+ "2004:297": {
+  "K6P2a": [
+   "6 kap. 2 a §",
+   [
+    "Ett kreditinstituts nätverks- och informationssystem ska uppfylla kraven i Europaparlamentets och rådets förordning (EU) 2022/2554 av den 14 december 2022 om digital operativ motståndskraft för finanssektorn och om ändring av förordningarna (EG) nr 1060/2009, (EU) nr 648/2012, (EU) nr 600/2014, (EU) nr 909/2014 och (EU) 2016/1011."
+   ],
+   "2026:1080",
+   "K6P2a"
+  ],
+  "K6P2b": [
+   "6 kap. 2 b §",
+   [
+    "Ett kreditinstitut ska tillhandahålla ändamålsenliga rapporteringssystem för anställda som vill göra anmälningar om misstänkta överträdelser av bestämmelser som gäller för kreditinstitutets verksamhet."
+   ],
+   "2026:1080",
+   "K6P2b"
+  ],
+  "K6P2c": [
+   "6 kap. 2 c §",
+   [
+    "En anställd hos ett kreditinstitut som har gjort en anmälan till Finansinspektionen eller Europeiska värdepappers- och marknadsmyndigheten om misstänkta överträdelser av bestämmelser som gäller för verksamheten får inte göras ansvarig för att ha åsidosatt någon tystnadsplikt, om anmälaren hade anledning att anta att en överträdelse hade skett.",
+    "Detsamma gäller om en anställd har gjort en anmälan via det rapporteringssystem som avses i 2 b §."
+   ],
+   "2026:1080",
+   "K6P2c"
+  ]
+ },
  "2005:551": {
   "K7P51": [
    "7 kap. 51 §",
@@ -262,6 +289,23 @@ window.TILLSYN_UTDRAG = {
     "När ett fondbolag är moderföretag och i enlighet med förordning (EU) nr 575/2013 ska redovisa uppgifter på grundval av gruppens konsoliderade situation, ska redovisningen upprättas med tillämpning av de regler som gäller för upprättandet av koncernbalansräkning och koncernresultaträkning enligt 7 kap. årsredovisningslagen (1995:1554). Detta gäller dock inte om något annat följer av förordning (EU) nr 575/2013, lagen om särskild tillsyn över kreditinstitut och värdepappersbolag eller föreskrifter meddelade med stöd av den lagen."
    ],
    "2014:981"
+  ]
+ },
+ "2013:561": {
+  "K7P6": [
+   "7 kap. 6 §",
+   [
+    "En AIF-förvaltare med tillstånd enligt 3 kap. 2 § ska för denna förvaltning och de tjänster som bolaget utför ha det eventuella ytterligare kapital för kreditrisker, marknadsrisker och operativa risker som enligt förordning (EU) nr 575/2013, 2 kap. lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar krävs av ett värdepappersbolag med motsvarande verksamhet.",
+    "För en AIF-förvaltare som utför diskretionär förvaltning av investeringsportföljer enligt 3 kap. 2 § första stycket tillämpas även övriga bestämmelser i Europaparlamentets och rådets förordning (EU) nr 575/2013, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar som gäller för ett värdepappersbolag med motsvarande verksamhet."
+   ],
+   "2014:991"
+  ],
+  "K7P6a": [
+   "7 kap. 6 a §",
+   [
+    "De bestämmelser om tillsyn på gruppnivå i artiklarna 11–24 i Europaparlamentets och rådets förordning (EU) nr 575/2013 och lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag som gäller för ett värdepappersbolag tillämpas också för en AIF-förvaltare enligt 1 kap. 3 §. Det som föreskrivs om kapitalkrav för AIF-förvaltare i detta kapitel ska tilllämpas även på gruppnivå."
+   ],
+   "2014:991"
   ]
  }
 };

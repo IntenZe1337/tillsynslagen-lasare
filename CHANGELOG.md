@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Ändrat
+
+- 2026-12-19. Visningsnamn på lagar står i bestämd form i förarbetsförteckningen och i tabeller över bemyndiganden. Källdata och ordagranna utdrag är oförändrade.
+
 ## [2026-12-19.2]
 
 ### Tillagt

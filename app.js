@@ -296,7 +296,7 @@ function tableBody(t,only){
    '<tr'+((x.tillsynslagen||[]).length?' class="tl"':'')+'><td>'+tableArticleHtml(x)+'</td><td>'+e(x.svenska_bestammelser)+(x.anmarkning?'<br><em>'+e(x.anmarkning)+'</em>':'')+tableSourceNote(t,x)+'</td><td>'+e((x.tillsynslagen||[]).map(parLabel).join(', '))+'</td><td>'+(t.lank?orig(tablePage(t,x.sida),tablePages(x)):e(tablePages(x)))+'</td></tr>').join('')+'</tbody></table>';
  }else if('forfattning' in rows[0]){
   const list=rows.filter(x=>!only||x.tillsynslagen);
-  html='<table><thead><tr><th>Författning</th><th>Bemyndiganden</th><th>CELEX</th></tr></thead><tbody>'+list.map(x=>'<tr'+(x.tillsynslagen?' class="tl"':'')+'><td>'+e(x.forfattning)+'</td><td>'+e(x.bemyndiganden)+'</td><td>'+e(x.celex)+'</td></tr>').join('')+'</tbody></table>';
+  html='<table><thead><tr><th>Författning</th><th>Bemyndiganden</th><th>CELEX</th></tr></thead><tbody>'+list.map(x=>'<tr'+(x.tillsynslagen?' class="tl"':'')+'><td>'+e(x.forfattning.replace(/^Lag /,'Lagen '))+'</td><td>'+e(x.bemyndiganden)+'</td><td>'+e(x.celex)+'</td></tr>').join('')+'</tbody></table>';
  }else{
   html='<table><thead><tr>'+(t.kolumner||[]).map(c=>'<th>'+e(c)+'</th>').join('')+(rows[0].sida?'<th>Sida</th>':'')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x.kol.map(c=>'<td>'+e(c)+'</td>').join('')+(x.sida?'<td>'+orig(tablePage(t,x.sida),String(x.sida))+'</td>':'')+'</tr>').join('')+'</tbody></table>';
  }

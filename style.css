@@ -9,7 +9,16 @@ body>header{
  background:var(--surface);border-bottom:1px solid var(--line)
 }
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.32rem;letter-spacing:-.04em;text-decoration:none}
-.brand b{display:grid;place-items:center;background:var(--green);color:white;border-radius:7px;width:28px;height:28px;font:1.4rem var(--serif)}
+.identity{display:flex;align-items:center;gap:12px}
+.identity .act{font-size:.84rem;font-weight:650;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
+.identity .act,.portal a{text-decoration:none}
+header .portal{gap:clamp(10px,1.65vw,26px);font-size:.92rem;font-weight:640}
+.portal [aria-current]{color:var(--green);box-shadow:0 2px var(--green)}
+.identity a:hover,.portal a:hover{text-decoration:underline}
+@media(max-width:1050px){
+ body>header{flex-wrap:wrap}
+ header .portal{order:1;width:100%;justify-content:center;gap:5px 22px;padding-bottom:4px}
+}
 header nav,.read-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 header nav button,.read-tools button,.read-tools a{
  display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:8px 13px;
@@ -109,7 +118,10 @@ aside{position:sticky;top:7rem;max-height:calc(100vh - 8rem);overflow:auto;paddi
  .tools .date-picker[open]{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:555px){
- .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .identity{width:100%;justify-content:space-between}
+ header .portal{order:0;gap:4px 10px;font-size:.81rem;justify-content:space-between}
+ header nav:last-child{width:100%;justify-content:space-between}
+ header nav button{flex:auto}
  .mast{padding-block:8px}
  .catalog{flex-basis:100%}
  .catalog>details>summary{text-align:center}
@@ -259,7 +271,6 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 .theme-setting{margin:1rem 0}
 .theme-setting select{min-width:min(100%,13rem)}
 :root[data-theme=christmas]{--bg:#f4efe4;--surface:#fffdf6;--ink:#28251e;--muted:#5e5548;--line:#d5c9b0;--green:#264735;--wash:#ede5d3;--gold:#e4c992;--nav:#274436}
-[data-theme=christmas] .brand b{background:#733024;color:#fff9e9}
 [data-theme=christmas] .edition-option[aria-pressed=true]{background:#264735;color:#fff9e9;border-color:#264735}
 [data-theme=christmas] article:target{border-color:#7b382a;box-shadow:0 0 0 2px #7b382a44}
 [data-theme=christmas] :where(a,button,input,select,summary):focus-visible{outline-color:#783225}

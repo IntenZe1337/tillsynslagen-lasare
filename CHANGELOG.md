@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [2026-12-19.2]
+
+### Tillagt
+
+- Visa fotnoterna i det aktuella SFS-trycket med tryckt notnummer och sida. Följ urvalet vid lagcitat och infoga riktiga fotnoter i Word. Uppgifter om motstridiga CELEX-nummer i grundförfattningen ligger utanför citat och noter.
+- Återläs en inklistrad JSON-kopia när webbläsaren spärrar filåtkomst i offlineläge. Samma konfliktkontroll gäller som vid filimport.
+
 ## [2026-12-19.1]
 
 ### Tillagt

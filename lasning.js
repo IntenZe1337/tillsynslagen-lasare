@@ -95,7 +95,7 @@ function quoteEntry(r,v,line,note=''){
 }
 function citationText(r,v,line=0){
  const [,entry]=quoteEntry(r,v,line);
- return entry.text+'\n\n'+entry.citation+'\nSFS '+v.sfs+' · '+v.url+'\n'+publicReadingLink(quoteLink(r,v,line));
+ return entry.text+'\n\n'+entry.citation+'\nSFS '+v.sfs+' · '+v.url+plainNotes(printNotes(v,line))+'\n'+publicReadingLink(quoteLink(r,v,line));
 }
 function resolveEntry(x){
  const r=lookup.get(x.id),v=showVersion(r,x.date);
@@ -129,6 +129,7 @@ function wordExport(){
    '<p>'+e(x.citation)+' · '+e(x.date)+'</p><p>'+
    (target?orig(publicReadingLink(target.href),'Till läsvyn')+' · '+orig(target.original,target.sourceTitle||'SFS '+target.sfs):
     'Sparad lydelse kan inte längre kopplas till läsaren.')+'</p>'+
+   (target?notesForQuote(x).map(n=>'<p><strong>'+e(n.title)+'</strong> · '+e(n.subject)+'<br>'+e(n.text)+'</p>').join(''):'')+
    (x.note?'<h3>Egen anteckning</h3><p>'+paragraphs(x.note)+'</p>':'');
  });
  downloadFile('tillsynslagen-utdrag.doc','application/msword',
@@ -169,12 +170,15 @@ function savedDialog(){
   return '<li>'+(target?'<a href="'+e(target.href)+'" data-date-go>'+e(x.label)+'</a>':
    e(x.label)+' · äldre sparat utdrag, aktuell koppling saknas')+' · '+e(x.date)+
    '<details><summary>Visa utdrag</summary><blockquote class="preserve">'+e(x.text)+'</blockquote>'+
-    '<p>'+e(x.citation)+(target?' · '+orig(target.original,target.sourceTitle||'SFS '+target.sfs):'')+'</p></details>'+
+    '<p>'+e(x.citation)+(target?' · '+orig(target.original,target.sourceTitle||'SFS '+target.sfs):'')+'</p>'+(target?notesHtml(notesForQuote(x)):'')+'</details>'+
    (x.note?'<p><strong>Egen anteckning</strong> '+e(x.note)+'</p>':'')+'</li>';
  });
  popup('Sparade utdrag',(list.length?'<button id="export-docx">Exportera till Word (.docx)</button> <button id="export">Word-kompatibel HTML (.doc)</button> <button id="backup">Säkerhetskopia</button>'+
   '<ul>'+list.join('')+'</ul>':'<p>Inga sparade utdrag än.</p>')+
   '<label>Återläs utdrag och anteckningar från JSON<input id="restore" type="file" accept=".json"></label>'+
+  '<details id="manual-import"><summary>Klistra in en JSON-kopia i stället</summary>'+
+  '<label>Innehåll från din säkerhetskopia<textarea id="restore-text" rows="4" autocomplete="off" spellcheck="false"></textarea></label>'+
+  '<button id="restore-pasted" type="button">Återläs inklistrad kopia</button></details>'+
   '<p id="restore-result" role="status">Identiska poster hoppas över. Vid konflikt avbryts hela importen.</p>'+
   '<h3>Senaste uppslag i den här fliken</h3><ul>'+[...recentReads].reverse().map(x=>
    '<li><a href="'+e(x.href)+'" data-date-go>'+e(x.title)+'</a></li>').join('')+'</ul>');
@@ -184,11 +188,24 @@ function savedDialog(){
   $('#backup').onclick=()=>downloadFile('tillsynslagen.json','application/json',
    JSON.stringify({format:'tillsyn-968-v1',poster:Object.values(saved)},null,2));
  }
- $('#restore').onchange=async ev=>{
+ const readBackup=text=>{
   try{
-   restoreEntries(JSON.parse(await ev.target.files[0].text()));
+   restoreEntries(JSON.parse(text));
    savedDialog();$('#restore-result').textContent='Återläst utan överskrivning.';
   }catch{$('#restore-result').textContent='Ingen import. Kontrollera fil, lagring och konflikter.'}
+ };
+ $('#restore-pasted').onclick=()=>readBackup($('#restore-text').value);
+ $('#restore').onchange=async ev=>{
+  const file=ev.target.files[0];
+  if(!file)return;
+  try{
+   const text=await file.text();
+   if(ev.target.isConnected&&ev.target.files[0]===file)readBackup(text);
+  }catch{
+   if(!ev.target.isConnected)return;
+   $('#manual-import').open=true;
+   $('#restore-result').textContent='Ingen import. Webbläsaren kunde inte läsa filen. Du kan klistra in innehållet från din JSON-kopia.';
+  }
  };
 }
 // Fäst en separat läsruta utan att ändra huvudrutans datum eller läsposition.
@@ -216,7 +233,7 @@ function pinProvision(key,date,anchor=null,line=0){
    '<button>Sök</button></form><label>Datum<input type="date" id="pin-date" value="'+date+'" min="'+knownDates[0]+'"></label>'+
    '<p id="pin-info" role="status"></p></div><div class="pin-scroll" tabindex="0">'+
    '<p>'+orig(v.url,'SFS '+v.sfs)+' · <a data-law-go href="'+e(dateLink(key,'',date,line))+'">Öppna i huvudrutan</a></p>'+
-   '<div class="legal">'+lawLines(v,date)+'</div><details><summary>Författningskommentar</summary>'+
+   '<div class="legal">'+lawLines(v,date)+'</div>'+notesHtml(printNotes(v))+'<details><summary>Författningskommentar</summary>'+
    commentsHtml(r,v,false)+'</details></div>';
  });
  if(line){

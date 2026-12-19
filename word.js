@@ -22,7 +22,16 @@ window.tillsynWord=()=>{
  const ns='http://schemas.openxmlformats.org/';
  const office=ns+'officeDocument/2006/relationships';
  const packageRels=ns+'package/2006/relationships';
- const files=[],rels=[];
+ const files=[],rels=[],footnotes=[];
+ const superscript='<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
+ function sourceNote(n){
+  const id=footnotes.length+1;
+  const text=n.title+' ('+n.subject+') · '+n.text;
+  footnotes.push('<w:footnote w:id="'+id+'"><w:p><w:r>'+superscript+
+   '<w:footnoteRef/></w:r><w:r><w:t xml:space="preserve"> '+xe(text)+
+   '</w:t></w:r></w:p></w:footnote>');
+  return '<w:r>'+superscript+'<w:footnoteReference w:id="'+id+'"/></w:r>';
+ }
  const para=(text,style='')=>'<w:p><w:r><w:rPr>'+style+'</w:rPr><w:t xml:space="preserve">'+xe(text)+'</w:t></w:r></w:p>';
  const link=(label,url)=>{
   const id='rId'+(rels.length+1);
@@ -34,10 +43,11 @@ window.tillsynWord=()=>{
   const target=resolveEntry(x);
   const title=target?.entry?.label||x.label;
   const source=target?.entry?.citation||x.citation;
+  const notes=target?notesForQuote(x).map(sourceNote).join('<w:r><w:tab/></w:r>'):'';
   return [
    para(title,'<w:b/><w:color w:val="145E52"/><w:sz w:val="26"/>'),
    ...x.text.split('\n').map(line=>para(line)),
-   para(source,'<w:i/>'),
+   para(source,'<w:i/>').replace('</w:p>',notes+'</w:p>'),
    para('Läsvy för '+(lookup.has(x.id)?label(lookup.get(x.id)):x.id)+' · '+x.date+
     (x.sfs?' · SFS '+x.sfs:''),'<w:i/>'),
    target?link(target.sourceTitle||'SFS '+target.sfs,target.original)+
@@ -46,9 +56,17 @@ window.tillsynWord=()=>{
    ...(x.note?[para('Egen anteckning','<w:b/>'),...x.note.split('\n').map(line=>para(line))]:[]),para('')
   ].join('');
  }).join('');
+ if(footnotes.length){
+  rels.push('<Relationship Id="rFootnotes" Type="'+office+'/footnotes" Target="footnotes.xml"/>');
+  files.push(['word/footnotes.xml','<w:footnotes xmlns:w="'+ns+'wordprocessingml/2006/main">'+
+    '<w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>'+
+    '<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>'+
+    footnotes.join('')+'</w:footnotes>']);
+ }
  files.push(
   ['[Content_Types].xml','<Types xmlns="'+ns+'package/2006/content-types">'+
     '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    (footnotes.length?'<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/>':'')+
     '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
   ['_rels/.rels','<Relationships xmlns="'+packageRels+'">'+
     '<Relationship Id="rId1" Type="'+office+'/officeDocument" Target="word/document.xml"/></Relationships>'],

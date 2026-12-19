@@ -105,7 +105,7 @@ function framedLaw(v){
  const date=v.change==='superseded'?'Antagen lydelse som aldrig trädde i kraft':period(v);
  return '<section class="law-frame" aria-label="Laglydelse · '+e(provision)+'">'+
   '<div class="law-frame-meta"><strong>Laglydelse</strong><span>'+e(provision)+' · '+orig(v.url,'SFS '+v.sfs)+'</span><span>'+e(date)+'</span></div>'+
-  sourceNotice(v)+'<div class="legal preserve">'+v.text.split('\n').map(l=>readText(l,v.from,v.id)).join('\n')+'</div></section>';
+  sourceNotice(v)+'<div class="legal preserve">'+v.text.split('\n').map(l=>readText(l,v.from,v.id)).join('\n')+'</div>'+notesHtml(printNotes(v))+'</section>';
 }
 // These links identify the acts themselves, not a presumed consolidated
 // version. Where the Swedish text names an amendment, it has its own link.
@@ -329,7 +329,7 @@ function articleHtml(r,open=false,transitionOpen=false){
  (v.change==='superseded'||repealed?'':btn('note',saved[r.id+'@'+d]?'Sparad':'Spara')+btn('quote','Citera')+btn('parallel','Fäst intill'))+'</div></div>'+
  versionRail(r,v)+
  '<p class="metadata edition-source" aria-live="polite">'+orig(v.url,'SFS '+v.sfs)+(v.textUrl?' · '+orig(v.textUrl,'texten tryckt i SFS '+v.docSfs):'')+' · '+e(historical?period(v):statusText(v))+' · '+btn('link','Kopiera länk')+'</p>'+transitionHtml(r,transitionOpen)+tableRowsHtml(r,v)+
- sourceNotice(v)+'<div class="legal">'+lawLines(v,d)+'</div>'+
+ sourceNotice(v)+'<div class="legal">'+lawLines(v,d)+'</div>'+notesHtml(printNotes(v))+
  '<div class="prep" id="'+r.id+'-prep"'+(open?' data-open':'')+'><div class="prep-actions">'+
  '<button type="button" class="prep-toggle" data-act="toggle-comment" data-id="'+r.id+'" aria-expanded="'+open+'" aria-controls="'+r.id+'-materials">'+
  '<span class="prep-arrow" aria-hidden="true"></span>'+commentLabel+' m.m.'+

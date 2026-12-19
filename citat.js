@@ -1,4 +1,33 @@
 'use strict';
+// Nottexter hör till trycket. Läs dem alltid från den faktiska källan,
+// aldrig från anteckningar, URL-parametrar eller en säkerhetskopia.
+function printNotes(v,start=0,end=start){
+ const notes=window.TILLSYN_NOTER?.[v.id+'/'+v.sfs]||[];
+ return notes.filter(([,,n])=>!n||!start||n>=start&&n<=end)
+  .map(([number,page,line,text])=>({
+   title:'SFS '+v.sfs+', s. '+page+', not '+number,text,
+   subject:line?'i lagtexten':'vid paragrafnumret',
+   caution:v.sfs==='2014:968'&&[5,6].includes(number)
+  }));
+}
+function notesForQuote(x){
+ const row=lookup.get(x.id),v=showVersion(row,x.date);
+ if(!v||x.sfs&&x.sfs!==v.sfs)return [];
+ if(!x.selection)return printNotes(v,x.line);
+ const choice=quoteChoices(row,v).get(x.selection);
+ return choice?.start?printNotes(v,choice.start,choice.end):[];
+}
+function notesHtml(notes){
+ if(!notes.length)return '';
+ const caution=notes.some(n=>n.caution)?
+  '<p class="notice">Läsarens anmärkning · CELEX-numren i tryckets noter 5 och 6 stämmer inte med de nämnda förordningarna. Noterna återges som de är tryckta.</p>':'';
+ return '<details class="sfs-notes"><summary>Fotnoter i SFS-trycket ('+notes.length+')</summary>'+
+  notes.map(n=>'<p><strong>'+e(n.title)+'</strong> · '+e(n.subject)+'<br>'+e(n.text)+'</p>').join('')+
+  caution+'</details>';
+}
+function plainNotes(notes){
+ return notes.map(n=>'\n'+n.title+' ('+n.subject+') · '+n.text).join('');
+}
 // Nyckeln i en delad vy pekar enbart på offentlig text. Anteckningar
 // tas aldrig från adressen, och källänkar tas aldrig från en import.
 function sourceBody(x){
@@ -117,7 +146,7 @@ function openSelection(r,v,params,article){
 }
 function selectedLinkText(item){
  const {entry:x}=item;
- return x.text+'\n\n'+x.label+'\n'+x.citation+'\n'+item.original+
+ return x.text+'\n\n'+x.label+'\n'+x.citation+'\n'+item.original+plainNotes(notesForQuote(x))+
   '\nLäsvy för '+label(lookup.get(x.id))+' · '+x.date+'\n'+publicReadingLink(item.href);
 }
 function chooseQuote(r,v,initial){
@@ -132,7 +161,7 @@ function chooseQuote(r,v,initial){
   '<optgroup label="Textrad i läsaren">'+lines.map((l,i)=>'<option value="'+(i+1)+'">'+(i+1)+'. '+
    e(units[i].title)+' · '+e(l.slice(0,75))+'</option>').join('')+'</optgroup>'+options+
   '</select></label><p class="notice">Kontrollera avgränsningen mot originalet. En textrad är läsarens indelning. Förarbeten citeras för sig.</p>'+
-  '<p id="quote-source"></p><blockquote class="preserve" id="line-text"></blockquote>'+
+  '<p id="quote-source"></p><blockquote class="preserve" id="line-text"></blockquote><div id="print-notes"></div>'+
   '<label>Egen anteckning<textarea id="line-note"></textarea></label>'+
   '<button id="line-copy">Kopiera citat</button> <button id="line-save">Spara utdrag</button> <button id="line-delete">Ta bort</button>');
  const pick=$('#line-choice'),note=$('#line-note'),date=versionDate(r,v);
@@ -155,6 +184,7 @@ function chooseQuote(r,v,initial){
   $('#quote-source').innerHTML='<strong>'+e(entry.label)+'</strong><br>'+e(entry.citation)+
    ' · '+orig(original,sourceTitle)+'<br>Läsvy '+e(date)+' · SFS '+e(v.sfs);
   $('#line-text').textContent=entry.text;
+  $('#print-notes').innerHTML=notesHtml(notesForQuote(entry));
   note.value=drafts.get(key)??saved[key]?.note??'';
   $('#line-delete').hidden=!saved[key];
  };

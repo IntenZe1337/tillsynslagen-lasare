@@ -15,6 +15,10 @@ Välj **Fäst intill** för ett separat datum och en egen sökruta. Välj **Kopi
 
 Under **Sparat** finns JSON-kopia, återläsning, Word (.docx), tidigare Word-kompatibel HTML och flikens senaste uppslag. Säkerhetskopian och Word-filerna innehåller även egna anteckningar. Kontrollera innehållet innan du delar en fil. Överskrivningskonflikter stoppar importen.
 
+Om webbläsaren spärrar filåtkomst utan nät kan du under **Sparat** välja **Klistra in en JSON-kopia i stället**. Klistra bara in din egen säkerhetskopia. Ingen text förs till en extern tjänst.
+
+**Fotnoter i SFS-trycket** finns vid berörda lagrum. En not vid paragrafnumret hör till hela paragrafen. En not inne i texten följer med vid urval av just den delen. Word numrerar noter per dokument och visar originalets SFS, sida och notnummer i varje fotnot. Noterna i SFS-tryckens inledning avser författningen som helhet. De läses i originalet. **Tabeller** är ett eget register över bl.a. parallelluppställningar i propositioner och jämförelsetabeller i EU-akter. De är inte en del av citatet ur lagen eller författningskommentaren.
+
 **Förarbetsförteckningen** kan filtreras. Antalen gäller läsarens egna poster. En direktlänk som `#sfs-2021-481` öppnar en registerpost. Äldre omnumreringar, senare motiv och avvikelser behöver fortfarande bedömas i originalkällorna.
 
 Läsarens svenska hänvisningsutdrag ligger i `law-citations-data.js` och `hanvisningar.js`. De senare är ett daterat komplement från Riksdagen, SFS 2014:981 och SFS 2014:991. I `law-citations.js` finns gränsdatum för äldre SFS-tryck och rättelser för termer i CRR artikel 4. Kontrollera dessa vid ny källimport. Behåll skillnaden mellan uppslagets datum och datumet för ett externt utdrag. Återbygg offlinefilen efter ändringar enligt granskningsindexets instruktioner.

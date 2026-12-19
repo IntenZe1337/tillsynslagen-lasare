@@ -4,6 +4,8 @@
 
 ### Ändrat
 
+- 2026-12-20. Raden ”Svenska författningar” ovanför lagens namn har tagits bort i både webbversionen och offlinefilen.
+
 - 2026-12-20. Tillsynslagen öppnas direkt med Bankrätts huvudmeny. SFS-numret länkar till lagens början. Äldre länkar, förarbeten och sparat material finns kvar.
 
 - 2026-12-19. Tillsynslagen har fått samma kompakta rubrik, sökfält och kapitelutseende som LBF. Den stora bannern är borttagen i läsaren, jämförelsevyn och offlinefilen.

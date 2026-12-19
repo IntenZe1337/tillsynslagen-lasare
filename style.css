@@ -28,7 +28,6 @@ header nav button,.read-tools button,.read-tools a{
 .read-tools a:hover,.read-tools button[aria-pressed=true],.catalog>details>summary:hover{background:var(--wash);color:var(--green)}
 .mast,.toolbar,.layout{width:var(--content);margin-inline:auto}
 .mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:18px 0 15px}
-.law-title p{margin:0 0 4px;color:var(--green);font-size:.72rem;font-weight:750;letter-spacing:.115em;text-transform:uppercase}
 .law-title h1{margin:0;font-size:clamp(1.28rem,2vw,1.82rem);letter-spacing:-.025em;line-height:1.2}
 .catalog:has(>details[open]){flex-basis:100%}
 .catalog>details>summary{border-radius:inherit;padding:10px 13px;font-weight:680;font-size:.88rem}
@@ -101,7 +100,6 @@ aside{position:sticky;top:7rem;max-height:calc(100vh - 8rem);overflow:auto;paddi
  .brand{font-size:1.1rem}
  header nav{gap:4px}
  header nav button{min-height:37px;font-size:.83rem;padding:6px 8px}
- .law-title p{display:none}
  .law-title h1{font-size:1.08rem}
  .catalog>details>summary{font-size:.84rem;padding:8px 10px}
  .catalog>details:not([open])>summary small{display:none}

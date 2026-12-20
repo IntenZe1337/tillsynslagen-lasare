@@ -1,5 +1,8 @@
 # Tillsynslagen i Bankrätt
 
+> **Senaste version:** Ej taggad än.
+> Versionshistorik: [CHANGELOG.md](CHANGELOG.md)
+
 [Läs lagen och förarbetena](https://intenze1337.github.io/tillsynslagen-lasare/#tillsynslagen). Bankrätts meny leder tillbaka till portalen. Rotadressen, befintliga djuplänkar och offlinefilen fungerar som tidigare.
 
 För oberoende granskning av innehållet: se [granskningsindexet](granskning/README.md). Det omfattar samtliga kapitel och historiska lydelser, uppdelat i källor, passager och spårbara kopplingar. Resultatet kan exporteras som JSON och CSV och jämföras mellan två versioner.

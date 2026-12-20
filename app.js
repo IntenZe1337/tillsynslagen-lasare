@@ -285,15 +285,24 @@ function tableRowsHtml(r,v){
    '<p class="transition-links">'+orig(tablePage(t,x.sida),t.dokument+', '+t.bilaga+' s. '+tablePages(x))+' · '+e(t.avser)+'</p></section>').join('')+
   '<p class="transition-links"><button type="button" data-act="tables" data-id="'+r.id+'">Visa hela tabellsamlingen</button></p></div></details>';
 }
+function articleTable(t,list,showLaw){
+ const lawHead=showLaw?'<th>Tillsynslagen</th>':'';
+ return '<table><thead><tr><th>Artikel</th><th>Svenska bestämmelser</th>'+lawHead+'<th>Sida</th></tr></thead><tbody>'+list.map(x=>{
+  const lawCell=showLaw?'<td>'+e((x.tillsynslagen||[]).map(parLabel).join(', '))+'</td>':'';
+  return '<tr'+(showLaw&&x.tillsynslagen?.length?' class="tl"':'')+'><td>'+tableArticleHtml(x)+'</td><td>'+e(x.svenska_bestammelser)+(x.anmarkning?'<br><em>'+e(x.anmarkning)+'</em>':'')+tableSourceNote(t,x)+'</td>'+lawCell+'<td>'+(t.lank?orig(tablePage(t,x.sida),tablePages(x)):e(tablePages(x)))+'</td></tr>';
+ }).join('')+'</tbody></table>';
+}
+function tableSource(t){
+ return '<p class="source-meta">'+(t.lank?orig(t.lank,t.dokument+', '+t.bilaga+(t.sidor?' s. '+t.sidor:'')):e(t.dokument+', '+t.bilaga))+' · '+e(t.avser)+'</p>';
+}
 function tableBody(t,only){
  const rows=t.rader||[];
  if(!rows.length)return '<p class="notice">'+e(t.status)+'.</p>';
- const head='<p class="source-meta">'+(t.lank?orig(t.lank,t.dokument+', '+t.bilaga+(t.sidor?' s. '+t.sidor:'')):e(t.dokument+', '+t.bilaga))+' · '+e(t.avser)+'</p><p class="notice">'+e(t.status)+'.</p>';
+ const head=tableSource(t)+'<p class="notice">'+e(t.status)+'.</p>';
  let html;
  if('artikel' in rows[0]){
   const list=rows.filter(x=>!only||(x.tillsynslagen||[]).length);
-  html='<table><thead><tr><th>Artikel</th><th>Svenska bestämmelser</th><th>Tillsynslagen</th><th>Sida</th></tr></thead><tbody>'+list.map(x=>
-   '<tr'+((x.tillsynslagen||[]).length?' class="tl"':'')+'><td>'+tableArticleHtml(x)+'</td><td>'+e(x.svenska_bestammelser)+(x.anmarkning?'<br><em>'+e(x.anmarkning)+'</em>':'')+tableSourceNote(t,x)+'</td><td>'+e((x.tillsynslagen||[]).map(parLabel).join(', '))+'</td><td>'+(t.lank?orig(tablePage(t,x.sida),tablePages(x)):e(tablePages(x)))+'</td></tr>').join('')+'</tbody></table>';
+  html=articleTable(t,list,true);
  }else if('forfattning' in rows[0]){
   const list=rows.filter(x=>!only||x.tillsynslagen);
   html='<table><thead><tr><th>Författning</th><th>Bemyndiganden</th><th>CELEX</th></tr></thead><tbody>'+list.map(x=>'<tr'+(x.tillsynslagen?' class="tl"':'')+'><td>'+e(x.forfattning.replace(/^Lag /,'Lagen '))+'</td><td>'+e(x.bemyndiganden)+'</td><td>'+e(x.celex)+'</td></tr>').join('')+'</tbody></table>';
@@ -301,6 +310,50 @@ function tableBody(t,only){
   html='<table><thead><tr>'+(t.kolumner||[]).map(c=>'<th>'+e(c)+'</th>').join('')+(rows[0].sida?'<th>Sida</th>':'')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x.kol.map(c=>'<td>'+e(c)+'</td>').join('')+(x.sida?'<td>'+orig(tablePage(t,x.sida),String(x.sida))+'</td>':'')+'</tr>').join('')+'</tbody></table>';
  }
  return head+'<div class="tbl-wrap">'+html+'</div>';
+}
+// I vissa bilagor avser "FL" lagen om ekonomiska föreningar. Äldre
+// parallelluppställningar hänvisar också uttryckligen till 1986 års lag.
+const parallelLaws={
+ lbf:x=>/\bLBF\b|2004:297|bank- och finansieringsrörelse/i.test(x.svenska_bestammelser),
+ tillsynslagen:x=>x.tillsynslagen?.length||/\btillsynslagen\b|\bLST\b|2014:968/i.test(x.svenska_bestammelser),
+ fl:x=>/förvaltningslagen(?!\s*\(1986:223\))|2017:900/i.test(x.svenska_bestammelser)
+};
+const readerTitle=document.title;
+function parallelView(key){
+ const match=/^parallelluppstallningar\/(lbf|tillsynslagen|fl|alla)$/.exec(key);
+ const view=$('#parallel-view');
+ if(!match&&view.hidden)return false;
+ view.hidden=!match;
+ document.body.classList.toggle('parallel-mode',!!match);
+ document.title=match?'Parallelluppställningar · Bankrätt':readerTitle;
+ const skip=$('.skip');
+ skip.textContent=match?'Till tabellvalet':'Till lagtexten';
+ skip.onclick=match?ev=>{ev.preventDefault();$('#parallel-law').focus()}:null;
+ if(!match){$('#parallel-body').replaceChildren();return false}
+ const lawPick=$('#parallel-law'),pick=$('#parallel-table'),only=$('#parallel-only'),body=$('#parallel-body');
+ lawPick.value=match[1];
+ lawPick.onchange=()=>{location.hash='parallelluppstallningar/'+lawPick.value};
+ const applies=parallelLaws[lawPick.value];
+ // Svenska jämförelsetabeller har samma funktion. EU:s egna tabeller
+ // och rättsdatabladen finns kvar i lagläsarens fullständiga samling.
+ const tables=tableData.tabeller.filter(t=>/^(parallelluppställning|jämförelsetabell)/.test(t.typ)&&
+  (!applies||t.rader.some(applies)));
+ pick.replaceChildren(...tables.map(t=>{
+  const suffix=t.typ.startsWith('jämförelsetabell')?' – jämförelsetabell':'';
+  return new Option(t.dokument+', '+t.bilaga+suffix,t.id);
+ }));
+ only.checked=!!applies;
+ $('#parallel-filter').hidden=!applies;
+ function draw(){
+  const t=tables[pick.selectedIndex];
+  if(!t){body.textContent='Inga tabeller kunde läsas in.';return}
+  const list=only.checked?t.rader.filter(applies):t.rader;
+  body.innerHTML=tableSource(t)+(list.length?
+   '<details><summary>Om tabellen</summary>'+e(t.status)+'.</details><div class="tbl-wrap">'+articleTable(t,list,false)+'</div>':
+   '<p class="notice">'+e(t.status)+'.</p>');
+ }
+ pick.onchange=draw;only.onchange=draw;draw();
+ return true;
 }
 function tablesDialog(){
  const T=tableData.tabeller;
@@ -1140,6 +1193,7 @@ function missing(reason,r){
 }
 function openHash({scroll=false}={}){
  let raw=location.hash.slice(1);try{raw=decodeURIComponent(raw)}catch{}let [k,t]=raw.split('~');
+ if(parallelView(k))return;
  const params=new URL(location.href).searchParams;
  if(params.has('lydelse')&&!validDate(params.get('lydelse'))){
   law.hidden=true;
@@ -1296,8 +1350,14 @@ function placeEU(){
  if(!euTrigger?.isConnected){closeEU();return;}
  const r=euTrigger.getBoundingClientRect(),width=euPanel.offsetWidth,height=euPanel.offsetHeight;
  if(r.bottom<0||r.top>innerHeight){closeEU();return;}
- const x=Math.max(8,Math.min(document.documentElement.clientWidth-width-8,r.left));
+ const maxLeft=document.documentElement.clientWidth-width-8;
+ let x=Math.max(8,Math.min(maxLeft,r.left));
  const y=r.bottom+8+height<=innerHeight-8?r.bottom+8:Math.max(8,r.top-height-8);
+ // Lämna artikelnumret klickbart när rutan inte ryms över eller under det.
+ if(y<r.bottom&&y+height>r.top){
+  if(r.right+8<=maxLeft)x=r.right+8;
+  else if(r.left>=width+16)x=r.left-width-8;
+ }
  euPanel.style.left=x+'px';euPanel.style.top=y+'px';
 }
 // Match the existing extract against this exact historical article. Prefer the

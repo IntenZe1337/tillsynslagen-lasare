@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Tillagt
+
+- 2026-12-20. Bankrätts parallelluppställningar kan öppnas direkt per lag eller som en samlad vy med originalkällor och förhandsvisning av direktivartiklar. Lagläsarens fullständiga tabellsamling finns kvar.
+
 ### Ändrat
 
 - 2026-12-20. Raden ”Svenska författningar” ovanför lagens namn har tagits bort i både webbversionen och offlinefilen.

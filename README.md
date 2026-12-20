@@ -5,6 +5,9 @@
 För oberoende granskning av innehållet: se [granskningsindexet](granskning/README.md). Det omfattar samtliga kapitel och historiska lydelser, uppdelat i källor, passager och spårbara kopplingar. Resultatet kan exporteras som JSON och CSV och jämföras mellan två versioner.
 
 Under **Tabeller** finns propositionernas parallelluppställningar och rättsdatablad samt EU-rättsakternas jämförelsetabeller. Vid varje paragraf visas de tabellrader som avser den.
+
+[Parallelluppställningar i Bankrätt](https://intenze1337.github.io/Bankratt/#parallelluppstallningar) använder samma underlag i `tabeller.js`. Välj LBF, tillsynslagen eller förvaltningslagen för att se rader med hänvisningar till lagen. Avmarkera kryssrutan för att läsa hela tabellen. **Samtliga** omfattar också de svenska jämförelsetabellerna och länkar till originalet när tabellrader saknas.
+
 ## Läsfunktioner 2026-12-19
 
 Prova **Tillsynslagen 5:2**, **11:1 andra stycket**, **1 kap. 2 § första stycket punkt 7 led a** och **1:2 rad 2**. Ett radnummer anger en rad i läsarens källstruktur. **Citera** visar hela paragrafen, enskilda rader, stycken, punkter och led. En punkt kan sträcka sig över flera rader. Kontrollera alltid avgränsningen i SFS-originalet.

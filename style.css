@@ -320,6 +320,26 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 #law-overview p{margin:.55rem 0;line-height:1.55}
 .tbl-wrap .eu-cite,.impl-tables .eu-cite{display:inline-block;max-width:100%;font-weight:650;text-underline-offset:.2em}
 .tbl-wrap td:first-child{overflow-wrap:anywhere;min-width:7rem}
+.parallel-mode :is(.mast,.toolbar,.layout,.identity .act,header nav:not(.portal)){display:none}
+#parallel-view{width:min(94%,72rem);margin:1.75rem auto}
+#parallel-view .tbl-filter{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:1.25rem 0 .5rem}
+#parallel-view .tbl-filter label{min-width:0;overflow:clip}
+#parallel-view select{display:block;margin-top:.25rem;text-overflow:ellipsis;outline-offset:-2px}
+#parallel-filter[hidden]{display:none}
+#parallel-filter:not([hidden]){display:flex;align-items:center;gap:.45rem;font-weight:400}
+#parallel-only{width:1rem;height:1rem;margin:0;accent-color:var(--green)}
+#parallel-view .tbl-wrap{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#parallel-view :is(th,td){padding:.55rem .7rem;font-size:.95rem;line-height:1.5}
+#parallel-view th{background:var(--wash);z-index:1}
+#parallel-view .source-meta{margin:.8rem 0 .4rem}
+#parallel-view details{font-size:.875rem;color:var(--muted)}
+@media(max-width:740px){
+ #parallel-view .tbl-filter{grid-template-columns:1fr;gap:.45rem}
+ #parallel-view :is(th,td){padding:.42rem .3rem;font-size:.855rem;overflow-wrap:anywhere}
+ #parallel-view table{table-layout:fixed}
+ #parallel-view :is(th,td):first-child{min-width:0;width:25%}
+ #parallel-view :is(th,td):last-child{width:3.3rem;overflow-wrap:normal}
+}
 @media(max-width:620px){
  #eu-peek .eu-head{display:flex;flex-wrap:nowrap}
  .eu-head>div{min-width:0;overflow-wrap:anywhere}

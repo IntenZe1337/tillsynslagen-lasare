@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-23. Arbetsflödet Källkontroll jämför varje morgon med Regeringskansliets SFS-register och larmar vid nya eller ändrade poster.
+
 - 2026-12-20. Bankrätts parallelluppställningar kan öppnas direkt per lag eller som en samlad vy med originalkällor och förhandsvisning av direktivartiklar. Lagläsarens fullständiga tabellsamling finns kvar.
 
 ### Ändrat

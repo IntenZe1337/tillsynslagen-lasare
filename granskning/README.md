@@ -56,3 +56,5 @@ Den oberoende baslinjen `sfs-register.json` speglar [Regeringskansliets ändring
 Inga privata dokument ingår. Granskningsverktyget kör inte JavaScript; det läser uttryckliga datadeklarationer ur källfilerna. Om strukturen ändras måste exporten och testerna uppdateras samtidigt.
 
 I GitHub-repot bygger arbetsflödet **Kontrollera granskningsindex** exporten och kör testerna vid ändringar. Under körningen i Actions finns zip-artefakten `tillsynslagen-granskningspaket`. Vid manuell körning går det att även jämföra med det aktuella offentliga SFS-registret.
+
+Arbetsflödet **Källkontroll** gör registerjämförelsen varje morgon. Vid en avvikelse eller ett källfel som kvarstår efter två omprov blir körningen röd. Kontrollen omfattar registerposterna, inte lagtexten.

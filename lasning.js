@@ -285,7 +285,7 @@ function closePin(){
 function pinLbf(key,anchor){
  if(!Object.hasOwn(lawCitations.sw['2004:297'],key))return;
  const pane=$('#parallel');
- const href='https://intenze1337.github.io/Bankratt/lagar.html#lbf/'+key+'@2026-12-18';
+ const href='https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/'+key+'@2026-12-18';
  if(pane.hidden)pinnedAnchor=document.activeElement;
  holdPosition(anchor,()=>{
   pinned='lbf:'+key;pane.hidden=false;document.documentElement.classList.add('paired');

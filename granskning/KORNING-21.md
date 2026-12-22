@@ -128,7 +128,7 @@ I [1 a kap. 13–15 §§](https://intenze1337.github.io/tillsynslagen-lasare/#K1
 
 Kontrollera i båda riktningarna med [indexanvisningarna](README.md) och utgångsversionen ovan. För de fyra kapitlen jämförs alla passage-id och kopplade lydelser med protokollet. En separat kontroll fångar den andra hänvisningen i cellen på s. 330. Efter ändringen finns 296 lydelser, 124 källor, 1 617 passager och **6 147 kopplingar**. Tre tillkom, inga togs bort. 287 maskinella observationer kvarstår.
 
-Datumpar testades vid 1 oktober 2015, 1 juli 2018, 1 september 2019, 26 juni 2021, 8 november 2024, 1 april 2025, 1 juli 2026, 11 januari 2027 och 10 januari 2030. Vid publicering kontrolleras att [Bankrätt](https://intenze1337.github.io/Bankratt/) öppnar 10 kap. 2 § samt att 2:3 fortfarande fungerar. Den gamla portaladressen svarade 404 vid uppföljningen. Modulens egen adress är oförändrad.
+Datumpar testades vid 1 oktober 2015, 1 juli 2018, 1 september 2019, 26 juni 2021, 8 november 2024, 1 april 2025, 1 juli 2026, 11 januari 2027 och 10 januari 2030. Vid publicering kontrolleras att [Bankrätt](https://intenze1337.github.io/bankrattsportalen/) öppnar 10 kap. 2 § samt att 2:3 fortfarande fungerar. Den gamla portaladressen svarade 404 vid uppföljningen. Modulens egen adress är oförändrad.
 
 ## Fortsättning
 

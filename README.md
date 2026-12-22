@@ -9,7 +9,7 @@ För oberoende granskning av innehållet: se [granskningsindexet](granskning/REA
 
 Under **Tabeller** finns propositionernas parallelluppställningar och rättsdatablad samt EU-rättsakternas jämförelsetabeller. Vid varje paragraf visas de tabellrader som avser den.
 
-[Parallelluppställningar i Bankrätt](https://intenze1337.github.io/Bankratt/#parallelluppstallningar) använder samma underlag i `tabeller.js`. Välj LBF, tillsynslagen eller förvaltningslagen för att se rader med hänvisningar till lagen. Avmarkera kryssrutan för att läsa hela tabellen. **Samtliga** omfattar också de svenska jämförelsetabellerna och länkar till originalet när tabellrader saknas.
+[Parallelluppställningar i Bankrätt](https://intenze1337.github.io/bankrattsportalen/#parallelluppstallningar) använder samma underlag i `tabeller.js`. Välj LBF, tillsynslagen eller förvaltningslagen för att se rader med hänvisningar till lagen. Avmarkera kryssrutan för att läsa hela tabellen. **Samtliga** omfattar också de svenska jämförelsetabellerna och länkar till originalet när tabellrader saknas.
 
 ## Läsfunktioner 2026-12-19
 

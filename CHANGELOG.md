@@ -8,6 +8,8 @@
 
 ### Ändrat
 
+- 2026-12-22. Länkarna till Bankrätt följer portalens nya adress https://intenze1337.github.io/bankrattsportalen/ även i offlinefilen.
+
 - 2026-12-20. Raden ”Svenska författningar” ovanför lagens namn har tagits bort i både webbversionen och offlinefilen.
 
 - 2026-12-20. Tillsynslagen öppnas direkt med Bankrätts huvudmeny. SFS-numret länkar till lagens början. Äldre länkar, förarbeten och sparat material finns kvar.

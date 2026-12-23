@@ -4,7 +4,7 @@
 
 13 december 2026 · [Utgångsversion efter PR 19](https://github.com/IntenZe1337/tillsynslagen-lasare/tree/127e86de81c2e6b6dce1660d4bc00b9478f4d1d2) · [144 protokollrader](sakprovning-22.csv) · [Metod](README.md) · [Status](STATUS.md)
 
-Tillsynslagen är ett privat projekt. Finansinspektionen (FI) är inte avsändare. Detta är en AI-granskning av identifierade påståenden och en avgränsad rättslig analys. Oberoende juridisk granskning återstår.
+Detta är en AI-granskning av identifierade påståenden och en avgränsad rättslig analys. Oberoende juridisk granskning återstår.
 
 ## Vad som har ändrats
 

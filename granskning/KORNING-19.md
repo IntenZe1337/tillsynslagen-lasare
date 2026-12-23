@@ -4,7 +4,7 @@
 
 [Granskningsprotokoll](sakprovning-19.csv) · [Granskningsstatus](STATUS.md) · [Metod](README.md) · [Föregående körning](KORNING-18.md)
 
-Granskningen utgår från den 12 december 2026 och [90b29d8](https://github.com/IntenZe1337/tillsynslagen-lasare/commit/90b29d853952a3672692831056fbdedaa4711fc5) efter PR 16. Det är en AI-granskning inom det privata projektet Finansmarknadsrätt. Finansinspektionen (FI) är inte avsändare. Ingen oberoende juridisk granskning har genomförts.
+Granskningen utgår från den 12 december 2026 och [90b29d8](https://github.com/IntenZe1337/tillsynslagen-lasare/commit/90b29d853952a3672692831056fbdedaa4711fc5) efter PR 16. Det är en AI-granskning. Ingen oberoende juridisk granskning har genomförts.
 
 ## Rättelser i modulen
 

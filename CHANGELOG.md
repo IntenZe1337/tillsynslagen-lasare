@@ -10,6 +10,8 @@
 
 ### Ändrat
 
+- 2026-12-23. Sidfoten i webbversionen och offlinefilen är kortare. Hänvisningen till originalkällorna finns kvar.
+
 - 2026-12-22. Länkarna till Bankrätt följer portalens nya adress https://intenze1337.github.io/bankrattsportalen/ även i offlinefilen.
 
 - 2026-12-20. Raden ”Svenska författningar” ovanför lagens namn har tagits bort i både webbversionen och offlinefilen.

@@ -4,7 +4,7 @@
 
 13 december 2026 · [Utgångsversion](https://github.com/IntenZe1337/tillsynslagen-lasare/tree/4ea05cec112d0013296fbf8b062d87e1c99dd459) · [Granskningsprotokoll](sakprovning-21.csv) · [Metod](README.md) · [Status](STATUS.md)
 
-Tillsynslagen är ett privat projekt. Finansinspektionen (FI) är inte avsändare. Bedömningarna nedan är redaktionella. Oberoende juridisk granskning återstår.
+Bedömningarna nedan är redaktionella. Oberoende juridisk granskning återstår.
 
 ## Ändringar i modulen
 

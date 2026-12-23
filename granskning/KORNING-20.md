@@ -4,7 +4,7 @@
 
 [Protokoll](sakprovning-20.csv) · [Granskningsstatus](STATUS.md) · [Metod](README.md) · [Föregående körning](KORNING-19.md)
 
-Underlaget jämfördes den 13 december 2026 med [91c0a79 efter PR 17](https://github.com/IntenZe1337/tillsynslagen-lasare/commit/91c0a790c38638952d20a4d44b10469cc93303ed). Granskningen har gjorts med AI. Den är en del av ett privat projekt. Finansinspektionen (FI) är inte avsändare. Oberoende juridisk granskning kvarstår.
+Underlaget jämfördes den 13 december 2026 med [91c0a79 efter PR 17](https://github.com/IntenZe1337/tillsynslagen-lasare/commit/91c0a790c38638952d20a4d44b10469cc93303ed). Granskningen har gjorts med AI. Oberoende juridisk granskning kvarstår.
 
 ## Vad som ändrats i modulen
 

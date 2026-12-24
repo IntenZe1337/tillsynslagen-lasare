@@ -8757,7 +8757,7 @@ window.TILLSYN_AKTER={
 387,
 "8 kap. 4 §",
 [
-"2007:528+#K8P4"
+"2007:528@2020:1210#K8P4"
 ]
 ],
 [
@@ -14355,7 +14355,7 @@ window.TILLSYN_AKTER={
 4,
 "10 §",
 [
-"2004:46+#K2P10"
+"2004:46@2017:1143#K2P10"
 ]
 ],
 [
@@ -14363,7 +14363,7 @@ window.TILLSYN_AKTER={
 55,
 "11 §",
 [
-"not 2004:46+#K2P10"
+"not 2004:46@2017:1143#K2P10"
 ]
 ],
 [
@@ -14371,7 +14371,7 @@ window.TILLSYN_AKTER={
 179,
 "första stycket",
 [
-"2004:46+#K2P10"
+"2004:46@2017:1143#K2P10"
 ]
 ],
 [
@@ -14387,7 +14387,7 @@ window.TILLSYN_AKTER={
 392,
 "11 §",
 [
-"2004:46+#K2P11"
+"2004:46@2017:1143#K2P11"
 ]
 ],
 [
@@ -14403,7 +14403,7 @@ window.TILLSYN_AKTER={
 434,
 "11 §",
 [
-"2004:46+#K2P11"
+"2004:46@2017:1143#K2P11"
 ]
 ],
 [
@@ -14443,7 +14443,7 @@ window.TILLSYN_AKTER={
 935,
 "första stycket",
 [
-"2004:46+#K2P11"
+"2004:46@2017:1143#K2P11"
 ]
 ],
 [
@@ -14509,7 +14509,7 @@ window.TILLSYN_AKTER={
 2246,
 "11 §§",
 [
-"not 2004:46+#K2P10"
+"not 2004:46@2017:1143#K2P10"
 ]
 ],
 [
@@ -14533,7 +14533,7 @@ window.TILLSYN_AKTER={
 2541,
 "1 kap. 4 §",
 [
-"2004:46+#K1P4"
+"2004:46@2017:1143#K1P4"
 ]
 ],
 [
@@ -14541,7 +14541,7 @@ window.TILLSYN_AKTER={
 2556,
 "7 kap. 1 §",
 [
-"2004:46+#K7P1"
+"2004:46@2017:1143#K7P1"
 ]
 ],
 [
@@ -14559,7 +14559,7 @@ window.TILLSYN_AKTER={
 3,
 "6 §",
 [
-"2013:561+#K7P6"
+"2013:561@2017:1147#K7P6"
 ]
 ],
 [
@@ -14623,7 +14623,7 @@ window.TILLSYN_AKTER={
 561,
 "6 §",
 [
-"2013:561+#K7P6"
+"2013:561@2017:1147#K7P6"
 ]
 ],
 [
@@ -16026,7 +16026,7 @@ window.TILLSYN_AKTER={
 "2007:528+#K8P4a",
 "2007:528+#K8P4b",
 "2007:528+#K8P4c",
-"2007:528+#K8P5",
+"2007:528@2007:528#K8P5",
 "2007:528=#K8P6",
 "2007:528=#K8P7",
 "2007:528=#K8P8"
@@ -18689,7 +18689,7 @@ window.TILLSYN_AKTER={
 4179,
 "8 kap. 1 c §",
 [
-"2007:528.#K8P1c"
+"2007:528@2022:192#K8P1c"
 ]
 ],
 [
@@ -19052,7 +19052,7 @@ window.TILLSYN_AKTER={
 8958,
 "12 kap. 4 §",
 [
-"2015:1016+#K12P4"
+"2015:1016@2022:1656#K12P4"
 ]
 ],
 [
@@ -20114,7 +20114,7 @@ window.TILLSYN_AKTER={
 5633,
 "8 kap. 1 c och 35 §§",
 [
-"2007:528.#K8P1c",
+"2007:528@2022:192#K8P1c",
 "2007:528.#K8P35"
 ]
 ],
@@ -20438,7 +20438,7 @@ window.TILLSYN_AKTER={
 2843,
 "4 kap. 1 §",
 [
-"2014:966.#K4P1"
+"2014:966@2020:1212#K4P1"
 ]
 ],
 [
@@ -20867,7 +20867,7 @@ window.TILLSYN_AKTER={
 2553,
 "8 b kap. 2 §",
 [
-"2007:528+#K8bP2"
+"2007:528@2015:1032#K8bP2"
 ]
 ],
 [
@@ -20910,7 +20910,7 @@ window.TILLSYN_AKTER={
 4398,
 "4 § första och tredje styckena",
 [
-"2007:528+#K8P4"
+"2007:528@2020:1210#K8P4"
 ]
 ],
 [
@@ -20926,7 +20926,7 @@ window.TILLSYN_AKTER={
 4414,
 "5–8 §§",
 [
-"2007:528+#K8P5",
+"2007:528@2007:528#K8P5",
 "2007:528=#K8P6",
 "2007:528=#K8P7",
 "2007:528=#K8P8"
@@ -22221,7 +22221,7 @@ window.TILLSYN_AKTER={
 870,
 "13 kap. 1 i §",
 [
-"2007:528+#K13P1i"
+"2007:528@2017:679#K13P1i"
 ]
 ],
 [
@@ -22229,7 +22229,7 @@ window.TILLSYN_AKTER={
 1611,
 "13 kap. 1 i §",
 [
-"2007:528+#K13P1i"
+"2007:528@2017:679#K13P1i"
 ]
 ]
 ],
@@ -22678,7 +22678,7 @@ window.TILLSYN_AKTER={
 870,
 "28 kap. 5 §",
 [
-"2015:1016.#K28P5"
+"2015:1016@2015:1016#K28P5"
 ]
 ],
 [
@@ -22686,7 +22686,7 @@ window.TILLSYN_AKTER={
 1774,
 "28 kap. 5 §",
 [
-"2015:1016.#K28P5"
+"2015:1016@2015:1016#K28P5"
 ]
 ],
 [
@@ -22774,7 +22774,7 @@ window.TILLSYN_AKTER={
 5953,
 "7 kap. 1 §",
 [
-"2017:630+#K7P1"
+"2017:630@2019:774#K7P1"
 ]
 ],
 [
@@ -23008,7 +23008,7 @@ window.TILLSYN_AKTER={
 "2004:297@2015:1029#K6P2",
 "2004:297@2018:327#K6P2a",
 "2004:297@2016:893#K6P2b",
-"2004:297+#K6P2c",
+"2004:297@2016:893#K6P2c",
 "2004:297@2006:1387#K6P3",
 "2004:297@2006:1387#K6P4a",
 "2004:297@2006:1387#K6P4b",
@@ -23029,11 +23029,11 @@ window.TILLSYN_AKTER={
 "8 kap. 3–8 §§",
 [
 "2007:528=#K8P3",
-"2007:528+#K8P4",
+"2007:528@2015:1032#K8P4",
 "2007:528.#K8P4a",
 "2007:528.#K8P4b",
 "2007:528+#K8P4c",
-"2007:528+#K8P5",
+"2007:528@2007:528#K8P5",
 "2007:528=#K8P6",
 "2007:528=#K8P7",
 "2007:528=#K8P8"
@@ -23138,7 +23138,7 @@ window.TILLSYN_AKTER={
 574,
 "8 kap. 4 §",
 [
-"2007:528+#K8P4"
+"2007:528@2015:1032#K8P4"
 ]
 ],
 [
@@ -23759,8 +23759,8 @@ window.TILLSYN_AKTER={
 3189,
 "23 kap. 2 och 15 §§",
 [
-"2007:528+#K23P2",
-"2007:528+#K23P15"
+"2007:528@2007:528#K23P2",
+"2007:528@2007:528#K23P15"
 ]
 ]
 ],
@@ -24472,7 +24472,7 @@ window.TILLSYN_AKTER={
 2802,
 "7 kap. 1 §",
 [
-"2006:531+#K7P1"
+"2006:531@2006:531#K7P1"
 ]
 ],
 [
@@ -24596,7 +24596,7 @@ window.TILLSYN_AKTER={
 2279,
 "3 kap. 7 §",
 [
-"2007:528+#K3P7"
+"2007:528@2014:985#K3P7"
 ]
 ],
 [
@@ -24653,11 +24653,11 @@ window.TILLSYN_AKTER={
 "8 kap. 3–8 §§",
 [
 "2007:528=#K8P3",
-"2007:528+#K8P4",
+"2007:528@2015:1032#K8P4",
 "2007:528+#K8P4a",
 "2007:528.#K8P4b",
 "2007:528+#K8P4c",
-"2007:528+#K8P5",
+"2007:528@2007:528#K8P5",
 "2007:528=#K8P6",
 "2007:528=#K8P7",
 "2007:528=#K8P8"
@@ -24955,7 +24955,7 @@ window.TILLSYN_AKTER={
 3216,
 "2 kap. 1 §",
 [
-"2014:966+#K2P1"
+"2014:966@2014:966#K2P1"
 ]
 ],
 [
@@ -25408,7 +25408,7 @@ window.TILLSYN_AKTER={
 2389,
 "36 §",
 [
-"1967:531+#P36"
+"1967:531@2013:83#P36"
 ]
 ],
 [
@@ -25424,7 +25424,7 @@ window.TILLSYN_AKTER={
 2458,
 "8 kap. 1 §",
 [
-"1991:980.#K8P1"
+"1991:980@2015:958#K8P1"
 ]
 ],
 [
@@ -25440,7 +25440,7 @@ window.TILLSYN_AKTER={
 2524,
 "7 kap. 5 §",
 [
-"1993:931.#K7P5"
+"1993:931@2007:539#K7P5"
 ]
 ],
 [
@@ -25472,7 +25472,7 @@ window.TILLSYN_AKTER={
 2657,
 "10 kap. 4 §",
 [
-"1998:293.#K10P4"
+"1998:293@2013:454#K10P4"
 ]
 ],
 [
@@ -25488,7 +25488,7 @@ window.TILLSYN_AKTER={
 2769,
 "10 kap. 1 §",
 [
-"1998:1479.#K10P1"
+"1998:1479@2016:51#K10P1"
 ]
 ],
 [
@@ -25520,7 +25520,7 @@ window.TILLSYN_AKTER={
 2902,
 "17 §",
 [
-"1999:1309+#P17"
+"1999:1309@2013:100#P17"
 ]
 ],
 [
@@ -25536,7 +25536,7 @@ window.TILLSYN_AKTER={
 2993,
 "6 kap. 1 §",
 [
-"2003:1223.#K6P1"
+"2003:1223@2003:1223#K6P1"
 ]
 ],
 [
@@ -25552,7 +25552,7 @@ window.TILLSYN_AKTER={
 3066,
 "14 kap. 1 §",
 [
-"2004:46.#K14P1"
+"2004:46@2016:892#K14P1"
 ]
 ],
 [
@@ -25584,7 +25584,7 @@ window.TILLSYN_AKTER={
 3181,
 "10 kap. 1 §",
 [
-"2006:531.#K10P1"
+"2006:531@2006:531#K10P1"
 ]
 ],
 [
@@ -25600,7 +25600,7 @@ window.TILLSYN_AKTER={
 3260,
 "26 kap. 1 §",
 [
-"2007:528.#K26P1"
+"2007:528@2017:679#K26P1"
 ]
 ],
 [
@@ -25616,7 +25616,7 @@ window.TILLSYN_AKTER={
 3315,
 "12 kap. 5 §",
 [
-"2010:500+#K12P5"
+"2010:500@2010:500#K12P5"
 ]
 ],
 [
@@ -25632,7 +25632,7 @@ window.TILLSYN_AKTER={
 3354,
 "8 kap. 26 §",
 [
-"2010:751.#K8P26"
+"2010:751@2017:652#K8P26"
 ]
 ],
 [
@@ -25648,7 +25648,7 @@ window.TILLSYN_AKTER={
 3394,
 "40 §",
 [
-"2011:318.#P40"
+"2011:318@2011:318#P40"
 ]
 ],
 [
@@ -25664,7 +25664,7 @@ window.TILLSYN_AKTER={
 3429,
 "35 §",
 [
-"2011:319.#P35"
+"2011:319@2011:319#P35"
 ]
 ],
 [
@@ -25680,7 +25680,7 @@ window.TILLSYN_AKTER={
 3469,
 "5 kap. 26 §",
 [
-"2011:755.#K5P26"
+"2011:755@2017:655#K5P26"
 ]
 ],
 [
@@ -25696,7 +25696,7 @@ window.TILLSYN_AKTER={
 3522,
 "16 kap. 1 §",
 [
-"2013:561.#K16P1"
+"2013:561@2017:658#K16P1"
 ]
 ],
 [
@@ -25712,7 +25712,7 @@ window.TILLSYN_AKTER={
 3593,
 "35 §",
 [
-"2014:275.#P35"
+"2014:275@2017:659#P35"
 ]
 ],
 [
@@ -25728,7 +25728,7 @@ window.TILLSYN_AKTER={
 3664,
 "11 kap. 1 §",
 [
-"2014:966+#K11P1"
+"2014:966@2014:966#K11P1"
 ]
 ],
 [
@@ -25760,7 +25760,7 @@ window.TILLSYN_AKTER={
 3806,
 "30 kap. 1 §",
 [
-"2015:1016.#K30P1"
+"2015:1016@2015:1016#K30P1"
 ]
 ],
 [
@@ -25776,7 +25776,7 @@ window.TILLSYN_AKTER={
 3850,
 "8 kap. 1 §",
 [
-"2016:1024+#K8P1"
+"2016:1024@2016:1024#K8P1"
 ]
 ],
 [
@@ -25792,7 +25792,7 @@ window.TILLSYN_AKTER={
 3917,
 "6 kap. 1 §",
 [
-"2016:1306.#K6P1"
+"2016:1306@2016:1306#K6P1"
 ]
 ],
 [
@@ -26223,7 +26223,7 @@ window.TILLSYN_AKTER={
 2553,
 "8 b kap. 2 §",
 [
-"2007:528+#K8bP2"
+"2007:528@2015:1032#K8bP2"
 ]
 ],
 [
@@ -26266,7 +26266,7 @@ window.TILLSYN_AKTER={
 4398,
 "4 § första och tredje styckena",
 [
-"2007:528+#K8P4"
+"2007:528@2020:1210#K8P4"
 ]
 ],
 [
@@ -26282,7 +26282,7 @@ window.TILLSYN_AKTER={
 4414,
 "5–8 §§",
 [
-"2007:528+#K8P5",
+"2007:528@2007:528#K8P5",
 "2007:528=#K8P6",
 "2007:528=#K8P7",
 "2007:528=#K8P8"
@@ -27225,7 +27225,7 @@ window.TILLSYN_AKTER={
 "2007:528+#K8P4a",
 "2007:528+#K8P4b",
 "2007:528+#K8P4c",
-"2007:528+#K8P5",
+"2007:528@2007:528#K8P5",
 "2007:528=#K8P6",
 "2007:528=#K8P7",
 "2007:528=#K8P8"
@@ -28948,7 +28948,7 @@ window.TILLSYN_AKTER={
 "2004:297@2020:1209#K6P2",
 "2004:297@2018:327#K6P2a",
 "2004:297@2016:893#K6P2b",
-"2004:297+#K6P2c",
+"2004:297@2016:893#K6P2c",
 "2004:297@2006:1387#K6P3",
 "2004:297@2004:297#K6P4",
 "2004:297@2006:1387#K6P4a",
@@ -28992,7 +28992,7 @@ window.TILLSYN_AKTER={
 "2004:297@2020:1209#K6P2",
 "2004:297@2018:327#K6P2a",
 "2004:297@2016:893#K6P2b",
-"2004:297+#K6P2c",
+"2004:297@2016:893#K6P2c",
 "2004:297@2006:1387#K6P3",
 "2004:297@2004:297#K6P4",
 "2004:297@2006:1387#K6P4a",
@@ -29117,7 +29117,7 @@ window.TILLSYN_AKTER={
 1933,
 "1 kap. 4 §",
 [
-"2004:46+#K1P4"
+"2004:46@2011:882#K1P4"
 ]
 ],
 [
@@ -29493,7 +29493,7 @@ window.TILLSYN_AKTER={
 870,
 "28 kap. 5 §",
 [
-"2015:1016.#K28P5"
+"2015:1016@2015:1016#K28P5"
 ]
 ],
 [
@@ -29501,7 +29501,7 @@ window.TILLSYN_AKTER={
 1774,
 "28 kap. 5 §",
 [
-"2015:1016.#K28P5"
+"2015:1016@2015:1016#K28P5"
 ]
 ],
 [
@@ -30071,7 +30071,7 @@ window.TILLSYN_AKTER={
 3216,
 "2 kap. 1 §",
 [
-"2014:966+#K2P1"
+"2014:966@2014:966#K2P1"
 ]
 ],
 [
@@ -31857,11 +31857,11 @@ window.TILLSYN_AKTER={
 "1 § Arbetsgivares utfästelse om pension till arbetstagare eller arbetstagares efterlevande kan tryggas enligt denna lag genom särskild redovisning av pensionsskuld eller avsättning av medel till pensionsstiftelse.\nFörbehåll vid pensionsutfästelse att pension skall utgå endast i den mån stiftelses medel förslår därtill är utan verkan och arbetsgivaren svarar för utfästelsen utan avseende på förbehållet.\nLagen äger icke tillämpning på pensionsutfästelse som lämnats efter den 31 december 1966, om rätten till pension gjorts beroende av att arbetstagaren kvarstår i arbetsgivarens tjänst vid inträdet i pensionsåldern. Även i sådant fall äger dock lagen tillämpning på utfäst pension som börjat utgå.",
 "https://data.riksdagen.se/dokument/sfs-1967-531.html#P1"
 ],
-"1967:531+#P36": [
+"1967:531@2013:83#P36": [
 "36 § lag (1967:531) om tryggande av pensionsutfästelse m.m.",
-"lydelse t.o.m. SFS 2026:624, ändrad därefter genom SFS 2023:109",
-"Tillsynsmyndigheten ska föra ett register över stiftelser som anmälts för tillsyn enligt 31 a §.\nTillsynsmyndigheten ska underrätta Finansinspektionen om en anmälan från en pensionsstiftelse enligt 31 a eller 31 c §. Finansinspektionen ska underrätta tillsynsmyndigheten om en ansökan enligt 31 d § och om det beslut som inspektionen fattar med anledning av en sådan ansökan. Lag (2023:109).",
-"https://data.riksdagen.se/dokument/sfs-1967-531.html#P36"
+"lydelse enligt SFS 2013:83, återgiven i prop. 2017/18:235",
+"Beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223) får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om föreläggande eller om förvaltning enligt 35 § fjärde stycket ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=21"
 ],
 "1974:152#": [
 "Kungörelse (1974:152) om beslutad ny regeringsform",
@@ -31959,11 +31959,11 @@ window.TILLSYN_AKTER={
 "För övervakningen av att denna lag och lagen (2006:451) om offentliga uppköpserbjudanden på aktiemarknaden följs, får Finansinspektionen begära att\n1. ett företag eller någon annan tillhandahåller uppgifter, handlingar eller annat,\n2. den som förväntas kunna lämna upplysningar i saken inställer sig till förhör på tid och plats som inspektionen bestämmer.\nFörsta stycket gäller inte i den utsträckning uppgiftslämnandet skulle strida mot den i lag reglerade tystnadsplikten för advokater.\nVid tillämpningen av 4 kap. gäller inte första stycket 2.\nOm en begäran från en utländsk myndighet enligt 6 § avser en fråga som rör reglering som motsvarar den i 4 kap., gäller inte första stycket 2. Lag (2019:415).",
 "https://data.riksdagen.se/dokument/sfs-1991-980.html#K6P1a"
 ],
-"1991:980.#K8P1": [
+"1991:980@2015:958#K8P1": [
 "8 kap. 1 § lag (1991:980) om handel med finansiella instrument",
-"lydelse t.o.m. SFS 2026:1058, senast ändrad genom SFS 2018:797",
-"Finansinspektionens beslut enligt 6 kap. 3 h § får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut ska gälla omedelbart. Lag (2018:797).",
-"https://data.riksdagen.se/dokument/sfs-1991-980.html#K8P1"
+"lydelse enligt SFS 2015:958, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt 6 kap. 3 h § får inte överklagas.\nAndra beslut som Finansinspektionens meddelar enligt denna lag får överklagas till allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=37"
 ],
 "1992:160#": [
 "Lag (1992:160) om utländska filialer m.m.",
@@ -32007,11 +32007,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag gäller sådant individuellt sparande för pension som sker enligt särskilt avtal med ett pensionssparinstitut enligt villkoren i denna lag.\nLagen gäller inte sparande som omfattas av försäkringsavtal.\n\nKapitel\n1 kap. Inledande bestämmelser\n2 kap. Sparformer\n3 kap. Pensionssparrörelse\n4 kap. Spararens förfoganden\n5 kap. Förhållandet till spararens borgenärer\n6 kap. Avveckling av pensionssparrörelse\n7 kap. Tillsyn m. m.",
 "https://data.riksdagen.se/dokument/sfs-1993-931.html#K1P1"
 ],
-"1993:931.#K7P5": [
+"1993:931@2007:539#K7P5": [
 "7 kap. 5 § lag (1993:931) om individuellt pensionssparande",
-"lydelse t.o.m. SFS 2022:984, senast ändrad genom SFS 2018:800",
-"Finansinspektionens beslut enligt denna lag får, med undantag av det som följer av hänvisningen i 2 § till 26 kap. 1 § lagen (2007:528) om värdepappersmarknaden, överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten. Lag (2018:800).",
-"https://data.riksdagen.se/dokument/sfs-1993-931.html#K7P5"
+"lydelse enligt SFS 2007:539, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt denna lag får, med undantag av det som följer av hänvisningen i 2 § till 26 kap. 1 § lagen (2007:528) om värdepappersmarknaden, överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=41"
 ],
 "1995:1554#": [
 "Årsredovisningslag (1995:1554)",
@@ -32103,12 +32103,6 @@ window.TILLSYN_AKTER={
 "1 § I denna lag finns bestämmelser som kompletterar Europaparlamentets och rådets förordning (EU) nr 909/2014 av den 23 juli 2014 om förbättrad värdepappersavveckling i Europeiska unionen och om värdepapperscentraler samt ändring av direktiv 98/26/EG och 2014/65/EU och förordning (EU) nr 236/2012.\nI lagen finns även särskilda bestämmelser om kontoföring av finansiella instrument samt om intermediärers medverkan i identifieringen av aktieägare och i utövandet av aktieägares rättigheter. Lag (2020:612).\n\nKapitel\n1 kap. Allmänna bestämmelser\n2 kap. Kapitlet har upphävts genom lag (2016:51).\n3 kap. Kontoförande institut och förvaltarregistrering\n3 a kap. Intermediärers medverkan i identifiering av aktieägare och i utövande av aktieägares rättigheter\n4 kap. Avstämningsregister och avstämningskonton\n5 kap. Registreringsåtgärder\n6 kap. Rättsverkan av registrering\n7 kap. Skadestånd\n8 kap. Insyn och tystnadsplikt\n9 kap. Tillsyn och ingripanden\n10 kap. Överklagande",
 "https://data.riksdagen.se/dokument/sfs-1998-1479.html#K1P1"
 ],
-"1998:1479.#K10P1": [
-"10 kap. 1 § lag (1998:1479) om värdepapperscentraler och kontoföring av finansiella instrument",
-"lydelse t.o.m. SFS 2025:317, senast ändrad genom SFS 2018:807",
-"Finansinspektionens beslut enligt denna lag får överklagas till allmän förvaltningsdomstol. Beslut i ärenden som avses i 9 kap. 6 § andra stycket, 9 och 20 §§ får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud eller föreläggande enligt 9 kap. 6 och 14 §§ eller om återkallelse enligt 9 kap. 15 § första stycket ska gälla omedelbart. Lag (2018:807).",
-"https://data.riksdagen.se/dokument/sfs-1998-1479.html#K10P1"
-],
 "1998:1479.#K8P2a": [
 "8 kap. 2 a § lag (1998:1479) om värdepapperscentraler och kontoföring av finansiella instrument",
 "lydelse t.o.m. SFS 2025:317, senast ändrad genom SFS 2025:172",
@@ -32127,17 +32121,23 @@ window.TILLSYN_AKTER={
 "Den som är eller har varit anställd hos en svensk värdepapperscentral eller hos ett kontoförande institut får inte obehörigen röja uppgifter som har registrerats i ett avstämningsregister eller som har lämnats till värdepapperscentralen eller institutet av en förvaltare.\nDetsamma gäller en uppgift i en anmälan eller en utsaga om en misstänkt överträdelse av en bestämmelse som gäller för verksamheten, om uppgiften kan avslöja anmälarens eller den utpekade personens identitet.\nI det allmännas verksamhet tillämpas i stället bestämmelserna i offentlighets- och sekretesslagen (2009:400). Lag (2016:51).",
 "https://data.riksdagen.se/dokument/sfs-1998-1479.html#K8P2"
 ],
+"1998:1479@2016:51#K10P1": [
+"10 kap. 1 § lag (1998:1479) om värdepapperscentraler och kontoföring av finansiella instrument",
+"lydelse enligt SFS 2016:51, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt denna lag och förordningen om värdepapperscentraler får överklagas till allmän förvaltningsdomstol. Beslut i ärenden som avses i 9 kap. 6 § andra stycket, 9 och 20 §§ denna lag och i 20 § första stycket 5 förvaltningslagen (1986:223) får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud eller föreläggande enligt 9 kap. 6 och 14 §§ eller om återkallelse enligt 9 kap. 15 § första stycket ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=49"
+],
 "1998:293#": [
 "Lag (1998:293) om utländska försäkringsgivares och tjänstepensionsinstituts verksamhet i Sverige",
 "lydelse t.o.m. SFS 2023:670",
 "1 § Utländska försäkringsgivare och utländska tjänstepensionsinstitut har rätt att bedriva verksamhet i Sverige i enlighet med denna lag.\nRegeringen eller den myndighet som regeringen bestämmer får meddela särskilda föreskrifter om bedrivande av försäkringsrörelse för att uppfylla Sveriges åtaganden till följd av avtal mellan Europeiska gemenskaperna (EG) och Schweiz.\nBestämmelser om att sådana krav som föreskrivs i 4-7 kap. i vissa fall inte gäller för försäkringsgivare från USA och bestämmelser om grupptillsyn finns i det bilaterala avtalet mellan Europeiska unionen och Amerikas förenta stater om tillsynsregler för försäkring och återförsäkring (EUT L 258, 6.10.2017, s. 4-21). Lag (2020:407).\n\nKapitel\n1 kap. Tillämpningsområde och vissa grundläggande bestämmelser\n2 kap. Rätt att driva verksamhet i Sverige\n3 kap. Tillsyn över EES-försäkringsgivare och utländska tjänstepensionsinstitut\n4 kap. Inledande av verksamheten m.m.\n5 kap. Solvenskrav och bedrivande av verksamheten\n6 kap. Tillsyn över försäkringsgivare från tredje land\n7 kap. Avslutande av verksamheten\n8 kap. Marknadsföring m.m.\n9 kap. Överlåtelse av försäkringsbestånd\n10 kap. Särskilda bestämmelser",
 "https://data.riksdagen.se/dokument/sfs-1998-293.html#K1P1"
 ],
-"1998:293.#K10P4": [
+"1998:293@2013:454#K10P4": [
 "10 kap. 4 § lag (1998:293) om utländska försäkringsgivares och tjänstepensionsinstituts verksamhet i Sverige",
-"lydelse t.o.m. SFS 2023:670, senast ändrad genom SFS 2018:806",
-"Finansinspektionens beslut enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten. Lag (2018:806).",
-"https://data.riksdagen.se/dokument/sfs-1998-293.html#K10P4"
+"lydelse enligt SFS 2013:454, återgiven i prop. 2017/18:235",
+"Beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223) får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=48"
 ],
 "1999:1078#": [
 "Bokföringslag (1999:1078)",
@@ -32157,11 +32157,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag gäller för anmälan, godkännande och likställande av system för clearing och avveckling av förpliktelser att betala eller att leverera finansiella instrument (avvecklingssystem) på finansmarknaden.\nI Europaparlamentets och rådets förordning (EU) nr 648/2012 av den 4 juli 2012 om OTC-derivat, centrala motparter och transaktionsregister finns särskilda regler om clearing och centrala motparter.\nI Europaparlamentets och rådets förordning (EU) nr 909/2014 av den 23 juli 2014 om förbättrad värdepappersavveckling i Europeiska unionen och om värdepapperscentraler samt ändring av direktiv 98/26/EG och 2014/65/EU och förordning (EU) nr 236/2012 finns särskilda regler om avvecklingssystem för värdepapper. Lag (2018:2019).",
 "https://data.riksdagen.se/dokument/sfs-1999-1309.html#P1"
 ],
-"1999:1309+#P17": [
+"1999:1309@2013:100#P17": [
 "17 § lag (1999:1309) om system för avveckling av förpliktelser på finansmarknaden",
-"lydelse t.o.m. SFS 2025:318, ändrad därefter genom SFS 2018:2019",
-"Finansinspektionen ska besluta att ett likställt avvecklingssystem inte längre ska vara ett sådant avvecklingssystem, om\n1. det skett förändringar som innebär att förutsättningarna enligt 9 a § inte längre är uppfyllda, eller\n2. administratören av systemet begär det. Lag (2018:2019).",
-"https://data.riksdagen.se/dokument/sfs-1999-1309.html#P17"
+"lydelse enligt SFS 2013:100, återgiven i prop. 2017/18:235",
+"Beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223) får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om återkallelse enligt 16 § ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=52"
 ],
 "1999:158#": [
 "Lag (1999:158) om investerarskydd",
@@ -32193,11 +32193,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag innehåller bestämmelser om kreditinstituts rätt att ge ut säkerställda obligationer. Lag (2022:803).\n\nKapitel\n1 kap. Inledande bestämmelser\n2 kap. Förutsättningar för tillstånd m.m.\n3 kap. Emittentinstitutets verksamhet\n4 kap. Emittentinstitutets obestånd\n5 kap. Särskilda regler om tillsyn och ingripanden\n6 kap. Överklagande och bemyndiganden",
 "https://data.riksdagen.se/dokument/sfs-2003-1223.html#K1P1"
 ],
-"2003:1223.#K6P1": [
+"2003:1223@2003:1223#K6P1": [
 "6 kap. 1 § lag (2003:1223) om utgivning av säkerställda obligationer",
-"lydelse t.o.m. SFS 2026:627, senast ändrad genom SFS 2018:814",
-"Finansinspektionens beslut enligt denna lag överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nInspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.\nLag (2018:814).",
-"https://data.riksdagen.se/dokument/sfs-2003-1223.html#K6P1"
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt denna lag överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nInspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse skall gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=57"
 ],
 "2004:297#": [
 "Lag (2004:297) om bank- och finansieringsrörelse",
@@ -32763,6 +32763,12 @@ window.TILLSYN_AKTER={
 "En anställd hos ett kreditinstitut som har gjort en anmälan till Finansinspektionen eller Europeiska värdepappers- och marknadsmyndigheten om misstänkta överträdelser av bestämmelser som gäller för verksamheten får inte göras ansvarig för att ha åsidosatt någon tystnadsplikt, om anmälaren hade anledning att anta att en överträdelse hade skett. Detsamma gäller om en anställd har gjort en anmälan via det rapporteringssystem som avses i 2 a §.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K6P2b"
 ],
+"2004:297@2016:893#K6P2c": [
+"6 kap. 2 c § lag (2004:297) om bank- och finansieringsrörelse",
+"lydelse enligt SFS 2016:893, återgiven i prop. 2024/25:44",
+"En anställd hos ett kreditinstitut som har gjort en anmälan till Finansinspektionen eller Europeiska värdepappers- och marknadsmyndigheten om misstänkta överträdelser av bestämmelser som gäller för verksamheten får inte göras ansvarig för att ha åsidosatt någon tystnadsplikt, om anmälaren hade anledning att anta att en överträdelse hade skett.\nDetsamma gäller om en anställd har gjort en anmälan via det rapporteringssystem som avses i 2 a §.",
+"https://data.riksdagen.se/dokument/HC0344.pdf#page=25"
+],
 "2004:297@2017:1008#K1P11": [
 "1 kap. 11 § lag (2004:297) om bank- och finansieringsrörelse",
 "lydelse från 2017-12-01 enligt SFS 2017:1008",
@@ -33273,41 +33279,11 @@ window.TILLSYN_AKTER={
 "Förutsättningar för tillstånd: 1–4 §§\nSamråd med andra behöriga myndigheter: 5 §\nAnsökan om tillstånd: 6–7 §§\nUnderrättelse om väsentlig ändring i verksamhet eller organisation: 7 a §\nKapitalkrav under pågående verksamhet: 8–10 §§\nTillsyn på gruppnivå: 11 §\nFilialverksamhet inom EES: 12–14 §§\nGränsöverskridande verksamhet inom EES: 15–15 f §§\nÖvriga fall av filialverksamhet utomlands: 16 §\nKrav på organisation av verksamheten: 17–17 e §§\nUppföranderegler: 17 f–17 g §§\nPrinciper för aktieägarengagemang: 17 h–17 k §§\nFörvärvsförbud vid insyn i daglig handel: 18 §\nTystnadsplikt: 19 §\nUppgiftsskyldighet: 19 a–20 §§\nMeddelandeförbud: 20 a §\nAnsvarsbestämmelse: 20 b §\nSkadestånd: 21 §",
 "https://data.riksdagen.se/dokument/sfs-2004-46.html#K2P1"
 ],
-"2004:46+#K1P4": [
-"1 kap. 4 § lag (2004:46) om värdepappersfonder",
-"lydelse t.o.m. SFS 2026:1930, ändrad därefter genom SFS 2026:908",
-"Ett svenskt aktiebolag får av Finansinspektionen ges tillstånd att driva fondverksamhet. Bolaget kan därutöver ges tillstånd enligt 7 kap. 1 § för sådana tjänster som avses i den paragrafen. Lag (2026:908).",
-"https://data.riksdagen.se/dokument/sfs-2004-46.html#K1P4"
-],
-"2004:46+#K2P10": [
-"2 kap. 10 § lag (2004:46) om värdepappersfonder",
-"lydelse t.o.m. SFS 2026:1930, ändrad därefter genom SFS 2021:491",
-"Ett fondbolags egna medel får, trots det som anges i 8 och 9 §§, inte understiga det belopp som framgår av artikel 13 i Europaparlamentets och rådets förordning (EU) 2019/2033 av den 27 november 2019 om tillsynskrav för värdepappersföretag och om ändring av förordningarna (EU) nr 1093/2010, (EU) nr 575/2013, (EU) nr 600/2014 och (EU) nr 806/2014. Vid tillämpningen av den artikeln ska det som anges där om värde- pappersföretag gälla för fondbolag. Lag (2021:491).",
-"https://data.riksdagen.se/dokument/sfs-2004-46.html#K2P10"
-],
-"2004:46+#K2P11": [
-"2 kap. 11 § lag (2004:46) om värdepappersfonder",
-"lydelse t.o.m. SFS 2026:1930, ändrad därefter genom SFS 2021:491",
-"Bestämmelser om tillsyn på gruppnivå finns i\n- artiklarna 11-24 i Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och om ändring av förordning (EU) nr 648/2012,\n- artikel 7 i Europaparlamentets och rådets förordning (EU) 2019/2033,\n- lagen (2006:531) om särskild tillsyn över finansiella konglomerat, och\n- lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag. Lag (2021:491).",
-"https://data.riksdagen.se/dokument/sfs-2004-46.html#K2P11"
-],
-"2004:46+#K7P1": [
-"7 kap. 1 § lag (2004:46) om värdepappersfonder",
-"lydelse t.o.m. SFS 2026:1930, ändrad därefter genom SFS 2026:908",
-"Ett fondbolag får, efter tillstånd av Finansinspektionen,\n1. utföra diskretionär portföljförvaltning avseende finansiella instrument,\n2. ta emot fondandelar för förvaring, dock inte sådana fondandelar som ingår i en värdepappersfond, ett fondföretag eller en alternativ investeringsfond som förvaltas av fondbolaget,\n3. ta emot medel med redovisningsskyldighet,\n4. lämna investeringsråd om sådana finansiella instrument som avses i 5 kap.,\n5. ta emot och vidarebefordra order i fråga om finansiella instrument, och\n6. tillhandahålla andra funktioner och verksamheter än de som avses i 1-5 som fondbolaget utför i anslutning till fondverksamheten eller till en tjänst som fondbolaget tillhandahåller enligt denna paragraf eller i enlighet med 1 kap. 5 c §.\nMedel som tas emot med redovisningsskyldighet enligt första stycket 3 ska omedelbart avskiljas från bolagets egna tillgångar. Lag (2026:908).",
-"https://data.riksdagen.se/dokument/sfs-2004-46.html#K7P1"
-],
 "2004:46+#K7P3": [
 "7 kap. 3 § lag (2004:46) om värdepappersfonder",
 "lydelse t.o.m. SFS 2026:1930, ändrad därefter genom SFS 2026:908",
 "Ett fondbolag ska, när det utför tjänster enligt 1 § första stycket, tillämpa 8 kap. 9-12 och 14-20 §§ och 9 kap. 1, 3-10, 12-29, 30 a och 40 §§, 41 § första stycket och 43 § lagen (2007:528) om värdepappersmarknaden. Lag (2026:908).",
 "https://data.riksdagen.se/dokument/sfs-2004-46.html#K7P3"
-],
-"2004:46.#K14P1": [
-"14 kap. 1 § lag (2004:46) om värdepappersfonder",
-"lydelse t.o.m. SFS 2026:1930, senast ändrad genom SFS 2018:815",
-"Finansinspektionens beslut enligt 10 kap. 10 § samt 12 kap. 9 a § och 19 § andra stycket får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart. Lag (2018:815).",
-"https://data.riksdagen.se/dokument/sfs-2004-46.html#K14P1"
 ],
 "2004:46=#K1P1": [
 "1 kap. 1 § lag (2004:46) om värdepappersfonder",
@@ -33333,6 +33309,12 @@ window.TILLSYN_AKTER={
 "Ett fondbolag som förvaltar en fondförmögenhet som överstiger ett belopp motsvarande 250 miljoner euro skall utöver det startkapital som anges i 4 § ha ytterligare egna medel. Dessa ytterligare medel skall motsvara minst 0,02 procent av det belopp med vilket fondförmögenheten överstiger ett belopp motsvarande 250 miljoner euro. I fondförmögenheten inräknas tillgångar som fondbolaget har uppdragit åt någon annan att förvalta men inte tillgångar som fondbolaget förvaltar på uppdrag från någon annan. Fondbolagets egna medel, startkapitalet inberäknat, behöver dock inte vara högre än motsvarande 10 miljoner euro.\nEtt fondbolag får ersätta hälften av de ytterligare medel som avses i första stycket med en garanti för motsvarande belopp om garantin lämnats av\n1. ett kreditinstitut eller försäkringsföretag med säte inom EES, eller\n2. ett kreditinstitut eller försäkringsföretag med säte utanför EES, som står under tillsyn som är likvärdig med den som fastställs i gemenskapslagstiftningen.",
 "https://data.riksdagen.se/dokument/sfs-2004-46.html#K2P9"
 ],
+"2004:46@2011:882#K1P4": [
+"1 kap. 4 § lag (2004:46) om värdepappersfonder",
+"lydelse enligt SFS 2011:882, återgiven i prop. 2017/18:5",
+"Ett svenskt aktiebolag får av Finansinspektionen ges tillstånd att driva fondverksamhet. Bolaget kan därutöver ges tillstånd för diskretionär portföljförvaltning avseende finansiella instrument.",
+"https://data.riksdagen.se/dokument/H5035.pdf#page=8"
+],
 "2004:46@2014:981#K2P10": [
 "2 kap. 10 § lag (2004:46) om värdepappersfonder",
 "lydelse från 2014-08-02 enligt SFS 2014:981",
@@ -33344,6 +33326,36 @@ window.TILLSYN_AKTER={
 "lydelse från 2014-08-02 enligt SFS 2014:981",
 "För ett fondbolag som utför diskretionär portföljförvaltning avseende finansiella instrument tillämpas, utöver det som följer av 10 §, även övriga bestämmelser i Europaparlamentets och rådets förordning (EU) nr 575/2013, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag samt lagen (2014:966) om kapitalbuffertar som gäller för ett värdepappersbolag med motsvarande verksamhet.\nFör fondbolag som inte utför diskretionär portföljförvaltning avseende finansiella instrument tillämpas de bestämmelser om tillsyn på gruppnivå i artiklarna 11–24 i Europaparlamentets och rådets förordning (EU) nr 575/2013 och lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag som gäller för ett värdepappersbolag. Det som föreskrivs om kapitalkrav för fondbolag i 8, 9 och 11 §§ i detta kapitel ska då tillämpas även på gruppnivå.\nNär ett fondbolag är moderföretag och i enlighet med förordning (EU) nr 575/2013 ska redovisa uppgifter på grundval av gruppens konsoliderade situation, ska redovisningen upprättas med tillämpning av de regler som gäller för upprättandet av koncernbalansräkning och koncernresultaträkning enligt 7 kap. årsredovisningslagen (1995:1554). Detta gäller dock inte om något annat följer av förordning (EU) nr 575/2013, lagen om särskild tillsyn över kreditinstitut och värdepappersbolag eller föreskrifter meddelade med stöd av den lagen.",
 "https://rkrattsdb.gov.se/SFSdoc/14/140981.PDF#page=1"
+],
+"2004:46@2016:892#K14P1": [
+"14 kap. 1 § lag (2004:46) om värdepappersfonder",
+"lydelse enligt SFS 2016:892, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt 10 kap. 10 § samt 12 kap. 9 a § och 19 § andra stycket får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=58"
+],
+"2004:46@2017:1143#K1P4": [
+"1 kap. 4 § lag (2004:46) om värdepappersfonder",
+"lydelse enligt SFS 2017:1143, återgiven i prop. 2025/26:186",
+"Ett svenskt aktiebolag får av Finansinspektionen ges tillstånd att driva fondverksamhet. Bolaget kan därutöver ges tillstånd\n1. för diskretionär portföljförvaltning avseende finansiella instrument, och\n2. att ta emot medel med redovisningsskyldighet om bolaget avser att föra investeringssparkonto enligt lagen (2011:1268) om investeringssparkonto.\nMedel som tas emot med redovisningsskyldighet ska omedelbart avskiljas från bolagets egna tillgångar.",
+"https://data.riksdagen.se/dokument/HD03186.pdf#page=12"
+],
+"2004:46@2017:1143#K2P10": [
+"2 kap. 10 § lag (2004:46) om värdepappersfonder",
+"lydelse enligt SFS 2017:1143, återgiven i prop. 2020/21:173",
+"Ett fondbolags egna medel får, trots vad som anges i 8 och 9 §§, inte understiga ett belopp som motsvarar 25 procent av bolagets fasta omkostnader för det föregående året eller, om bolagets verksamhet pågått i mindre än ett år, 25 procent av de fasta omkostnader som angetts i bolagets verksamhetsplan.\nOm omfattningen av fondbolagets verksamhet ändrats väsentligt sedan det föregående året eller om Finansinspektionen finner att verksamhetsplanen behöver korrigeras, får inspektionen besluta om ändring av kapitalkravet enligt första stycket.",
+"https://data.riksdagen.se/dokument/H803173.pdf#page=78"
+],
+"2004:46@2017:1143#K2P11": [
+"2 kap. 11 § lag (2004:46) om värdepappersfonder",
+"lydelse enligt SFS 2017:1143, återgiven i prop. 2020/21:173",
+"Bestämmelser om tillsyn på gruppnivå finns i artiklarna 11–24 i Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och värdepappersföretag och om ändring av förordning (EU) nr 648/2012, i lagen (2006:531) om särskild tillsyn över finansiella konglomerat samt i lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag.",
+"https://data.riksdagen.se/dokument/H803173.pdf#page=507"
+],
+"2004:46@2017:1143#K7P1": [
+"7 kap. 1 § lag (2004:46) om värdepappersfonder",
+"lydelse enligt SFS 2017:1143, återgiven i prop. 2025/26:186",
+"Ett fondbolag som enligt 1 kap. 4 § har tillstånd för portföljförvaltning avseende finansiella instrument får, efter tillstånd av Finansinspektionen,\n1. ta emot fondandelar för förvaring, dock inte sådana fondandelar som ingår i en värdepappersfond, ett fondföretag eller en alternativ investeringsfond som förvaltas av fondbolaget,\n2. ta emot medel med redovisningsskyldighet, och\n3. lämna investeringsråd avseende sådana finansiella instrument som avses i 5 kap.\nMedel som tas emot med redovisningsskyldighet enligt första stycket 2 ska omedelbart avskiljas från bolagets egna tillgångar.",
+"https://data.riksdagen.se/dokument/HD03186.pdf#page=26"
 ],
 "2004:575#": [
 "Lag (2004:575) om europabolag",
@@ -33975,18 +33987,6 @@ window.TILLSYN_AKTER={
 "I denna lag betyder\n1. AIF-förvaltare: en svensk förvaltare av alternativa investeringsfonder enligt 1 kap. 3 § lagen (2013:561) om förvaltare av alternativa investeringsfonder,\n2. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet är att äga eller förvalta fast egendom, tillhandahålla datatjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag eller motsvarande utländska företag,\n3. behörig myndighet: Finansinspektionen eller någon annan myndighet inom EES som utövar tillsyn, individuellt eller på gruppnivå, över ett reglerat företag med huvudkontor inom EES,\n4. blandat finansiellt holdingföretag: ett moderföretag som inte är ett reglerat företag och som tillsammans med sina dotterföretag, varav minst ett är ett reglerat företag med huvudkontor inom EES, och andra företag utgör ett finansiellt konglomerat,\n5. EES: Europeiska ekonomiska samarbetsområdet,\n6. finansiellt institut: ett företag som inte är ett kreditinstitut, värdepappersbolag, fondbolag, eller AIF- förvaltare eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att\na) förvärva aktier eller andelar,\nb) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2-10, 12 och 15 lagen (2004:297) om bank- och finansieringsrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § samma lag, eller\nc) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden,\n7. finansiell sektor: ett eller flera av följande företag\na) kreditinstitut, värdepappersbolag, fondbolag, AIF- förvaltare eller motsvarande utländska företag samt finansiella institut och anknutna företag (bank- och värdepapperssektorn),\nb) försäkringsföretag eller motsvarande utländska företag, försäkringsholdingföretag, specialföretag och tjänstepensionsföretag (försäkringssektorn), och\nc) blandade finansiella holdingföretag,\n8. fondbolag: ett svenskt aktiebolag som har fått tillstånd att driva fondverksamhet enligt lagen (2004:46) om värdepappersfonder,\n9. försäkringsföretag: ett försäkringsaktiebolag, ömsesidigt försäkringsbolag eller en försäkringsförening enligt försäkringsrörelselagen (2010:2043),\n10. försäkringsholdingföretag: ett moderföretag som inte är ett försäkringsföretag eller ett motsvarande utländskt företag eller ett blandat finansiellt holdingföretag och vars huvudsakliga verksamhet är att förvärva och förvalta andelar i dotterföretag som uteslutande eller huvudsakligen är försäkringsföretag eller motsvarande utländska företag eller specialföretag,\n11. institut: kreditinstitut, värdepappersbolag, fondbolag och AIF-förvaltare,\n12. konglomeratdirektivet: Europaparlamentets och rådets direktiv 2002/87/EG av den 16 december 2002 om extra tillsyn över kreditinstitut, försäkringsföretag och värdepappersföretag i ett finansiellt konglomerat och om ändring av rådets direktiv 73/239/EEG, 79/267/EEG, 92/49/EEG, 92/96/EEG, 93/6/EEG och 93/22/EEG samt Europaparlamentets och rådets direktiv 98/78/EG och 2000/12/EG, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2019/2034,\n13. kreditinstitut: en bank eller ett kreditmarknadsföretag enligt lagen om bank- och finansieringsrörelse,\n14. reglerat företag:\na) ett institut eller ett motsvarande utländskt företag, eller\nb) ett försäkringsföretag eller ett motsvarande utländskt företag, ett specialföretag eller ett tjänstepensionsföretag,\n15. relevant behörig myndighet:\na) en behörig myndighet som ansvarar för tillsynen över en finansiell företagsgrupp, försäkringsgrupp eller en motsvarande utländsk grupp som ingår i ett finansiellt konglomerat, särskilt över det företag som är det överordnade moderföretaget i bank- och värdepapperssektorn respektive försäkringssektorn,\nb) någon annan behörig myndighet än som avses i a som utsetts till samordnare för ett finansiellt konglomerat, eller\nc) någon annan behörig myndighet som de myndigheter som avses i a och b kommer överens om är relevant,\n16. samordnare: den behöriga myndighet som enligt 4 kap. ansvarar för tillsynen över ett finansiellt konglomerat,\n17. sektorsbestämmelser: de bestämmelser i lag och andra författningar som gäller för den rörelse som drivs av institut, försäkringsföretag och tjänstepensionsföretag,\n18. tjänstepensionsföretag: ett tjänstepensionsaktiebolag, ett ömsesidigt tjänstepensionsbolag eller en tjänstepensionsförening enligt lagen (2019:742) om tjänstepensionsföretag, och\n19. värdepappersbolag: ett svenskt aktiebolag som har fått tillstånd att driva värdepappersrörelse enligt lagen om värdepappersmarknaden. Lag (2021:493).",
 "https://data.riksdagen.se/dokument/sfs-2006-531.html#K1P3"
 ],
-"2006:531+#K7P1": [
-"7 kap. 1 § lag (2006:531) om särskild tillsyn över finansiella konglomerat",
-"lydelse t.o.m. SFS 2026:633, ändrad därefter genom SFS 2019:760",
-"Om ett institut, ett försäkringsföretag eller ett tjänste- pensionsföretag inom ett finansiellt konglomerat inte uppfyller de krav som anges i 5 kap. eller om kraven är uppfyllda men solvensen eller den finansiella ställningen hos ett reglerat företag inom konglomeratet ändå är hotad, ska Finansinspektionen förelägga det företag som ska rapportera enligt 5 kap. 12 § att vidta åtgärder för att rätta till förhållandet.\nOm ett institut, ett försäkringsföretag eller ett tjänstepen- sionsföretag bryter mot denna lag, gäller dessutom det som föreskrivs i sektorsbestämmelserna. Lag (2019:760).",
-"https://data.riksdagen.se/dokument/sfs-2006-531.html#K7P1"
-],
-"2006:531.#K10P1": [
-"10 kap. 1 § lag (2006:531) om särskild tillsyn över finansiella konglomerat",
-"lydelse t.o.m. SFS 2026:633, senast ändrad genom SFS 2018:826",
-"Finansinspektionens beslut enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut enligt denna lag ska gälla omedelbart. Lag (2018:826).",
-"https://data.riksdagen.se/dokument/sfs-2006-531.html#K10P1"
-],
 "2006:531.#K5P12": [
 "5 kap. 12 § lag (2006:531) om särskild tillsyn över finansiella konglomerat",
 "lydelse t.o.m. SFS 2026:633, senast ändrad genom SFS 2019:760",
@@ -34004,6 +34004,18 @@ window.TILLSYN_AKTER={
 "lydelse t.o.m. SFS 2026:633, inte ändrad därefter",
 "Kapitalbasen och kapitalkravet för ett finansiellt konglomerat skall beräknas på grundval av sektorsbestämmelserna om hur kapitalbasen och kapitalkravet bestäms.",
 "https://data.riksdagen.se/dokument/sfs-2006-531.html#K5P3"
+],
+"2006:531@2006:531#K10P1": [
+"10 kap. 1 § lag (2006:531) om särskild tillsyn över finansiella konglomerat",
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt denna lag får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut enligt denna lag skall gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=71"
+],
+"2006:531@2006:531#K7P1": [
+"7 kap. 1 § lag (2006:531) om särskild tillsyn över finansiella konglomerat",
+"ursprunglig lydelse, återgiven i prop. 2018/19:158",
+"Om ett institut eller ett försäkringsföretag inom ett finansiellt konglomerat inte uppfyller de krav som anges i 5 kap. eller om kraven är uppfyllda men solvensen eller den finansiella ställningen hos ett reglerat företag inom konglomeratet ändå är hotad, skall Finansinspektionen förelägga det företag som skall rapportera enligt 5 kap. 12 § att vidta åtgärder för att rätta till förhållandet.\nOm ett institut eller ett försäkringsföretag bryter mot denna lag, gäller dessutom det som föreskrivs i sektorsbestämmelserna.",
+"https://data.riksdagen.se/dokument/H603158.pdf#page=132"
 ],
 "2006:595#": [
 "Lag (2006:595) om europakooperativ",
@@ -34071,12 +34083,6 @@ window.TILLSYN_AKTER={
 "Inledande bestämmelser: 1–2 §§\nSoliditet och likviditet: 3 §\nRiskhantering: 4 §\nRapportering av överträdelser: 4 a–4 b §§\nErsättningssystem: 4 c §\nGenomlysning: 5 §\nProportionalitet: 6 §\nStyrelsens och verkställande direktörens ansvar: 7–8 e §§\nRörlig ersättning: 8 f §\nInterna riktlinjer, rutiner och system m.m.: 9–11 §§\nIntressekonflikter: 12 §\nProduktstyrning: 13–14 a §§\nKompetenskrav: 15 §\nDokumentation av utförda tjänster: 16–20 §§\nPrinciper för aktieägarengagemang: 20 a–20 d §§\nMarknadsövervakning: 21–21 a §§\nUppdragsavtal: 22–22 b §§\nAllmänna krav: 23–24 §§\nSärskilda krav vid högfrekvenshandel: 25 §\nSärskilda krav vid marknadsgarantstrategi: 26–27 §§\nDirekt elektroniskt tillträde: 28–31 §§\nUnderrättelseskyldighet för systematiska internhandlare: 32–33 §§\nClearingmedlem för andra personer: 34 §\nBemyndiganden: 35–42 §§",
 "https://data.riksdagen.se/dokument/sfs-2007-528.html#K8P1"
 ],
-"2007:528+#K13P1i": [
-"13 kap. 1 i § lag (2007:528) om värdepappersmarknaden",
-"lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2025:316",
-"En börs ska ha regler för minsta tillåtna prisändring för aktier, depåbevis, börshandlade fonder, certifikat och andra liknande finansiella instrument som handlas på en reglerad marknad som börsen driver. Reglerna ska\n1. kalibreras så att de återspeglar det aktuella finansiella instrumentets likviditetsprofil och den genomsnittliga skillnaden mellan köp- och säljkurs, med beaktande av möjligheten till rimligt stabila priser utan att i onödan hindra ännu mindre skillnader, och\n2. på lämpligt sätt justera minsta tillåtna prisändring för varje finansiellt instrument.\nNär det gäller aktier för vilka den marknadsplats som är den mest relevanta marknaden i fråga om likviditet finns utanför EES, får en börs ha samma minsta tillåtna prisändring som gäller på den marknadsplatsen, om aktierna har\n1. ett internationellt identifieringsnummer för värdepapper (ISIN) som utfärdats utanför EES, eller\n2. ett EES-baserat ISIN och aktierna handlas på en marknadsplats i ett tredjeland i lokal valuta eller i en icke- EES-valuta.\nReglerna ska inte hindra matchning av order av stor omfattning på mittpunkten mellan aktuella köp- och säljbud.\nLag (2025:316).",
-"https://data.riksdagen.se/dokument/sfs-2007-528.html#K13P1i"
-],
 "2007:528+#K1P11": [
 "1 kap. 11 § lag (2007:528) om värdepappersmarknaden",
 "lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2024:115",
@@ -34100,12 +34106,6 @@ window.TILLSYN_AKTER={
 "lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2025:316",
 "I denna lag betyder\nalgoritmisk handel: handel med finansiella instrument där en datoralgoritm automatiskt bestämmer enskilda orderparametrar med begränsat eller inget mänskligt ingripande,\nbetydande filial: en filial som är betydande enligt artikel 51.1 i Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om särskild tillsyn av kreditinstitut, om ändring av direktiv 2002/87/EG och om upphävande av direktiven 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2021/338,\nblandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.40 i värdepappersbolagsförordningen,\nblandat finansiellt moderholdingföretag inom EES: ett inom EES etablerat blandat finansiellt holdingföretag som inte självt är ett dotterföretag till ett\n1. kreditinstitut, värdepappersbolag eller EES-institut, eller\n2. annat blandat finansiellt holdingföretag eller ett finansiellt holdingföretag som är etablerat i något annat land inom EES,\nbyte av finansiellt instrument: att sälja ett finansiellt instrument och köpa ett annat finansiellt instrument eller utöva en rättighet att göra en ändring avseende ett befintligt finansiellt instrument,\nbörshandlad fond: en fond där minst en andels- eller aktieklass handlas hela dagen på minst en handelsplats och med minst en marknadsgarant som vidtar åtgärder för att säkerställa att andels- eller aktiepriset på handelsplatsen inte i betydande grad skiljer sig från dess nettotillgångsvärde och, i tillämpliga fall, från dess preliminära nettotillgångsvärde,\ndirekt elektroniskt tillträde: ett handelsplatsarrangemang där en deltagare på en handelsplats ger en person tillåtelse att använda deltagarens handelskod så att personen elektroniskt kan vidarebefordra order avseende ett finansiellt instrument direkt till handelsplatsen,\nEES: Europeiska ekonomiska samarbetsområdet,\nEES-institut: ett utländskt kreditinstitut eller ett utländskt värdepappersföretag som är hemmahörande i något annat land inom EES än Sverige,\nelektroniskt format: ett annat varaktigt medium än papper,\nfilial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt värdepappersföretags etablering av flera driftställen i Sverige ska anses som en enda filial,\nfinansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i tillsynsförordningen,\nfinansiellt institut: ett finansiellt institut enligt artikel 4.1.14 i värdepappersbolagsförordningen,\nfinansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett\n1. kreditinstitut, värdepappersbolag eller EES-institut, eller\n2. annat finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES,\nhemland: det land där ett företag har fått tillstånd att driva sådan verksamhet som avses i denna lag,\nholdingföretag med blandad verksamhet: holdingföretag enligt artikel 4.1.22 i tillsynsförordningen,\nkapitalbas:\n1. för andra värdepappersbolag än sådana som avses i 1 kap. 2 § första stycket 7 c-g lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, detsamma som i artikel 9 i värdepappersbolagsförordningen,\n2. för övriga företag, detsamma som i artikel 72 i tillsynsförordningen,\nkoncern:\n1. i 8 a, 8 b och 25 b kap., detsamma som i 2 kap. 1 § lagen (2015:1016) om resolution,\n2. i övriga kapitel, detsamma som i 1 kap. 11 och 12 §§ aktiebolagslagen (2005:551), varvid det som sägs om moderbolag tillämpas även på andra juridiska personer än aktiebolag,\nkoncernåterhämtningsplan: en plan som upprättats av ett moderföretag inom EES i syfte att identifiera åtgärder som de företag i en grupp som omfattas av gruppbaserad tillsyn avser att vidta för att bevara eller återställa koncernens eller ett i koncernen ingående värdepappersbolags eller utländskt värdepappersföretags finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen,\nkvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar tio procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av företaget,\nlikvid marknad: en marknad för ett finansiellt instrument eller en klass av finansiella instrument, där det ständigt finns beredda och villiga köpare och säljare, enligt en bedömning utifrån\n1. den genomsnittliga transaktionsfrekvensen och transaktionsvolymen under ett antal marknadsvillkor,\n2. antalet och typen av marknadsaktörer, och\n3. den genomsnittliga storleken på skillnader mellan köp- och säljkurser (spreadar),\nmake-whole-klausul: en klausul som syftar till att skydda investeraren genom att säkerställa att emittenten av en obligation, vid förtida inlösen av obligationen, är skyldig att till innehavaren betala ett belopp motsvarande summan av\n1. nettonuvärdet av återstående förväntade kupongbetalningar fram till förfallodagen, och\n2. kapitalbeloppet för den obligation som ska lösas in,\nmatchad principalhandel: en transaktion\n1. där en mellanhand träder in mellan köpare och säljare på ett sådant sätt att mellanhanden under transaktionens utförande aldrig exponeras för marknadsrisk,\n2. där båda sidor av transaktionen genomförs samtidigt, och\n3. som genomförs till ett pris som innebär att mellanhanden inte gör någon vinst eller förlust, förutom tidigare tillkännagivna arvoden eller avgifter för transaktionen,\nmoderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moderholdingföretag inom EES eller ett blandat finansiellt moderholdingföretag inom EES,\nmoderinstitut inom EES: ett kreditinstitut, värdepappersbolag eller\nEES-institut som är ett moderföretag och som inte självt är ett dotterföretag till ett\n1. annat kreditinstitut, värdepappersbolag eller EES-institut, eller\n2. finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES,\nmultilateralt system: ett multilateralt system enligt definitionen i artikel 2.1.11 i förordningen om marknader för finansiella instrument,\nsamordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn av moderinstitut inom EES och av värdepappersbolag och kreditinstitut som kontrolleras av finansiella moderholdingföretag inom EES eller blandade finansiella moderholdingföretag inom EES,\nsmå och medelstora företag: företag som har ett genomsnittligt börsvärde som understeg 200 miljoner euro beräknat på slutkurser för de tre föregående kalenderåren,\nstartkapital:\n1. för andra värdepappersbolag än sådana som avses i 1 kap. 2 § första stycket 7 c och g lagen om särskild tillsyn över kreditinstitut och värdepappersbolag, det kapital som för värdepappersföretag avses i artikel 3.1.18 i värdepappersbolagsdirektivet,\n2. för övriga företag, det kapital som avses i artikel 4.51 i tillsynsförordningen,\nstrukturerad insättning: en insättning enligt definitionen i 2 § lagen (1995:1571) om insättningsgaranti, som måste betalas helt på förfallodagen enligt villkor som innebär att eventuell ränta eller premie ska beräknas utifrån\n1. ett index eller en kombination av index, med undantag för ränteindex,\n2. ett finansiellt instrument eller en kombination av finansiella instrument,\n3. en råvara eller en kombination av råvaror eller andra icke- fungibla tillgångar,\n4. en valutakurs eller en kombination av valutakurser, eller\n5. andra faktorer,\nstrukturerade finansiella produkter: detsamma som i artikel 2.1.28 i förordningen om marknader för finansiella instrument,\nteknik för algoritmisk högfrekvenshandel: en teknik för algoritmisk handel som kännetecknas av\n1. att infrastrukturen är avsedd att minimera fördröjning (latens) genom samlokalisering, närvärdskap eller elektroniskt höghastighetstillträde,\n2. att systemet beslutar när en order ska initieras, genereras, styras eller utföras utan mänsklig medverkan för enskilda handelstransaktioner eller enskilda order, och\n3. stor mängd intradagsmeddelanden som utgör order, bud eller annulleringar,\nteknik för distribuerade liggare: sådan teknik som avses i artikel 2.1 i Europaparlamentets och rådets förordning (EU) 2022/858 av den 30 maj 2022 om en pilotordning för marknadsinfrastrukturer som baseras på teknik för distribuerade liggare och om ändring av förordningarna (EU) nr 600/2014 och (EU) nr 909/2014 samt direktiv 2014/65/EU,\nvaraktigt medium: ett medel som\n1. gör det möjligt för kunden att bevara information som riktas till denne personligen på ett sätt som är tillgängligt för användning i framtiden och under en tid som är lämplig med hänsyn till vad som är avsikten med informationen, och\n2. möjliggör oförändrad återgivning av den bevarade informationen, och\nåterhämtningsplan: en plan som upprättas av ett värdepappersbolag i syfte att vidta åtgärder som bolaget avser att vidta för att bevara eller återställa sin finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen. Lag (2025:316).",
 "https://data.riksdagen.se/dokument/sfs-2007-528.html#K1P5"
-],
-"2007:528+#K23P15": [
-"23 kap. 15 § lag (2007:528) om värdepappersmarknaden",
-"lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2024:115",
-"Regeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om\n1. vilka upplysningar ett företag ska lämna till Finansinspektionen enligt 2 § första och andra styckena och när upplysningarna ska lämnas,\n2. hur uppgiftsskyldigheten enligt 3 § och artikel 26.6 i den delegerade förordningen till MiFID II ska fullgöras,\n3. produktingripande enligt artikel 42 i förordningen om marknader för finansiella instrument,\n4. vilka värdepappersbolag som ska upprätta register som avses i 3 d §, vad registren ska innehålla och inom vilken tid värdepappersbolaget ska ge in registren för olika typer av avtal,\n5. löpande bokföring, årsbokslut och årsredovisning hos börser och hos sådana utländska företag som har tillstånd att driva en reglerad marknad från filial i Sverige, och\n6. sådana avgifter som avses i 12 § och 13 § första stycket.\nLag (2024:115).",
-"https://data.riksdagen.se/dokument/sfs-2007-528.html#K23P15"
 ],
 "2007:528+#K23P2": [
 "23 kap. 2 § lag (2007:528) om värdepappersmarknaden",
@@ -34155,12 +34155,6 @@ window.TILLSYN_AKTER={
 "Ett värdepappersbolag ska ha ett startkapital som vid tidpunkten för beslut om tillstånd motsvarar\n1. minst 5 000 000 euro om\na) bolagets verksamhet ska innefatta mottagande av medel på konto enligt 2 kap. 2 § första stycket 8, eller\nb) bolaget är ett sådant som avses i 1 kap. 2 § första stycket 7 g lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag,\n2. minst 750 000 euro om bolaget ska driva verksamhet som avses i 2 kap. 1 § 3 eller 6,\n3. minst 150 000 euro om inte högre belopp krävs enligt 1 eller 2, och\n4. minst 75 000 euro om bolaget ska driva enbart verksamhet som avses i 2 kap. 1 § 1, 2, 4, 5 eller 7 och inte kommer att inneha kunders medel eller värdepapper.\nStartkapitalet ska för värdepappersbolag som avses i första stycket 1 vara sammansatt enligt artikel 72 i tillsynsförordningen. För övriga värdepappersbolag ska startkapitalet vara sammansatt enligt artikel 9 i värdepappersbolagsförordningen. Lag (2022:192).",
 "https://data.riksdagen.se/dokument/sfs-2007-528.html#K3P6"
 ],
-"2007:528+#K3P7": [
-"3 kap. 7 § lag (2007:528) om värdepappersmarknaden",
-"lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2021:480",
-"Bestämmelser om kapitaltäckning finns i\n- värdepappersbolagsförordningen,\n- tillsynsförordningen,\n- lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, och\n- lagen (2014:966) om kapitalbuffertar.\nLag (2021:480).",
-"https://data.riksdagen.se/dokument/sfs-2007-528.html#K3P7"
-],
 "2007:528+#K8P11": [
 "8 kap. 11 § lag (2007:528) om värdepappersmarknaden",
 "lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2024:1285",
@@ -34209,18 +34203,6 @@ window.TILLSYN_AKTER={
 "Ett värdepappersbolag ska ha ett ersättningssystem som främjar en sund och effektiv riskhantering. Lag (2021:480).",
 "https://data.riksdagen.se/dokument/sfs-2007-528.html#K8P4c"
 ],
-"2007:528+#K8P5": [
-"8 kap. 5 § lag (2007:528) om värdepappersmarknaden",
-"lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2021:480",
-"Ett värdepappersbolags rörelse ska organiseras och drivas på ett sådant sätt att bolagets struktur, ansvarskedjor, förbindelser med andra företag och ställning kan överblickas.\nLag (2021:480).",
-"https://data.riksdagen.se/dokument/sfs-2007-528.html#K8P5"
-],
-"2007:528+#K8bP2": [
-"8 b kap. 2 § lag (2007:528) om värdepappersmarknaden",
-"lydelse t.o.m. SFS 2026:1066, ändrad därefter genom SFS 2021:480",
-"Ett avtal om koncerninternt finansiellt stöd får ingås mellan å ena sidan ett moderinstitut i en medlemsstat, ett moderinstitut inom EES, ett finansiellt holdingföretag, ett blandat finansiellt holdingföretag, ett holdingföretag med blandad verksamhet som är etablerat inom EES eller ett värdepappersinriktat holdingföretag, och å andra sidan ett dotterföretag.\nEtt företag som anges i första stycket och som uppfyller förutsättningarna för ingripande enligt 25 kap. 2 b §, får inte ingå ett avtal om koncerninternt finansiellt stöd.\nLag (2021:480).",
-"https://data.riksdagen.se/dokument/sfs-2007-528.html#K8bP2"
-],
 "2007:528.#K23P5": [
 "23 kap. 5 § lag (2007:528) om värdepappersmarknaden",
 "lydelse t.o.m. SFS 2026:1066, senast ändrad genom SFS 2026:1066",
@@ -34238,12 +34220,6 @@ window.TILLSYN_AKTER={
 "lydelse t.o.m. SFS 2026:1066, senast ändrad genom SFS 2025:633",
 "Om någon som ingår i styrelsen för ett värdepappersbolag, en börs eller en leverantör av datarapporteringstjänster som Finansinspektionen har tillsyn över eller är verkställande direktör inte uppfyller de krav som anges i 3 kap. 1 § första stycket 5 och 12 kap. 2 § 4 och artikel 27f i förordningen om marknader för finansiella instrument, ska Finansinspektionen återkalla företagets tillstånd. Detta får dock göras bara om inspektionen först har beslutat att påtala för företaget att personen eller personerna inte uppfyller kraven och om denne eller dessa, sedan en av inspektionen bestämd tid om\nhögst tre månader har gått, fortfarande finns kvar i styrelsen eller som verkställande direktör.\nFörsta stycket gäller också om styrelsen i sin helhet inte uppfyller de krav som anges i 3 kap. 1 § 6 och 12 kap. 2 § 5 och artikel 27f i förordningen om marknader för finansiella instrument.\nI stället för att återkalla tillståndet, får Finansinspektionen besluta att en styrelseledamot eller verkställande direktör inte längre får vara det. Inspektionen får då förordna en ersättare. Ersättarens uppdrag gäller till dess företaget har utsett en ny styrelseledamot eller verkställande direktör.\nDet som sägs i första och tredje styckena om verkställande direktör ska tillämpas även på en ställföreträdare för verkställande direktör. Lag (2025:633).",
 "https://data.riksdagen.se/dokument/sfs-2007-528.html#K25P4"
-],
-"2007:528.#K26P1": [
-"26 kap. 1 § lag (2007:528) om värdepappersmarknaden",
-"lydelse t.o.m. SFS 2026:1066, senast ändrad genom SFS 2018:829",
-"Finansinspektionens beslut enligt 23 kap. 11 § och 25 kap. 10 a §, 17 § andra stycket och 19 e § får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.\nLag (2018:829).",
-"https://data.riksdagen.se/dokument/sfs-2007-528.html#K26P1"
 ],
 "2007:528.#K3P1": [
 "3 kap. 1 § lag (2007:528) om värdepappersmarknaden",
@@ -34268,12 +34244,6 @@ window.TILLSYN_AKTER={
 "lydelse t.o.m. SFS 2026:1066, senast ändrad genom SFS 2018:328",
 "Ett företag som avses i 4 § och som har fått tillstånd att driva värdepappersrörelse från filial i Sverige ska tillhandahålla ändamålsenliga rapporteringssystem för anställda som vill göra anmälningar om misstänkta överträdelser av bestämmelser som gäller för verksamheten.\nLag (2018:328).",
 "https://data.riksdagen.se/dokument/sfs-2007-528.html#K4P8"
-],
-"2007:528.#K8P1c": [
-"8 kap. 1 c § lag (2007:528) om värdepappersmarknaden",
-"lydelse t.o.m. SFS 2026:1066, senast ändrad genom SFS 2026:1066",
-"De värdepappersbolag som avses i 1 kap. 2 § första stycket 7 c-g lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag ska tillämpa 6 kap. 1-3 och 4-7 §§ lagen (2004:297) om bank- och finansieringsrörelse, i stället för 8 kap. 3-8 §§ denna lag. För den som ingår i styrelsen i ett sådant värdepappersbolag eller är dess verk- ställande direktör, eller är ersättare för någon av dem, ska 15 kap. 1 a-1 c och 8 a-9 d §§ lagen om bank- och finansieringsrörelse tillämpas. Det som i lagen om bank- och finansieringsrörelse sägs om kreditinstitut ska avse värdepappersbolag.\nDe bolag som avses i 1 kap. 2 § första stycket 7 g lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska utöver bestämmelserna i första stycket tillämpa 3 kap. 2 § första stycket 4 och 5, 4 a och 4 b §§, 10 kap. 6 och 8 a- 8 c §§, 13 kap. 3 § och 15 kap. 8 § lagen om bank- och finansieringsrörelse i stället för 3 kap. 1 § 5 och 6 och 5 § andra stycket, 8 kap. 8 b-8 d §§, 23 kap. 2 § och 25 kap. 9 § denna lag. För den som ingår i styrelsen i ett sådant värdepappersbolag eller är dess verkställande direktör, eller är ersättare för någon av dem, ska 15 kap. 1 § tredje stycket och 2 a § lagen om bank- och finansieringsrörelse tillämpas. Det som i lagen om bank- och finansieringsrörelse sägs om kreditinstitut ska avse värdepappersbolag.\nBolag som avses i 1 kap. 2 § första stycket 7 c och g lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska tillämpa tillsynsförordningen i stället för värdepappersbolagsförordningen. Det som i tillsynsförordningen sägs om kreditinstitut ska då avse värdepappersbolag.\nLag (2026:1066).",
-"https://data.riksdagen.se/dokument/sfs-2007-528.html#K8P1c"
 ],
 "2007:528.#K8P1d": [
 "8 kap. 1 d § lag (2007:528) om värdepappersmarknaden",
@@ -34467,6 +34437,66 @@ window.TILLSYN_AKTER={
 "Ett värdepappersinstitut ska dela in sina kunder i kategorierna professionell kund och icke-professionell kund. Ett värdepappersinstitut får behandla vissa professionella kunder som jämbördiga motparter. Ett värdepappersinstitut ska upprätta interna regler och rutiner för indelning av sina kunder.\nI 4 och 5 §§ finns bestämmelser om kunder som får behandlas som professionella kunder.\nI 7 och 8 §§ finns bestämmelser om kunder som får behandlas som jämbördiga motparter. Lag (2021:967).",
 "https://data.riksdagen.se/dokument/sfs-2007-528.html#K9P3"
 ],
+"2007:528@2007:528#K23P15": [
+"23 kap. 15 § lag (2007:528) om värdepappersmarknaden",
+"ursprunglig lydelse, återgiven i prop. 2015/16:5",
+"Regeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om\n1. vilka upplysningar ett företag skall lämna till Finansinspektionen enligt 2 § första stycket och när upplysningarna skall lämnas,\n2. hur uppgiftsskyldigheten enligt 3 § skall fullgöras,\n3. löpande bokföring, årsbokslut och årsredovisning hos börser, clearingorganisationer samt sådana utländska företag som har tillstånd att driva en reglerad marknad från filial i Sverige, samt\n4. sådana avgifter för tillsyn som avses i 12 och 13 §§.",
+"https://data.riksdagen.se/dokument/H3035.pdf#page=152"
+],
+"2007:528@2007:528#K23P2": [
+"23 kap. 2 § lag (2007:528) om värdepappersmarknaden",
+"ursprunglig lydelse, återgiven i prop. 2013/14:228",
+"Värdepappersinstitut, börser, clearingorganisationer och sådana utländska företag som har tillstånd att driva en reglerad marknad från filial i Sverige skall lämna Finansinspektionen upplysningar om sin verksamhet och därmed sammanhängande omständigheter enligt föreskrifter som meddelats med stöd av lagen.\nFöretagen skall, utöver vad som anges i första stycket, lämna Finansinspektionen de upplysningar som inspektionen begär.",
+"https://data.riksdagen.se/dokument/H103228.pdf#page=87"
+],
+"2007:528@2007:528#K8P5": [
+"8 kap. 5 § lag (2007:528) om värdepappersmarknaden",
+"ursprunglig lydelse, återgiven i prop. 2021/22:88",
+"Ett värdepappersbolags rörelse skall organiseras och drivas på ett sådant sätt att bolagets struktur, förbindelser med andra företag och ställning kan överblickas.",
+"https://data.riksdagen.se/dokument/H90388.pdf#page=175"
+],
+"2007:528@2014:985#K3P7": [
+"3 kap. 7 § lag (2007:528) om värdepappersmarknaden",
+"lydelse enligt SFS 2014:985, återgiven i prop. 2017/18:5",
+"Bestämmelser om kapitaltäckning och stora exponeringar finns i förordning (EU) nr 575/2013, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar.",
+"https://data.riksdagen.se/dokument/H5035.pdf#page=17"
+],
+"2007:528@2015:1032#K8P4": [
+"8 kap. 4 § lag (2007:528) om värdepappersmarknaden",
+"lydelse enligt SFS 2015:1032, återgiven i prop. 2020/21:36",
+"Ett värdepappersbolag ska identifiera, mäta, styra, internt rapportera och ha kontroll över de risker som dess rörelse är förknippad med. Bolaget ska se till att det har en tillfredsställande intern kontroll.\nSådana värdepappersbolag som anges i 8 a kap. 1 § ska också upprätta en återhämtningsplan eller koncernåterhämtningsplan enligt samma kapitel.\nEtt värdepappersbolag ska särskilt se till att dess kreditrisker, marknadsrisker, operativa risker och andra risker sammantagna inte medför att dess förmåga att fullgöra sina förpliktelser äventyras. För att uppfylla detta krav ska bolaget ha metoder som gör det möjligt att fortlöpande värdera och upprätthålla ett kapital som till belopp, slag och fördelning är tillräckligt för att täcka arten och nivån på de risker som bolaget är eller kan komma att bli exponerat för.\nBolaget ska utvärdera dessa metoder för att säkerställa att de är heltäckande.",
+"https://data.riksdagen.se/dokument/H80336.pdf#page=536"
+],
+"2007:528@2015:1032#K8bP2": [
+"8 b kap. 2 § lag (2007:528) om värdepappersmarknaden",
+"lydelse enligt SFS 2015:1032, återgiven i prop. 2020/21:173",
+"Ett avtal om koncerninternt finansiellt stöd får ingås mellan å ena sidan ett moderinstitut i en medlemsstat, ett moderinstitut inom EES, ett finansiellt holdingföretag, ett blandat finansiellt holdingföretag eller ett holdingföretag med blandad verksamhet som är etablerat inom EES, och å andra sidan ett dotterföretag.\nEtt företag som anges i första stycket och som uppfyller förutsättningarna för ingripande enligt 25 kap. 2 b §, får inte ingå ett avtal om koncerninternt finansiellt stöd.",
+"https://data.riksdagen.se/dokument/H803173.pdf#page=24"
+],
+"2007:528@2017:679#K13P1i": [
+"13 kap. 1 i § lag (2007:528) om värdepappersmarknaden",
+"lydelse enligt SFS 2017:679, återgiven i prop. 2020/21:173",
+"En börs ska ha regler för minsta tillåtna prisändring för aktier, depåbevis, börshandlade fonder, certifikat och andra liknande finansiella instrument som handlas på en reglerad marknad som börsen driver. Reglerna ska\n1. kalibreras så att de återspeglar det aktuella finansiella instrumentets likviditetsprofil och den genomsnittliga skillnaden mellan köp- och säljkurs, med beaktande av möjligheten till rimligt stabila priser utan att i onödan hindra ännu mindre skillnader, och\n2. på lämpligt sätt justera minsta tillåtna prisändring för varje finansiellt instrument.",
+"https://data.riksdagen.se/dokument/H803173.pdf#page=26"
+],
+"2007:528@2017:679#K26P1": [
+"26 kap. 1 § lag (2007:528) om värdepappersmarknaden",
+"lydelse enligt SFS 2017:679, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt 23 kap. 11 § och 25 kap. 10 a §, 17 § andra stycket och 19 e § får inte överklagas.\nAndra beslut som Finansinspektionen meddelar enligt denna lag eller enligt förordningen om marknader för finansiella instrument får överklagas till allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=74"
+],
+"2007:528@2020:1210#K8P4": [
+"8 kap. 4 § lag (2007:528) om värdepappersmarknaden",
+"lydelse enligt SFS 2020:1210, återgiven i prop. 2020/21:173",
+"Ett värdepappersbolag ska identifiera, mäta, styra, internt rapportera och ha kontroll över de risker som dess rörelse är förknippad med. Bolaget ska se till att det har en tillfredsställande intern kontroll.\nSådana värdepappersbolag som anges i 8 a kap. 1 § ska också upprätta en återhämtningsplan eller koncernåterhämtningsplan enligt samma kapitel.\nEtt värdepappersbolag ska särskilt se till att dess kreditrisker, marknadsrisker, operativa risker och andra risker sammantagna inte medför att dess förmåga att fullgöra sina förpliktelser äventyras. För att uppfylla detta krav ska bolaget ha metoder som gör det möjligt att fortlöpande värdera och upprätthålla ett kapital som till belopp, slag och fördelning är tillräckligt för att täcka arten och nivån på de risker som bolaget är eller kan komma att bli exponerat för. Bolaget ska utvärdera dessa metoder för att säkerställa att de är heltäckande.\nEtt värdepappersbolag ska på grundval av de metoder som avses i tredje stycket fastställa tillräckliga kapitalbasnivåer.",
+"https://data.riksdagen.se/dokument/H803173.pdf#page=22"
+],
+"2007:528@2022:192#K8P1c": [
+"8 kap. 1 c § lag (2007:528) om värdepappersmarknaden",
+"lydelse enligt SFS 2022:192, återgiven i prop. 2025/26:253",
+"De värdepappersbolag som avses i 1 kap. 2 § första stycket 7 c–g lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag ska tillämpa 6 kap. 1–3 och 4–7 §§ lagen (2004:297) om bank- och finansieringsrörelse, i stället för 8 kap. 3–8 §§ denna lag. Det som i lagen om bank- och finansieringsrörelse sägs om kreditinstitut ska då avse värdepappersbolag.\nFör den som ingår i ett sådant värdepappersbolags styrelse eller är dess verkställande direktör, eller är ersättare för någon av dem, ska även 15 kap. 1 a–1 c och 8 a–9 d §§ lagen om bank- och finansieringsrörelse tillämpas.\nDe värdepappersbolag som avses i 1 kap. 2 § första stycket 7 g lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska även tillämpa 15 kap. 1 § tredje stycket lagen om bank- och finansieringsrörelse.\nBolag som avses i 1 kap. 2 § första stycket 7 c och g lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska tillämpa tillsynsförordningen i stället för värdepappersbolagsförordningen. Det som i tillsynsförordningen sägs om kreditinstitut ska då avse värdepappersbolag.",
+"https://data.riksdagen.se/dokument/HD03253.pdf#page=58"
+],
 "2008:579#": [
 "Konkurrenslag (2008:579)",
 "lydelse t.o.m. SFS 2026:580",
@@ -34545,11 +34575,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag innehåller bestämmelser om luftfart. För militär luftfart och annan luftfart för statsändamål gäller lagen endast i den utsträckning som följer av 14 kap.\nLag (2025:1061).\n\nKapitel\n1 kap. Lagens tillämpning och övergripande bestämmelser om luftfart\n2 kap. Registrering, nationalitet och märkning\n3 kap. Luftvärdighet och miljövärdighet\n4 kap. Flygcertifikat m.m.\n5 kap. Luftfartygs befälhavare och besättning samt tjänstgöring ombord\n6 kap. Flygplatser och den övriga markorganisationen\n7 kap. Tillstånd att bedriva luftfart\n8 kap. Vissa bestämmelser för lufttrafiken\n9 kap. Ansvaret för skador genom luftfart\n10 kap. Flygräddningstjänst, bärgning, undersökning av luftfartsolyckor och rapportering av händelser\n11 kap. Särskilda bestämmelser\n12 kap. Tillsyn, marknadskontroll och överklagande\n13 kap. Ansvarsbestämmelser m.m.\n14 kap. Militär luftfart och annan luftfart för statsändamål",
 "https://data.riksdagen.se/dokument/sfs-2010-500.html#K1P1"
 ],
-"2010:500+#K12P5": [
+"2010:500@2010:500#K12P5": [
 "12 kap. 5 § luftfartslag (2010:500)",
-"lydelse t.o.m. SFS 2025:1061, ändrad därefter genom SFS 2025:1061",
-"I den utsträckning det behövs för tillsynen ska tillsynsmyndigheten eller den som myndigheten anlitar för tillsynen ges omedelbart tillträde till luftfartyg, flygplatser, anläggningar, lokaler och andra objekt. Denna rätt omfattar inte bostäder. Lag (2025:1061).",
-"https://data.riksdagen.se/dokument/sfs-2010-500.html#K12P5"
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"En förvaltningsmyndighets beslut i frågor som rör trafiktillstånd får överklagas hos regeringen.\nEtt beslut enligt 4 kap. 19 § andra stycket om erinran, enligt 4 kap. 21 § om omhändertagande av flygcertifikat eller ett föreläggande enligt 4 kap. 25 § första stycket får inte överklagas. Detsamma gäller beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nEtt föreläggande enligt 4 kap. 25 § får prövas av allmän förvaltningsdomstol endast i samband med prövning av frågan om återkallelse på grund av att föreläggandet inte har följts. Ett föreläggande enligt 4 kap. 29 § får överklagas endast i samband med ett överklagande av det beslut genom vilket målet avgörs.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=84"
 ],
 "2010:751#": [
 "Lag (2010:751) om betaltjänster",
@@ -34557,17 +34587,17 @@ window.TILLSYN_AKTER={
 "1 § I denna lag finns bestämmelser om betaltjänster som tillhandahålls i Sverige och utförs inom Europeiska ekonomiska samarbetsområdet (EES).\nI denna lag finns också bestämmelser om betalningsinstitut, registrerade betaltjänstleverantörer, betalkonto och skyldighet för kreditinstitut att tillhandahålla kontanttjänster. Lag (2019:1226).\n\nKapitel\n1 kap. Tillämpningsområde och definitioner\n2 kap. Tillståndsplikt för tillhandahållande av betaltjänster\n3 kap. Särskilda bestämmelser om betalningsinstituts och registrerade betaltjänstleverantörers rörelse\n4 kap. Informationskrav vid tillhandahållande av betaltjänster\n4 a kap. Betalkonto\n5 kap. Genomförande av betaltjänster\n5 a kap. Obehöriga transaktioner\n5 b kap. Operativa risker och stark kundautentisering\n6 kap. Behandling av personuppgifter m.m.\n7 kap. Betaltjänstleverantörers tillträde till betalningssystem och tillgång till betalkontotjänster\n7 a kap. Marknadsföring av betaltjänster online\n8 kap. Tillsyn och ingripanden\n9 kap. Skyldighet för kreditinstitut att tillhandahålla kontanttjänster",
 "https://data.riksdagen.se/dokument/sfs-2010-751.html#K1P1"
 ],
-"2010:751.#K8P26": [
-"8 kap. 26 § lag (2010:751) om betaltjänster",
-"lydelse t.o.m. SFS 2026:2170, senast ändrad genom SFS 2018:843",
-"Finansinspektionens beslut enligt 23 § tredje stycket och 24 § andra stycket och beslut om sanktionsföreläggande får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart. Lag (2018:843).",
-"https://data.riksdagen.se/dokument/sfs-2010-751.html#K8P26"
-],
 "2010:751=#K2P9": [
 "2 kap. 9 § lag (2010:751) om betaltjänster",
 "lydelse t.o.m. SFS 2026:2170, inte ändrad därefter",
 "Finansinspektionen ska meddela beslut i fråga om tillstånd att tillhandahålla betaltjänster eller om undantag från tillståndsplikt inom tre månader från den dag då en fullständig ansökan inkom och ansökningsavgiften betalats. Om beslut inte meddelats i rätt tid, ska tillstånd anses ha meddelats eller undantag anses ha beviljats av Finansinspektionen.",
 "https://data.riksdagen.se/dokument/sfs-2010-751.html#K2P9"
+],
+"2010:751@2017:652#K8P26": [
+"8 kap. 26 § lag (2010:751) om betaltjänster",
+"lydelse enligt SFS 2017:652, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt 23 § tredje stycket och 24 § andra stycket och beslut om sanktionsföreläggande får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=89"
 ],
 "2011:318#": [
 "Avgasreningslag (2011:318)",
@@ -34575,11 +34605,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag syftar till att förebygga att utsläpp av avgaser och andra föroreningar från bränslen i motorfordon skadar eller orsakar olägenheter för människors hälsa eller miljön.\nBestämmelser om avgaser från mobila maskiner finns i lagen (1998:1707) om åtgärder mot buller och avgaser från mobila maskiner.",
 "https://data.riksdagen.se/dokument/sfs-2011-318.html#P1"
 ],
-"2011:318.#P40": [
+"2011:318@2011:318#P40": [
 "40 § avgasreningslag (2011:318)",
-"lydelse t.o.m. SFS 2022:1124, senast ändrad genom SFS 2018:847",
-"En förvaltningsmyndighets beslut enligt denna lag eller enligt föreskrifter som har meddelats i anslutning till lagen får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten. Lag (2018:847).",
-"https://data.riksdagen.se/dokument/sfs-2011-318.html#P40"
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"En förvaltningsmyndighets beslut enligt denna lag eller enligt föreskrifter som har meddelats i anslutning till lagen får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=95"
 ],
 "2011:319#": [
 "Drivmedelslag (2011:319)",
@@ -34587,11 +34617,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag syftar till att förebygga att bränslen avsedda för motordrift skadar eller orsakar olägenheter för människors hälsa eller miljön.",
 "https://data.riksdagen.se/dokument/sfs-2011-319.html#P1"
 ],
-"2011:319.#P35": [
+"2011:319@2011:319#P35": [
 "35 § drivmedelslag (2011:319)",
-"lydelse t.o.m. SFS 2025:574, senast ändrad genom SFS 2018:848",
-"En förvaltningsmyndighets beslut enligt denna lag eller enligt föreskrifter som har meddelats i anslutning till lagen får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten. Lag (2018:848).",
-"https://data.riksdagen.se/dokument/sfs-2011-319.html#P35"
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"En förvaltningsmyndighets beslut enligt denna lag eller enligt föreskrifter som har meddelats i anslutning till lagen får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=96"
 ],
 "2011:755#": [
 "Lag (2011:755) om elektroniska pengar",
@@ -34599,11 +34629,11 @@ window.TILLSYN_AKTER={
 "1 § I denna lag finns bestämmelser om utgivning av elektroniska pengar och om institut för elektroniska pengar.\nLagen gäller inte elektroniskt förvarat penningvärde som\n1. lagras på instrument som kan användas endast inom ett begränsat nätverk av leverantörer, hos en leverantör i dennes affärsställe eller i fråga om ett begränsat varu- eller tjänsteutbud, eller\n2. används för betalningstransaktioner som genomförs med hjälp av utrustning för telekommunikation, digital teknik eller informationsteknik, när de köpta varorna eller tjänsterna levereras till och är avsedda att användas med hjälp av sådan utrustning, förutsatt att operatören för utrustningen inte agerar enbart som en mellanhand mellan betaltjänstanvändaren och leverantören av varorna eller tjänsterna. Lag (2025:254).\n\nKapitel\n1 kap. Tillämpningsområde och definitioner\n2 kap. Tillståndsplikt, förutsättningar för tillstånd och undantag från tillståndsplikt\n3 kap. Verksamheten i institut för elektroniska pengar\n4 kap. Bestämmelser om elektroniska pengar\n5 kap. Tillsyn, ingripanden och bemyndiganden",
 "https://data.riksdagen.se/dokument/sfs-2011-755.html#K1P1"
 ],
-"2011:755.#K5P26": [
+"2011:755@2017:655#K5P26": [
 "5 kap. 26 § lag (2011:755) om elektroniska pengar",
-"lydelse t.o.m. SFS 2026:1069, senast ändrad genom SFS 2018:850",
-"Finansinspektionens beslut att förelägga den som bedriver en viss verksamhet att lämna de uppgifter som behövs för att inspektionen ska kunna bedöma om verksamheten är tillståndspliktig enligt denna lag samt beslut om sanktionsföreläggande får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätt.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.\nLag (2018:850).",
-"https://data.riksdagen.se/dokument/sfs-2011-755.html#K5P26"
+"lydelse enligt SFS 2017:655, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut att förelägga den som bedriver en viss verksamhet att lämna de uppgifter som behövs för att inspektionen ska kunna bedöma om verksamheten är tillståndspliktig enligt denna lag samt beslut om sanktionsföreläggande får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätt.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=98"
 ],
 "2012:735#": [
 "Lag (2012:735) med kompletterande bestämmelser till EU:s blankningsförordning",
@@ -34647,18 +34677,6 @@ window.TILLSYN_AKTER={
 "En extern AIF-förvaltare med tillstånd enligt 1 § får efter tillstånd av Finansinspektionen\n1. utföra diskretionär förvaltning av investeringsportföljer,\n2. förvara och administrera andelar eller aktier i företag för kollektiva investeringar,\n3. ta emot medel med redovisningsskyldighet,\n4. ta emot och vidarebefordra order i fråga om finansiella instrument,\n5. lämna investeringsråd, och\n6. tillhandahålla andra funktioner och verksamheter än de som avses i 1-5 som förvaltaren utför i anslutning till förvaltningen av en alternativ investeringsfond eller till en tjänst som förvaltaren tillhandahåller enligt denna paragraf, eller i enlighet med 2 b eller 2 c §.\nVid erbjudande och tillhandahållande av tjänster enligt första stycket ska AIF-förvaltaren när det gäller finansiella instrument tillämpa 8 kap. 2, 9-12 och 14-20 §§ och 9 kap. 1, 3-10, 12-29, 30 a och 40 §§, 41 § första stycket och 43 § lagen (2007:528) om värdepappersmarknaden. Medel som tas emot\nmed redovisningsskyldighet enligt första stycket 3 ska omedelbart avskiljas från AIF-förvaltarens egna tillgångar.\nLag (2026:910).",
 "https://data.riksdagen.se/dokument/sfs-2013-561.html#K3P2"
 ],
-"2013:561+#K7P6": [
-"7 kap. 6 § lag (2013:561) om förvaltare av alternativa investeringsfonder",
-"lydelse t.o.m. SFS 2026:1070, ändrad därefter genom SFS 2021:496",
-"Bestämmelser om tillsyn på gruppnivå finns i\n- artiklarna 11-24 i Europaparlamentets och rådets förordning (EU) nr 575/2013,\n- artikel 7 i Europaparlamentets och rådets förordning (EU) 2019/2033,\n- lagen (2006:531) om särskild tillsyn över finansiella konglomerat, och\n- lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag. Lag (2021:496).",
-"https://data.riksdagen.se/dokument/sfs-2013-561.html#K7P6"
-],
-"2013:561.#K16P1": [
-"16 kap. 1 § lag (2013:561) om förvaltare av alternativa investeringsfonder",
-"lydelse t.o.m. SFS 2026:1070, senast ändrad genom SFS 2018:853",
-"Finansinspektionens beslut enligt 13 kap. 14 § samt 14 kap. 13 a § och 23 § andra stycket får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.\nLag (2018:853).",
-"https://data.riksdagen.se/dokument/sfs-2013-561.html#K16P1"
-],
 "2013:561=#K7P1": [
 "7 kap. 1 § lag (2013:561) om förvaltare av alternativa investeringsfonder",
 "lydelse t.o.m. SFS 2026:1070, inte ändrad därefter",
@@ -34689,6 +34707,18 @@ window.TILLSYN_AKTER={
 "De bestämmelser om tillsyn på gruppnivå i artiklarna 11–24 i Europaparlamentets och rådets förordning (EU) nr 575/2013 och lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag som gäller för ett värdepappersbolag tillämpas också för en AIF-förvaltare enligt 1 kap. 3 §. Det som föreskrivs om kapitalkrav för AIF-förvaltare i detta kapitel ska tilllämpas även på gruppnivå.",
 "https://rkrattsdb.gov.se/SFSdoc/14/140991.PDF#page=4"
 ],
+"2013:561@2017:1147#K7P6": [
+"7 kap. 6 § lag (2013:561) om förvaltare av alternativa investeringsfonder",
+"lydelse enligt SFS 2017:1147, återgiven i prop. 2020/21:173",
+"Bestämmelser om tillsyn på gruppnivå finns i artiklarna 11–24 i Europaparlamentets och rådets förordning (EU) nr 575/2013, i lagen (2006:531) om särskild tillsyn över finansiella konglomerat samt i lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag.",
+"https://data.riksdagen.se/dokument/H803173.pdf#page=92"
+],
+"2013:561@2017:658#K16P1": [
+"16 kap. 1 § lag (2013:561) om förvaltare av alternativa investeringsfonder",
+"lydelse enligt SFS 2017:658, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt 13 kap. 14 § samt 14 kap. 13 a § och 23 § andra stycket får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag eller beslut enligt Europaparlamentets och rådets förordning (EU) nr 345/2013, i den ursprungliga lydelsen, Europaparlamentets och rådets förordning (EU) nr 346/2013, i den ursprungliga lydelsen, eller Europaparlamentets och rådets förordning (EU) 2015/760, i den ursprungliga lydelsen, får överklagas till allmän förvaltningsdomstol. Detta gäller dock inte ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=101"
+],
 "2014:1102#": [
 "Förordning (2014:1102) med instruktion för Polismyndigheten",
 "upphävd 2023-01-01, sista lydelse",
@@ -34707,11 +34737,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag innehåller bestämmelser om viss yrkesmässig verksamhet med konsumentkrediter som består i att lämna eller förmedla krediter till konsumenter.\nLagen gäller inte verksamhet med konsumentkrediter som drivs med tillstånd enligt andra författningar.",
 "https://data.riksdagen.se/dokument/sfs-2014-275.html#P1"
 ],
-"2014:275.#P35": [
+"2014:275@2017:659#P35": [
 "35 § lag (2014:275) om viss verksamhet med konsumentkrediter",
-"upphävd 2025-07-01, sista lydelse, senast ändrad genom SFS 2018:854",
-"Finansinspektionens beslut enligt 24 § andra stycket och beslut om sanktionsföreläggande får inte överklagas.\nAndra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.\nLag (2018:854).",
-"https://data.riksdagen.se/dokument/sfs-2014-275.html#P35"
+"lydelse enligt SFS 2017:659, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt 24 § andra stycket och beslut om sanktionsföreläggande får inte överklagas.\nFinansinspektionens beslut i övrigt enligt denna lag får överklagas till allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=102"
 ],
 "2014:484#": [
 "Lag (2014:484) om en databas för övervakning av och tillsyn över finansmarknaderna",
@@ -34731,35 +34761,17 @@ window.TILLSYN_AKTER={
 "Högsta förfogandebelopp och kapitalkonserveringsplan: 1–2 §§\nInskränkningar i institutens rätt att vidta värdeöverföringar m.m.: 3–6 §§\nNär ett institut inte ska anses uppfylla ett buffertkrav: 7 §",
 "https://data.riksdagen.se/dokument/sfs-2014-966.html#K8P1"
 ],
-"2014:966+#K11P1": [
-"11 kap. 1 § lag (2014:966) om kapitalbuffertar",
-"lydelse t.o.m. SFS 2026:1071, ändrad därefter genom SFS 2026:228",
-"Finansinspektionens och Riksbankens beslut enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nLag (2026:228).",
-"https://data.riksdagen.se/dokument/sfs-2014-966.html#K11P1"
-],
 "2014:966+#K1P2": [
 "1 kap. 2 § lag (2014:966) om kapitalbuffertar",
 "lydelse t.o.m. SFS 2026:1071, ändrad därefter genom SFS 2026:1071",
 "I denna lag betyder\n1. blandade finansiella moderholdingföretag inom EES: företag som avses i artikel 4.1.33 i Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och om ändring av förordning (EU) nr 648/2012 (tillsynsförordningen),\n2. dotterföretag: sådant företag som avses i artikel 4.1.16 i tillsynsförordningen,\n3. EES: Europeiska ekonomiska samarbetsområdet,\n4. ESRB: Europeiska systemrisknämnden enligt Europaparlamentets och rådets förordning (EU) nr 1092/2010 av den 24 november 2010 om makrotillsyn av det finansiella systemet på EU-nivå och om inrättande av en europeisk systemrisknämnd,\n5. finansiella moderholdingföretag inom EES: företag som avses i artikel 4.1.31 i tillsynsförordningen,\n6. institut: kreditinstitut enligt lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag,\n7. kapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om tillsyn av kreditinstitut, om ändring av direktiv 2002/87/EG och om upphävande av direktiven 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2024/1619,\n8. kärnprimärkapital: kapital som avses i artikel 50 i tillsynsförordningen,\n9. moderinstitut inom EES: företag som avses i artikel 4.1.29 i tillsynsförordningen,\n10. primärkapital: primärkapital som avses i artikel 4.1.101 i tillsynsförordningen,\n11. på grupp- eller undergruppsnivå: det sätt som institut i enlighet med bestämmelser om tillsyn på gruppnivå i artiklarna 6-24 i tillsynsförordningen ska uppfylla ställda krav,\n12. systemrisk: risk för en störning i det finansiella systemet som kan få allvarliga negativa konsekvenser för det finansiella systemet och samhällsekonomin,\n13. systemviktigt institut: ett institut vars fallissemang eller bristande funktion kan leda till systemrisk,\n14. tillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och om ändring av förordning (EU) nr 648/2012,\n15. totalt riskvägt exponeringsbelopp: det belopp som avses i artikel 92 i tillsynsförordningen, och\n16. värdeöverföringar kopplade till kärnprimärkapitalet:\na) utbetalning i form av en kontant utdelning,\nb) fondemission eller partiell fondemission eller överföring eller utdelning av helt eller delvis betalda fondaktier eller andra kapitalinstrument som anges i artikel 26.1 a i tillsynsförordningen,\nc) inlösen eller uppköp av egna aktier eller andelar eller andra kapitalinstrument som anges i artikel 26.1 a i tillsynsförordningen,\nd) återbetalning av belopp som utbetalas med anknytning till kapitalinstrument som anges i artikel 26.1 a i tillsynsförordningen,\ne) en överföring eller utdelning av poster som avses i artikel 26.1 b-e i tillsynsförordningen. Lag (2026:1071).",
 "https://data.riksdagen.se/dokument/sfs-2014-966.html#K1P2"
 ],
-"2014:966+#K2P1": [
-"2 kap. 1 § lag (2014:966) om kapitalbuffertar",
-"lydelse t.o.m. SFS 2026:1071, ändrad därefter genom SFS 2020:1212",
-"Ett institut ska ha ett kärnprimärkapital som motsvarar det kombinerade buffertkravet enligt 2 §.\nFörsta stycket gäller utöver det krav på kärnprimärkapital som följer av\n1. artikel 92.1 a-c i tillsynsförordningen,\n2. ett beslut om särskilt kapitalbaskrav enligt 2 kap. 1 § första stycket 2 lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, och\n3. en underrättelse enligt 2 kap. 1 c § lagen om särskild tillsyn över kreditinstitut och värdepappersbolag som avser andra risker än risken för alltför låg bruttosoliditet.\nKärnprimärkapital som avses i första stycket får inte användas för att uppfylla de riskbaserade komponenterna i kraven på kapitalbas och kvalificerade skulder i\n1. artiklarna 92a och 92b i tillsynsförordningen, och\n2. artiklarna 45c och 45d i Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2019/879. Lag (2020:1212).",
-"https://data.riksdagen.se/dokument/sfs-2014-966.html#K2P1"
-],
 "2014:966.#K10P1": [
 "10 kap. 1 § lag (2014:966) om kapitalbuffertar",
 "lydelse t.o.m. SFS 2026:1071, senast ändrad genom SFS 2021:482",
 "Regeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om\n1. de principer som ska beaktas vid fastställandet och graderingen av systemriskbufferten enligt 4 kap. 1 §,\n2. fastställandet av geografisk tillhörighet hos exponeringar avseende systemriskbufferten samt hur de geografiska systemriskbuffertkraven ska sammanvägas,\n3. hur systemriskbufferten ska beräknas enligt 4 kap. 2 § och vilka exponeringar bufferten får gälla,\n4. bedömningsgrunder för när ett institut ska utses till globalt systemviktigt eller ska flyttas till en högre kategori av globalt systemviktiga institut,\n5. hur övriga systemviktiga institut ska identifieras och hur bedömning av tillhörande kapitalbuffertkrav ska ske enligt 5 kap. 3 och 4 §§,\n6. vilka kreditexponeringar som i enlighet med 6 kap. 1 § ska beaktas vid beräkningen av den kontracykliska kapitalbufferten,\n7. beräkningen av det viktade genomsnittet av de kontracykliska buffertvärdena enligt 6 kap. 1 §,\n8. skyldighet för instituten att ange sina kreditexponeringars geografiska område,\n9. hur högsta förfogandebelopp enligt 8 kap. 1 § ska beräknas och rapporteras,\n10. de krav som en kapitalkonserveringsplan enligt 8 kap. 1 § ska uppfylla, och\n11. underrättelseskyldigheten enligt 8 kap. 5 §.\nLag (2021:482).",
 "https://data.riksdagen.se/dokument/sfs-2014-966.html#K10P1"
-],
-"2014:966.#K4P1": [
-"4 kap. 1 § lag (2014:966) om kapitalbuffertar",
-"lydelse t.o.m. SFS 2026:1071, senast ändrad genom SFS 2026:1071",
-"Finansinspektionen får, i syfte att motverka en systemrisk som kan medföra allvarliga konsekvenser för stabiliteten i det finansiella systemet och den reala ekonomin i Sverige, besluta att institut för alla eller vissa av sina exponeringar på individuell nivå, undergruppsnivå och gruppnivå ska ha en systemriskbuffert.\nSystemriskbufferten får inte användas för att täcka\n1. risker som täcks av ett kapitalbaskrav beräknat enligt artikel 92.3 i tillsynsförordningen, eller\n2. makrotillsyns- eller systemrisker som täcks av\na) ett kapitalbaskrav enligt tillsynsförordningen, eller\nb) en kapitalbuffert enligt 5 eller 6 kap. denna lag.\nLag (2026:1071).",
-"https://data.riksdagen.se/dokument/sfs-2014-966.html#K4P1"
 ],
 "2014:966.#K4P3": [
 "4 kap. 3 § lag (2014:966) om kapitalbuffertar",
@@ -34772,6 +34784,24 @@ window.TILLSYN_AKTER={
 "lydelse t.o.m. SFS 2026:1071, inte ändrad därefter",
 "Om ett institut inte uppfyller kraven i detta kapitel, får Finansinspektionen tillämpa bestämmelserna om ingripande i de lagar som reglerar institutets verksamhet.\nDetsamma gäller om\n1. ett institut inte uppfyller en systemriskbuffert som beslutats av Finansinspektionen i enlighet med 4 kap., och\n2. ett ingripande med stöd av 2 § inte bedöms leda till en tillfredsställande hantering av relevant systemrisk.",
 "https://data.riksdagen.se/dokument/sfs-2014-966.html#K8P6"
+],
+"2014:966@2014:966#K11P1": [
+"11 kap. 1 § lag (2014:966) om kapitalbuffertar",
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"Beslut som Finansinspektionen meddelar enligt denna lag eller med stöd av föreskrifter som meddelats med stöd av lagen får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten. Finansinspektionen får bestämma att ett beslut ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=103"
+],
+"2014:966@2014:966#K2P1": [
+"2 kap. 1 § lag (2014:966) om kapitalbuffertar",
+"ursprunglig lydelse, återgiven i prop. 2020/21:36",
+"Institut ska, utöver det krav på kärnprimärkapital som följer av artikel 92 i tillsynsförordningen och av ett beslut om särskilt kapitalbaskrav enligt 2 kap. 1 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, ha ett kärnprimärkapital som motsvarar det kombinerade buffertkravet beräknat enligt 2 §.",
+"https://data.riksdagen.se/dokument/H80336.pdf#page=494"
+],
+"2014:966@2020:1212#K4P1": [
+"4 kap. 1 § lag (2014:966) om kapitalbuffertar",
+"lydelse enligt SFS 2020:1212, återgiven i prop. 2025/26:253",
+"Finansinspektionen får, i syfte att motverka en systemrisk som kan medföra allvarliga konsekvenser för stabiliteten i det finansiella systemet och den reala ekonomin i Sverige, besluta att institut för alla eller vissa av sina exponeringar på individuell nivå, undergruppsnivå och gruppnivå ska ha en systemriskbuffert.\nSystemriskbufferten får inte användas för att täcka makrotillsyns- eller systemrisker som täcks av\n1. ett kapitalbaskrav enligt tillsynsförordningen, eller\n2. en kapitalbuffert enligt 5 eller 6 kap. denna lag.",
+"https://data.riksdagen.se/dokument/HD03253.pdf#page=75"
 ],
 "2014:993#": [
 "Förordning (2014:993) om särskild tillsyn och kapitalbuffertar",
@@ -34863,12 +34893,6 @@ window.TILLSYN_AKTER={
 "Om en EES-filial i Sverige inte omfattas av ett resolutionsförfarande i tredjeland eller om Riksgäldskontoret inte har erkänt resolutionsförfarandet enligt 26 kap. 2-4 §§, får Riksgäldskontoret vidta åtgärder enligt 1 a kap. 59 § och 8 kap. 1 a § första stycket lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag eller 25 kap. 1 och 6 §§ och 15 § första stycket första meningen samt tredje och fjärde styckena lagen (2007:528) om värdepappersmarknaden mot filialen, dock inte besluta om sanktionsavgift, om det är nödvändigt med hänsyn till det allmänna intresset enligt 5 § andra stycket och\n1. filialen inte uppfyller eller sannolikt inte kommer att uppfylla villkoren för filialtillståndet och det inte finns alternativa åtgärder som inom rimlig tid skulle återställa filialens efterlevnad av villkoren eller förhindra att den fallerar,\n2. tredjelandsinstitutet saknar vilja eller förmåga, eller sannolikt kommer att sakna förmåga, att på förfallodagen fullgöra sina förpliktelser mot borgenärer inom EES, och det är utrett att resolutions- eller annat insolvensförfarande mot tredjelandsinstitutet inte har inletts eller kommer att inledas inom rimlig tid i det land där det har sitt huvudkontor, eller\n3. relevant myndighet i det land där tredjelandsinstitutet har sitt huvudkontor har inlett ett resolutionsförfarande mot tredjelandsinstitutet eller underrättat Riksgäldskontoret att den avser att inleda ett sådant förfarande.\nRiksgäldskontoret ska underrätta den relevanta myndigheten i det land där tredjelandsinstitutet har sitt huvudkontor om åtgärder som vidtagits med stöd av denna paragraf.\nLag (2026:1073).",
 "https://data.riksdagen.se/dokument/sfs-2015-1016.html#K8P12"
 ],
-"2015:1016+#K12P4": [
-"12 kap. 4 § lag (2015:1016) om resolution",
-"lydelse t.o.m. SFS 2026:1073, ändrad därefter genom SFS 2026:1073",
-"När resolutionsåtgärder vidtas ska aktiebolagslagen (2005:551), lagen (2006:451) om offentliga uppköpserbjudanden på aktiemarknaden och lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag inte tillämpas i de delar som motsvarar\n- artikel 5.1 i Europaparlamentets och rådets direktiv 2004/25/EG av den 21 april 2004 om uppköpserbjudanden, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU,\n- avdelning II, kapitel -I, II och IV i Europaparlamentets och rådets direktiv (EU) 2017/1132 av den 14 juni 2017 om vissa aspekter av bolagsrätt, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2019/2121,\n- Europaparlamentets och rådets direktiv 2007/36/EG av den 11 juli 2007 om utnyttjande av vissa av aktieägares rättigheter i börsnoterade företag, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU,\n- Europaparlamentets och rådets direktiv 2011/35/EU av den 5 april 2011 om fusioner av aktiebolag, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU,\n- artiklarna 10, 19.1, 29.1-29.3, 31.2 första stycket, 33-36 och 40-42 i Europaparlamentets och rådets direktiv 2012/30/EU av den 25 oktober 2012 om samordning av de skyddsåtgärder som krävs i medlemsstaterna av de i artikel 54 andra stycket i fördraget om Europeiska unionens funktionssätt avsedda bolagen i bolagsmännens och tredje mans intressen när det gäller att bilda ett aktiebolag samt att bevara och ändra dettas kapital, i syfte att göra skyddsåtgärderna likvärdiga, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU, och\n- artiklarna 27h-27l i kapitaltäckningsdirektivet om fusioner och delningar. Lag (2026:1073).",
-"https://data.riksdagen.se/dokument/sfs-2015-1016.html#K12P4"
-],
 "2015:1016+#K1P3": [
 "1 kap. 3 § lag (2015:1016) om resolution",
 "lydelse t.o.m. SFS 2026:1073, ändrad därefter genom SFS 2021:467",
@@ -34881,18 +34905,6 @@ window.TILLSYN_AKTER={
 "I denna lag avses med\nanmält avvecklingssystem: ett anmält avvecklingssystem enligt 2 § lagen (1999:1309) om system för avveckling av förpliktelser på finansmarknaden,\navvecklingsenhet: ett företag som inte är en resolutionsenhet och som\na) enligt en resolutions- eller koncernresolutionsplan ska avvecklas genom konkurs eller likvidation, eller\nb) enligt en koncernresolutionsplan inte ska omfattas av nedskrivning eller konvertering enligt 6 eller 21 kap.,\nbankdag: en dag som inte är en lördag, en söndag, midsommarafton, julafton eller nyårsafton eller en allmän helgdag,\nbehörig myndighet: i Sverige Finansinspektionen och i fråga om övriga länder inom EES en behörig myndighet enligt definitionen i artikel 4.1.40 i tillsynsförordningen, inbegripet Europeiska centralbanken när det gäller de särskilda uppgifter som den tilldelas genom rådets förordning (EU) nr 1024/2013 av den 15 oktober 2013 om tilldelning av särskilda uppgifter till Europeiska centralbanken i fråga om politiken för tillsyn över kreditinstitut, i den ursprungliga lydelsen,\nberörd myndighet: i Sverige Finansinspektionen och i fråga om övriga länder inom EES, den myndighet som länderna identifierat enligt artikel 61.2 i krishanteringsdirektivet,\nbetydande filial: en filial som är betydande enligt artikel 51.1 i kapitaltäckningsdirektivet,\nblandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.21 i tillsynsförordningen,\nblandat finansiellt moderholdingföretag inom EES: ett inom EES etablerat blandat finansiellt holdingföretag som inte självt är ett dotterföretag till ett\na) institut eller ett EES-institut som auktoriserats i något land inom EES, eller\nb) annat blandat finansiellt holdingföretag eller ett finansiellt holdingföretag som är etablerat i något land inom EES,\ncentral motpart: en central motpart enligt artikel 2.1 i Europaparlamentets och rådets förordning (EU) nr 648/2012 av den 4 juli 2012 om OTC-derivat, centrala motparter och transaktionsregister som har auktoriserats enligt artikel 14 eller godkänts enligt artikel 25 i samma förordning,\ndet kombinerade buffertkravet: det kombinerade buffertkravet enligt 2 kap. 2 § lagen (2014:966) om kapitalbuffertar,\ndotterföretag: ett dotterföretag enligt artikel 4.1.16 i tillsynsförordningen,\nEES: Europeiska ekonomiska samarbetsområdet,\nEES-filial: en filial till ett tredjelandsinstitut som är etablerad i ett land inom EES,\nEES-institut: ett institut enligt artikel 4.1.3 i tillsynsförordningen som är hemmahörande i ett annat land inom EES än Sverige,\neuropeiskt systemviktig resolutionsenhet: en resolutionsenhet som inte omfattas av artikel 92a i tillsynsförordningen och som har tillgångar som överstiger 100 miljarder euro eller ingår i en resolutionsgrupp som har tillgångar som överstiger 100 miljarder euro,\nfilial: en filial enligt artikel 4.1.17 i tillsynsförordningen,\nfinansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i tillsynsförordningen,\nfinansiellt institut: ett företag enligt artikel 4.1.26 i tillsynsförordningen,\nfinansieringsplan: en plan enligt artikel 107 i krishanteringsdirektivet,\nfinansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett\na) institut eller ett EES-institut som auktoriserats i något land inom EES, eller\nb) annat finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES,\nfinansieringsarrangemang: ett arrangemang för finansiering av kostnader för resolution som upprättats av ett land inom EES enligt artikel 100 i krishanteringsdirektivet,\nförordningen om resolutionsavgifter: kommissionens delegerade förordning (EU) 2015/63 av den 21 oktober 2014 om komplette- ring av Europaparlamentets och rådets direktiv 2014/59/EU avseende förhandsbidrag till finansieringsarrangemang för resolution,\ngaranterad insättning: en insättning som omfattas av insättningsgarantin enligt 4 och 4 c §§ lagen (1995:1571) om insättningsgaranti,\nglobalt systemviktigt institut: ett globalt systemviktigt institut enligt artikel 4.1.133 i tillsynsförordningen,\nglobalt systemviktigt institut hemmahörande utanför EES: ett globalt systemviktigt institut hemmahörande utanför EES enligt artikel 4.1.134 i tillsynsförordningen,\nglobalt systemviktig resolutionsenhet: en resolutionsenhet som är ett globalt systemviktigt institut eller del av ett sådant,\ngruppbaserad: som är gjord på grundval av den konsoliderade situationen enligt artikel 4.1.47 i tillsynsförordningen eller artikel 4.1.11 i värdepappersbolagsförordningen,\ngränsöverskridande koncern: en koncern med moder- och dotterföretag i flera länder inom EES,\nholdingföretag med blandad verksamhet: ett holdingföretag enligt artikel 4.1.22 i tillsynsförordningen,\ninstitut: kreditinstitut och värdepappersbolag,\nkapitalbas:\n1. för kreditinstitut, detsamma som avses i artikel 72 i tillsynsförordningen, och\n2. för värdepappersbolag, detsamma som avses i artikel 9 i värdepappersbolagsförordningen,\nkapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om tillsyn av kreditinstitut, om ändring av direktiv 2002/87/EG och om upphävande av direktiven 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2024/1619,\nkoncern: ett moderföretag och dess dotterföretag,\nkoncernresolutionsordning: en plan enligt artikel 91.6 i krishanteringsdirektivet,\nkreditinstitut: ett kreditinstitut enligt lagen (2004:297) om bank- och finansieringsrörelse och ett sådant värdepappersbolag som avses i 1 kap. 2 § första stycket 7 c-g lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag,\nkrisavvärjande åtgärd:\na) en åtgärd för att undanröja väsentliga brister eller väsentliga hinder för återhämtning enligt 6 a kap. 6 och 7 §§ lagen om bank- och finansieringsrörelse och 8 a kap. 7 och 8 §§ lagen (2007:528) om värdepappersmarknaden,\nb) en åtgärd för att undanröja eller minska väsentliga hinder för rekonstruktion eller avveckling enligt 3 kap. 3-5 och 12-24 §§,\nc) en åtgärd som enligt beslut av Finansinspektionen är en krisavvärjande åtgärd enligt 15 kap. 2 c § lagen om bank- och finansieringsrörelse eller 25 kap. 2 c § lagen om värdepappersmarknaden,\nd) ett beslut av Finansinspektionen om att tillsätta en tillfällig förvaltare enligt 15 a kap. lagen om bank- och finansieringsrörelse eller 25 a kap. lagen om värdepappersmarknaden, eller\ne) nedskrivning eller konvertering av relevanta kapitalinstrument enligt 6 kap.,\nkrishanteringsdirektivet: Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2024/1174,\nkritisk verksamhet: en tjänst eller en transaktion som, om den upphörde, sannolikt skulle leda till en allvarlig störning i det finansiella systemet,\nkvalificerad insättning: en insättning enligt lagen om insättningsgaranti som inte är undantagen enligt 4 b eller 5 § den lagen,\nkärnprimärkapital: kapital som avses i artikel 50 i tillsynsförordningen,\nkärnprimärkapitalinstrument: kapitalinstrument som uppfyller villkoren i artikel 28.1-28.4, 29.1-29.5 eller 31.1 i tillsynsförordningen,\nmoderföretag: ett moderföretag enligt artikel 4.1.15 a i tillsynsförordningen,\nmoderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moderholdingföretag inom EES eller ett blandat finansiellt moderholdingföretag inom EES,\nmoderföretag i tredjeland: ett moderinstitut, ett finansiellt moderholdingföretag eller ett blandat finansiellt moderholdingföretag som är hemmahörande i ett land utanför EES,\nmoderinstitut inom EES: ett institut eller ett EES-institut som är ett moderföretag och som inte självt är ett dotterföretag till ett\na) annat institut eller ett EES-institut, eller\nb) finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES,\nnationellt systemviktig resolutionsenhet: en resolutionsenhet som inte är en globalt systemviktig resolutionsenhet eller en europeiskt systemviktig resolutionsenhet men som Riksgäldskontoret bedömer vara en sannolik systemrisk i händelse av fallissemang,\nrelevanta kapitalinstrument: övriga primärkapitalinstrument och supplementärkapitalinstrument,\nresolutionsenhet: en juridisk person inom EES som enligt en resolutions- eller koncernresolutionsplan ska vara föremål för resolutionsåtgärder,\nresolutionsförfarande i tredjeland: en åtgärd som enligt rätten i ett land utanför EES syftar till att hantera en kris i ett tredjelandsinstitut eller i ett moderföretag i tredjeland, om åtgärden är jämförbar med sådana resolutions- åtgärder som får vidtas enligt denna lag i fråga om ändamål och förväntat resultat,\nresolutionsgrupp: en resolutionsenhet och dess dotterföretag som inte är\na) en resolutionsenhet,\nb) ett dotterföretag till en annan resolutionsenhet, eller\nc) ett dotterföretag i ett tredjeland som enligt resolutions- eller koncernresolutionsplanen inte ingår i resolutionsgruppen och dess dotterföretag,\nresolutionskollegium: ett resolutionskollegium enligt artikel 88 i krishanteringsdirektivet,\nresolutionsåtgärd: någon av de åtgärder som anges i 12 kap. 1 §,\nsamordnande berörd myndighet: den berörda myndigheten i samma land inom EES som den samordnande tillsynsmyndigheten,\nsamordnande resolutionsmyndighet: resolutionsmyndigheten i samma land inom EES som den samordnande tillsynsmyndigheten,\nsamordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn av moderinstitut inom EES och av institut som kontrolleras av finansiella moderholdingföretag inom EES eller blandade finansiella moderholdingföretag inom EES,\nstörre dotterföretag: ett större dotterföretag enligt artikel 4.1.135 i tillsynsförordningen,\nsupplementärkapitalinstrument: kapitalinstrument och efterställda lån som uppfyller villkoren i artikel 63 i tillsynsförordningen,\ntillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och om ändring av förordning (EU) nr 648/2012,\ntillsynskollegium: ett tillsynskollegium enligt artikel 116 i kapitaltäckningsdirektivet eller artikel 48 i värdepappersbolagsdirektivet,\ntredjelandsinstitut: ett företag som har sitt huvudkontor i ett land utanför EES och som skulle vara ett institut om det var hemmahörande inom EES,\nvärdepappersbolag: ett svenskt aktiebolag som har tillstånd att driva värdepappersrörelse enligt lagen om värdepappersmarknaden, om det har tillstånd för någon av de tjänster som anges i 2 kap. 1 § 3 eller 6 den lagen, utom sådana värdepappersbolag som avses i 1 kap. 2 § första stycket 7 c-g lagen om särskild tillsyn över kreditinstitut och värdepappersbolag,\nvärdepappersbolagsdirektivet: Europaparlamentets och rådets direktiv (EU) 2019/2034 av den 27 november 2019 om tillsyn av värdepappersföretag och om ändring av direktiven 2002/87/EG, 2009/65/EG, 2011/61/EU, 2013/36/EU, 2014/59/EU och 2014/65/EU, i den ursprungliga lydelsen,\nvärdepappersbolagsförordningen: Europaparlamentets och rådets förordning (EU) 2019/2033 av den 27 november 2019 om tillsynskrav för värdepappersföretag och om ändring av förordningarna (EU) nr 1093/2010, (EU) nr 575/2013, (EU) nr 600/2014 och (EU) nr 806/2014, och\növriga primärkapitalinstrument: kapitalinstrument som uppfyller villkoren i artikel 52.1 i tillsynsförordningen.\nLag (2026:1073).",
 "https://data.riksdagen.se/dokument/sfs-2015-1016.html#K2P1"
 ],
-"2015:1016.#K28P5": [
-"28 kap. 5 § lag (2015:1016) om resolution",
-"lydelse t.o.m. SFS 2026:1073, senast ändrad genom SFS 2020:1214",
-"Riksgäldskontoret och Finansinspektionen ska, i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen, samarbeta och utbyta information med\n- varandra,\n- motsvarande myndigheter inom EES, och\n- Europeiska bankmyndigheten.\nRiksgäldskontoret ska lämna regeringen de uppgifter som behövs för regeringens verksamhet enligt denna lag. Lag (2020:1214).",
-"https://data.riksdagen.se/dokument/sfs-2015-1016.html#K28P5"
-],
-"2015:1016.#K30P1": [
-"30 kap. 1 § lag (2015:1016) om resolution",
-"lydelse t.o.m. SFS 2026:1073, senast ändrad genom SFS 2018:857",
-"Riksgäldskontorets och Finansinspektionens beslut enligt denna lag får överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nRiksgäldskontorets beslut om resolution enligt 8 kap. 5-9 och 11 §§ och om resolutionsåtgärder som anges i 12 kap. 1 § första stycket gäller omedelbart.\nRiksgäldskontoret och Finansinspektionen får bestämma att beslut om krisavvärjande åtgärder enligt denna lag, eller förelägganden, förbud eller beslut om återkallelse som har meddelats med stöd av lagen, ska gälla omedelbart.\nEtt beslut om föreläggande enligt denna lag får förenas med vite.\nRegeringens beslut enligt denna lag får inte överklagas.\nLag (2018:857).",
-"https://data.riksdagen.se/dokument/sfs-2015-1016.html#K30P1"
-],
 "2015:1016.#K8P12": [
 "8 kap. 12 § lag (2015:1016) om resolution",
 "lydelse t.o.m. SFS 2026:1073, senast ändrad genom SFS 2017:706",
@@ -34904,6 +34916,24 @@ window.TILLSYN_AKTER={
 "lydelse t.o.m. SFS 2026:1073, inte ändrad därefter",
 "Finansinspektionen får ge ett broinstitut tillstånd att bedriva bank-, finansierings- eller värdepappersrörelse utan att broinstitutet uppfyller de krav som gäller för att få bedriva sådan verksamhet. Finansinspektionen ska handlägga ett sådant ärende skyndsamt.\nEtt tillstånd enligt första stycket gäller under den tid som bestäms av Finansinspektionen.",
 "https://data.riksdagen.se/dokument/sfs-2015-1016.html#K18P13"
+],
+"2015:1016@2015:1016#K28P5": [
+"28 kap. 5 § lag (2015:1016) om resolution",
+"ursprunglig lydelse, återgiven i prop. 2020/21:36",
+"Riksgäldskontoret och Finansinspektionen ska samarbeta och utbyta information med varandra, med motsvarande myndigheter inom EES och med Europeiska bankmyndigheten i den utsträckning som följer av krishanteringsdirektivet. Riksgäldskontoret ska också lämna regeringen de uppgifter som behövs för regeringens verksamhet enligt denna lag.",
+"https://data.riksdagen.se/dokument/H80336.pdf#page=65"
+],
+"2015:1016@2015:1016#K30P1": [
+"30 kap. 1 § lag (2015:1016) om resolution",
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"Riksgäldskontorets och Finansinspektionens beslut enligt denna lag får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nRiksgäldskontorets beslut om resolution enligt 8 kap. 5–9 och 11 §§ och om resolutionsåtgärder som anges i 12 kap. 1 § första stycket gäller omedelbart.\nRiksgäldskontoret och Finansinspektionen får bestämma att beslut om krisavvärjande åtgärder enligt denna lag, eller förelägganden, förbud eller beslut om återkallelse som meddelats med stöd av lagen, ska gälla omedelbart.\nFörelägganden enligt denna lag får förenas med vite.\nRegeringens beslut enligt denna lag får inte överklagas.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=105"
+],
+"2015:1016@2022:1656#K12P4": [
+"12 kap. 4 § lag (2015:1016) om resolution",
+"lydelse enligt SFS 2022:1656, återgiven i prop. 2025/26:253",
+"När resolutionsåtgärder vidtas ska aktiebolagslagen (2005:551) och lagen (2006:451) om offentliga uppköpserbjudanden inte tillämpas i de delar som motsvarar\n– artikel 5.1 i Europaparlamentets och rådets direktiv 2004/25/EG av den 21 april 2004 om uppköpserbjudanden, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU,\n– avdelning II, kapitel -I, II och IV i Europaparlamentets och rådets direktiv (EU) 2017/1132 av den 14 juni 2017 om vissa aspekter av bolagsrätt, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2019/2121,\n– Europaparlamentets och rådets direktiv 2007/36/EG av den 11 juli 2007 om utnyttjande av vissa av aktieägares rättigheter i börsnoterade företag, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU,\n– Europaparlamentets och rådets direktiv 2011/35/EU av den 5 april 2011 om fusioner av aktiebolag, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU, och\n– artiklarna 10, 19.1, 29.1–29.3, 31.2 första stycket, 33–36 och 40–42 i Europaparlamentets och rådets direktiv 2012/30/EU av den 25 oktober 2012 om samordning av de skyddsåtgärder som krävs i medlemsstaterna av de i artikel 54 andra stycket i fördraget om Europeiska unionens funktionssätt avsedda bolagen i bolagsmännens och tredje mans intressen när det gäller att bilda ett aktiebolag samt att bevara och ändra dettas kapital, i syfte att göra skyddsåtgärderna likvärdiga, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU.",
+"https://data.riksdagen.se/dokument/HD03253.pdf#page=114"
 ],
 "2015:812#": [
 "Lag (2015:812) om rapportering av betalningar till myndigheter",
@@ -34923,11 +34953,11 @@ window.TILLSYN_AKTER={
 "1 § Denna lag gäller näringsidkares verksamhet med kreditgivning, kreditförmedling och rådgivning i fråga om bostadskrediter, överbryggningskrediter och andra konsumentkrediter till konsumenter.\nBestämmelser om konsumentkrediter finns också i lagen (2026:226) om begränsning av bostadskrediter och konsumentkreditlagen (2026:1011). Lag (2026:1022).\n\nKapitel\n1 kap. Inledande bestämmelser\n2 kap. Förutsättningar för kreditgivare att driva verksamhet med bostadskrediter\n3 kap. Förutsättningar för kreditförmedlare att driva verksamhet med bostadskrediter\n3 a kap. Förutsättningar för kreditgivare och kreditförmedlare att driva verksamhet med andra konsumentkrediter än bostadskrediter\n4 kap. Bestämmelser om verksamhet med konsumentkrediter\n5 kap. Tillsyn\n6 kap. Ingripanden\n7 kap. Bemyndiganden\n8 kap. Överklagande",
 "https://data.riksdagen.se/dokument/sfs-2016-1024.html#K1P1"
 ],
-"2016:1024+#K8P1": [
+"2016:1024@2016:1024#K8P1": [
 "8 kap. 1 § lag (2016:1024) om verksamhet med bostadskrediter och vissa andra konsumentkrediter",
-"lydelse t.o.m. SFS 2026:1973, ändrad därefter genom SFS 2026:1022",
-"Finansinspektionens beslut enligt denna lag får överklagas till allmän förvaltningsdomstol. Finansinspektionens beslut enligt 6 kap. 16 § andra stycket och beslut om sanktionsföreläggande får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.\nLag (2026:1022).",
-"https://data.riksdagen.se/dokument/sfs-2016-1024.html#K8P1"
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"Finansinspektionens beslut enligt denna lag får överklagas till allmän förvaltningsdomstol.\nFinansinspektionens beslut enligt 6 kap. 16 § andra stycket får dock inte överklagas. Detsamma gäller beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=106"
 ],
 "2016:1306#": [
 "Lag (2016:1306) med kompletterande bestämmelser till EU:s marknadsmissbruksförordning",
@@ -34935,23 +34965,17 @@ window.TILLSYN_AKTER={
 "1 § Denna lag kompletterar Europaparlamentets och rådets förordning (EU) nr 596/2014 av den 16 april 2014 om marknadsmissbruk (marknadsmissbruksförordning) och om upphävande av Europaparlamentets och rådets direktiv 2003/6/EG och kommissionens direktiv 2003/124/EG, 2003/125/EG och 2004/72/EG (marknadsmissbruksförordningen).\nTermer och uttryck i denna lag har samma betydelse som i marknadsmissbruksförordningen.\n\nKapitel\n1 kap. Inledande bestämmelser\n2 kap. Vissa skyldigheter som följer av marknadsmissbruksförordningen\n3 kap. Utredningsbefogenheter och tvångsmedel\n4 kap. Undersökningar efter beslut av domstol\n5 kap. Ingripanden\n6 kap. Handläggning i domstol m.m.",
 "https://data.riksdagen.se/dokument/sfs-2016-1306.html#K1P1"
 ],
-"2016:1306.#K6P1": [
+"2016:1306@2016:1306#K6P1": [
 "6 kap. 1 § lag (2016:1306) med kompletterande bestämmelser till EU:s marknadsmissbruksförordning",
-"lydelse t.o.m. SFS 2026:1074, senast ändrad genom SFS 2018:862",
-"Beslut om sanktionsföreläggande enligt 5 kap. 19 § får inte överklagas. Andra beslut av Finansinspektionen enligt denna lag får, om inte annat anges, överklagas till allmän förvaltningsdomstol.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om föreläggande eller förbud enligt denna lag ska gälla omedelbart. Lag (2018:862).",
-"https://data.riksdagen.se/dokument/sfs-2016-1306.html#K6P1"
+"ursprunglig lydelse, återgiven i prop. 2017/18:235",
+"Beslut om sanktionsföreläggande enligt 5 kap. 19 § får inte överklagas. Andra beslut som Finansinspektionen meddelar enligt denna lag och marknadsmissbruksförordningen får, om inte annat anges, överklagas till allmän förvaltningsdomstol. Detta gäller dock inte ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om föreläggande eller förbud enligt denna lag ska gälla omedelbart.",
+"https://data.riksdagen.se/dokument/H503235.pdf#page=110"
 ],
 "2017:630#": [
 "Lag (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism",
 "lydelse t.o.m. SFS 2026:1075",
 "1 § Denna lag syftar till att förhindra att finansiell verksamhet och annan näringsverksamhet utnyttjas för penningtvätt eller finansiering av terrorism.\n\nKapitel\n1 kap. Tillämpningsområde och definitioner\n2 kap. Riskbedömning och rutiner\n3 kap. Kundkännedom\n4 kap. Övervakning och rapportering\n4 a kap. Samverkan mot penningtvätt och finansiering av terrorism\n5 kap. Behandling av personuppgifter\n6 kap. Intern kontroll och anmälningar om misstänkta överträdelser\n6 a kap. Skadestånd\n7 kap. Tillsyn och ingripanden\n7 a kap. Särskilda bestämmelser om tillsyn över och ingripanden mot advokater och advokatbolag\n8 kap. Bemyndiganden",
 "https://data.riksdagen.se/dokument/sfs-2017-630.html#K1P1"
-],
-"2017:630+#K7P1": [
-"7 kap. 1 § lag (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism",
-"lydelse t.o.m. SFS 2026:1075, ändrad därefter genom SFS 2021:903",
-"Detta kapitel tillämpas i fråga om tillsyn över och ingripanden mot verksamhet som avses i 1 kap. 2 § första stycket 16, 19, 20 och 22-24. Regeringen kan med stöd av 8 kap. 7 § regeringsformen meddela föreskrifter om vilka myndigheter som utövar tillsyn enligt detta kapitel.\nBestämmelser om tillsyn över och ingripanden mot verksamhet som avses i 1 kap. 2 § första stycket 21 finns i 8 kap. rättegångsbalken och i 7 a kap. denna lag.\nBestämmelser om tillsyn över och ingripanden mot annan verksamhet som avses i 1 kap. 2 § första stycket finns i de lagar som reglerar dessa verksamhetsutövare. Lag (2021:903).",
-"https://data.riksdagen.se/dokument/sfs-2017-630.html#K7P1"
 ],
 "2017:630.#K4P6": [
 "4 kap. 6 § lag (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism",
@@ -35006,6 +35030,12 @@ window.TILLSYN_AKTER={
 "lydelse t.o.m. SFS 2026:1075, inte ändrad därefter",
 "Besked om att personuppgifter behandlas enligt 4 kap. 2, 3 eller 6 § och om att sådana uppgifter lagras enligt 3 eller 4 § får inte lämnas ut till den registrerade.",
 "https://data.riksdagen.se/dokument/sfs-2017-630.html#K5P7"
+],
+"2017:630@2019:774#K7P1": [
+"7 kap. 1 § lag (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism",
+"lydelse enligt SFS 2019:774, återgiven i prop. 2020/21:206",
+"Detta kapitel tillämpas i fråga om tillsyn över och ingripanden mot verksamhet som avses i 1 kap. 2 § första stycket 15, 18, 19 och 21–23. Regeringen kan med stöd av 8 kap. 7 § regeringsformen meddela föreskrifter om vilka myndigheter som utövar tillsyn enligt detta kapitel.\nBestämmelser om tillsyn över och ingripanden mot verksamhet som avses i 1 kap. 2 § första stycket 20 finns i 8 kap. rättegångsbalken och i 7 a kap. denna lag.\nBestämmelser om tillsyn över och ingripanden mot annan verksamhet som avses i 1 kap. 2 § första stycket finns i de lagar som reglerar dessa verksamhetsutövare.",
+"https://data.riksdagen.se/dokument/H803206.pdf#page=29"
 ],
 "2017:900#": [
 "Förvaltningslag (2017:900)",
@@ -37743,11 +37773,11 @@ window.TILLSYN_AKTER={
 "En svensk värdepapperscentral och ett kontoförande institut är skyldiga att lämna ut uppgifter om enskildas förhållanden till företaget om det\n1. under en utredning enligt bestämmelserna om förundersökning i brottmål begärs av undersökningsledaren,\n2. under en utredning om självständigt förverkande begärs av åklagaren,\n3. i ett ärende om rättslig hjälp i brottmål begärs av åklagaren på framställning av en annan stat eller en mellanfolklig domstol, eller\n4. i ett ärende om erkännande och verkställighet av en europeisk utredningsorder begärs av åklagaren.\nUppgifterna ska lämnas ut utan dröjsmål och i elektronisk form.\nBestämmelser om skyldighet för värdepapperscentraler och kontoförande institut att lämna uppgifter till överförmyndaren finns i 16 kap. 10 a § föräldrabalken.\nRegeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om hur uppgifter enligt första stycket ska lämnas. Lag (2024:834).",
 "https://data.riksdagen.se/dokument/sfs-1998-1479.html#K8P2b"
 ],
-"not 2004:46+#K2P10": [
+"not 2004:46@2017:1143#K2P10": [
 "2 kap. 10 § lag (2004:46) om värdepappersfonder",
-"lydelse t.o.m. SFS 2026:1930, ändrad därefter genom SFS 2021:491 · betecknades 11 § före ändringen",
-"Ett fondbolags egna medel får, trots det som anges i 8 och 9 §§, inte understiga det belopp som framgår av artikel 13 i Europaparlamentets och rådets förordning (EU) 2019/2033 av den 27 november 2019 om tillsynskrav för värdepappersföretag och om ändring av förordningarna (EU) nr 1093/2010, (EU) nr 575/2013, (EU) nr 600/2014 och (EU) nr 806/2014. Vid tillämpningen av den artikeln ska det som anges där om värde- pappersföretag gälla för fondbolag. Lag (2021:491).",
-"https://data.riksdagen.se/dokument/sfs-2004-46.html#K2P10"
+"lydelse enligt SFS 2017:1143, återgiven i prop. 2020/21:173 · betecknades 11 § före ändringen",
+"Ett fondbolags egna medel får, trots vad som anges i 8 och 9 §§, inte understiga ett belopp som motsvarar 25 procent av bolagets fasta omkostnader för det föregående året eller, om bolagets verksamhet pågått i mindre än ett år, 25 procent av de fasta omkostnader som angetts i bolagets verksamhetsplan.\nOm omfattningen av fondbolagets verksamhet ändrats väsentligt sedan det föregående året eller om Finansinspektionen finner att verksamhetsplanen behöver korrigeras, får inspektionen besluta om ändring av kapitalkravet enligt första stycket.",
+"https://data.riksdagen.se/dokument/H803173.pdf#page=78"
 ],
 "not 2014:484#": [
 "Lag (2014:484) om en databas för övervakning av och tillsyn över finansmarknaderna",

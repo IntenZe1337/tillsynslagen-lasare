@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-24. Äldre lydelser av paragrafer i andra lagar visas i förhandsvisningen av hänvisningar i förarbetena när en proposition återger dem. Rutan anger propositionen och länkar till sidan.
+
 - 2026-12-24. Två paragrafer som förarbetena anger med fel nummer visar rätt bestämmelse med en upplysning. Det gäller 32 § i kommentaren till 1 a kap. 33 § (30 §) och 2 kap. 2 § i prop. 2013/14:228 avsnitt 11.3.1 (2 kap. 1 §).
 
 - 2026-12-24. Omkring 1 100 hänvisningar till som saknade förhandsvisning har fått det. Det gäller stycken och punkter ("andra stycket", "punkt 3"), sidor i äldre propositioner, avsnitt i samma proposition, skäl och bilagor i EU-akter, SOU 2013:65, FFFS och Lagrådets egna lagförslag. Propositionernas sidor och avsnitt visas ordagrant ur riksdagens original. Även övergångsbestämmelserna har fått förhandsvisningar. En felskriven hänvisning i prop. 2020/21:36 (prop. 2018/19:140) leder till rätt proposition med en upplysning om skrivfelet.

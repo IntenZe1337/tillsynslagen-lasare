@@ -66,5 +66,32 @@ class Hanvisningar(unittest.TestCase):
     def test_hanvisning_i_parentes_foljer_lagen_som_namns(self):
         rows = [x for name, xs in self.data["legacy_comments"].items() if name == "K1aP26" for x in xs]
         ids = {i for x in rows for link in self.acts["rader"].get(f"{len(x['text'])}-{fingerprint(x['text'])}", []) for i in link[3]}
-        self.assertIn("2004:297#K10P19", ids)
+        self.assertIn("2004:297@2022:1649#K10P19", ids)
         self.assertFalse([i for i in ids if i.startswith(("2014:968#K10", "2014:968#K12"))])
+
+    def links(self, part):
+        """Länkarna i de texter som innehåller part."""
+        return {
+            link[2]: link[3]
+            for key, links in self.acts["rader"].items()
+            if part in self.texts[key]
+            for link in links
+        }
+
+    def test_skalen_visar_lydelsen_fore_andringen(self):
+        # Prop. 2020/21:173 beskriver 4 kap. före SFS 2021:481, som gäller från 2021-06-26.
+        links = self.links("Hänvisningen omfattar dock inte 4 kap. 1 §")
+        self.assertEqual(links["4 kap. 1 §"], ["2014:968#K4P1@2021-06-25"])
+
+    def test_forslag_ar_markta(self):
+        proposals = {k: v for k, v in self.acts["utdrag"].items() if k.startswith("remiss ")}
+        self.assertTrue(proposals)
+        for ident, (label, state, _, url) in proposals.items():
+            self.assertIn("enligt lagrådsremissen", label, ident)
+            self.assertIn("inte gällande rätt", state, ident)
+            self.assertRegex(url, r"#page=\d+$")
+
+    def test_avvikelser_i_kallan_anges(self):
+        for ident, (_, state, _, _) in self.acts["utdrag"].items():
+            if ident.startswith("not "):
+                self.assertRegex(state, " · (propositionen skriver|betecknades)", ident)

@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-24. Drygt 400 hänvisningar i förarbetena som saknade förhandsvisning har fått det, framför allt paragrafer utan lagnamn i propositionernas skäl och i Lagrådets yttranden. Hänvisningar till tillsynslagen och andra lagar visar lydelsen vid förarbetets tid när den finns hos utgivaren. Annars anges vilken lydelse som visas. Lagrådets hänvisningar till det remitterade förslaget visar lagrådsremissens text, märkt som förslag. Även hänvisningar till hela kapitel och till regeringsformen har fått förhandsvisning.
+
 - 2026-12-24. Hänvisningar till hela lagar, kapitel, EU-akter och kommande lydelser i lagtexten har fått förhandsvisning. Detsamma gäller paragrafer, lagar och EU-akter som nämns i författningskommentarer och övriga förarbeten. Rutan visar ordagrann text och anger lydelse. Upphävda paragrafer i LBF visas i sin sista lydelse enligt SFS.
 
 - 2026-12-23. Arbetsflödet Källkontroll jämför varje morgon med Regeringskansliets SFS-register och larmar vid nya eller ändrade poster.

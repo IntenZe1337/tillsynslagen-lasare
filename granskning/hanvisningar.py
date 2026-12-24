@@ -6,13 +6,22 @@ Hänvisningar till paragrafer och artiklar finns redan i law-citations-data.js o
 företräde. Här tillkommer det som saknas där. Hänvisningarna läses ut och texten hämtas
 med portalens verktyg, ordagrant från riksdagen och EU:s publikationsbyrå. Ett mål som
 inte finns i källan länkas inte utan skrivs ut. Resultatet är akter.js.
+
+I förarbetena leder hänvisningarna till den lydelse som gällde vid ändringen: den nya i
+författningskommentaren och lydelsen dagen före i propositionens skäl. Mål som bara framgår
+av sammanhanget står i hanvisade.py. utdrag.json innehåller paragrafer ur lagrådsremissernas
+lagförslag och FFFS, ordagrant ur de PDF-filer som anges i varje rad.
 """
 
 import argparse
+import contextlib
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import re
 import sys
+
+from hanvisade import GIVEN
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://intenze1337.github.io/"
@@ -75,28 +84,84 @@ def lettered(tool, text, low, high, ids, council):
     return not tool.LAW.search(before + " | " + after) and not re.search(r"lag(?:en)?\b(?! och)", before + " " + after)
 
 
-def bracketed(tool, build, text, day):
+def bracketed(tool, build, text, own, council):
     """"… i lagen om bank- och finansieringsrörelse för bankaktiebolag (10 kap. 24 § och 11 kap. 1 §)".
 
-    Paragrafer inom parentes hör till den lag som samma mening nämner före parentesen.
+    Paragrafer inom parentes hör till den lag som nämns närmast före i samma mening. För
+    tillsynslagen räcker det att den är den lag som nämns närmast före i samma stycke.
     """
     for group in re.finditer(r"\(([^()]*§[^()]*)\)", text):
         inner = group[1]
-        before = re.split(r"(?<=[a-zåäö)])\.\s+(?=[A-ZÅÄÖ])|\n", text[: group.start()])[-1]
-        laws = [m for m in tool.LAW.finditer(before) if m["sfs"] or m["bare"]]
-        if not laws or tool.LAW.search(inner) or tool.EU.search(inner) or re.search("prop|avsnitt|SFS", inner):
+        near = [m for m in tool.LAW.finditer(text[: group.start()]) if m["sfs"] or m["bare"]]
+        if not near or tool.LAW.search(inner) or tool.EU.search(inner) or re.search("avsnitt|SFS", inner):
             continue
-        sfs = laws[-1]["sfs"] or tool.NAMED[laws[-1]["bare"]]
-        law = sfs != OWN and build.law(sfs)
+        sfs = near[-1]["sfs"] or tool.NAMED[near[-1]["bare"]]
+        same = not re.search(r"(?<=[a-zåäö)])\.\s+(?=[A-ZÅÄÖ])|\n", text[near[-1].start() : group.start()])
+        if sfs == OWN:
+            # Lagrådet kan avse lagrådsremissens numrering.
+            law = None if council else own
+        else:
+            law = build.law(sfs) if same and "prop" not in inner else None
         if not law:
             continue
-        hits = []
+        hits, chapter = [], None
         for m in tool.ATOM.finditer(inner):
-            names = not m["kaps"] and tool.spread(m["list"] or m["alone"], law.order, m["kap"])
-            ids = [build.section(sfs, name, day) for name in names or []]
+            if m["kap"]:
+                chapter = m["kap"].replace(" ", "")
+            names = not m["kaps"] and tool.spread(m["list"] or m["alone"], law.order, chapter if sfs == OWN else m["kap"])
+            ids = [f"{OWN}#{name}" if sfs == OWN else build.section(sfs, name, build.day) for name in names or []]
             if ids and all(ids):
                 hits.append((group.start(1) + m.start(), m[0].rstrip(), ids))
         yield group.start(), group.end(), hits
+
+
+def between(names, order):
+    """"K10P18..K10P30f<" skrivs ut som paragraferna i lagens ordning."""
+    for name in names:
+        low, _, high = name.partition("..")
+        if not high:
+            yield name
+            continue
+        mark = "<" if high.endswith("<") else ""
+        yield from (x + mark for x in order[order.index(low) : order.index(high.rstrip("<")) + 1])
+
+
+def given(build, text, used, extracts):
+    """Träffarna ur GIVEN i en text."""
+    for place, targets, note in GIVEN:
+        parts = re.split("[⟦⟧]", place)
+        words = lambda x: r"\s+".join(map(re.escape, re.split(r"\s+", x)))
+        for m in re.finditer("".join(f"({words(x)})" if x else "()" for x in parts), text):
+            used.add(place)
+            starred = any(name.endswith("*") for _, *names in targets for name in names)
+            for n, (act, *names) in enumerate(targets):
+                ids = []
+                for name in between(names, build.order(act)):
+                    before, mark = name.endswith("<"), name.endswith("*") or not starred
+                    name = name.rstrip("<*")
+                    if not act:
+                        ident = f"{OWN}#{name}" + ("<" if before else "")
+                    elif " " in act:
+                        ident = f"{act}#{name}"
+                        build.external[ident] = extracts[ident]
+                    elif ":" in act:
+                        with build.on(build.eve if before else None):
+                            if name and "P" not in name:
+                                ident = build.chapter(act, name[1:])
+                            else:
+                                ident = build.section(act, name, build.day) if name else build.act(act)
+                    else:
+                        ident = build.eu_target(act, name)
+                    if not ident:
+                        build.lost.append(f"Mål saknas: {place} · {act} {name}")
+                        continue
+                    if note and mark and act:
+                        row = build.external[ident]
+                        ident = "not " + ident
+                        build.external[ident] = [row[0], f"{row[1]} · {note}", *row[2:]]
+                    ids.append(ident)
+                if ids:
+                    yield m.start(2 * n + 2), m[2 * n + 2], ids
 
 
 def annex(texts, section):
@@ -122,6 +187,7 @@ def portal(path):
     """Portalens tolk med tillsynslagens egna kortnamn."""
     sys.path.insert(0, str(path / "verktyg"))
     import eurattsakter
+    import forarbeten
     import hanvisningar as tool
 
     for names, more, pattern in ((tool.NAMED, LAWS, "LAW"), (tool.EU_NAMED, ACTS, "EU")):
@@ -133,35 +199,97 @@ def portal(path):
             raise SystemExit("Portalens verktyg har ändrats. Kontrollera kortnamnen.")
         setattr(tool, pattern, re.compile(old.pattern.replace(before, after)))
     eurattsakter.SOURCE.update(SOURCES)
-    return tool, eurattsakter
+    forarbeten.SHORT += [(name, sfs, "", forarbeten.LONG) for name, sfs in LAWS.items() if name not in {x[0] for x in forarbeten.SHORT}]
+    return tool, eurattsakter, forarbeten
 
 
-def last_wording(portal, name):
-    """[SFS, ikraftträdande, text] för en upphävd paragraf i LBF, ur portalens SFS-utdrag."""
+def preparations(forarbeten, portal, cache, day, texts, data):
+    """Verktyget som hämtar andra författningar i lydelsen vid ändringen."""
+
+    class Builder(forarbeten.Builder):
+        eve, before, ended, lost = "", False, {}, []
+
+        def moment(self, day, reasons):
+            super().moment(day, reasons)
+            self.eve = str(date.fromisoformat(day) - timedelta(days=1))
+
+        @contextlib.contextmanager
+        def on(self, day):
+            kept, self.then = self.then, day or self.then
+            try:
+                yield
+            finally:
+                self.then = kept
+
+        def order(self, act):
+            """Paragraferna i lagens ordning, även de som har upphävts."""
+            law = self.law(act) if re.fullmatch(r"\d+:\d+", act) else None
+            rows = [*self.archive.get(act, {}), *(law.order if law else [])]
+            place = lambda x: [(int(n), x) for n, x in re.findall(r"(\d+)([a-z]?)", x)]
+            return sorted(dict.fromkeys(rows), key=place)
+
+        def law(self, sfs):
+            """Lagen med de paragrafer som har upphävts på sin plats."""
+            known, law = sfs in self.laws, super().law(sfs)
+            if law and not known and sfs == "2004:297":
+                law.order = self.order(sfs)
+            return law
+
+        def section(self, sfs, name, day):
+            # 1 a kap. har de upphävda fusionsreglerna i LBF som förebild.
+            with self.on(self.eve if self.before and sfs == "2004:297" else None):
+                ident = super().section(sfs, name, day)
+            end = self.ended.get(name)
+            if ident and sfs == "2004:297" and "@" in ident and end and "upphävd" not in self.external[ident][1]:
+                self.external[ident][1] += f", upphävd {end}"
+            return ident
+
+    build = Builder(cache, day, texts)
+    build.original, build.editions = forarbeten.Original(cache), {}
     source = (portal / "lagar" / "lbf.kallor.js").read_text("utf-8")
-    acts = json.JSONDecoder().raw_decode(source[source.index("{\n") :])[0]["history"].get(name, {})
-    rows = [(x["effective"], act, x["extract"]) for act, x in acts.items() if x.get("extract") and x.get("effective") and not x.get("superseded")]
-    ended = [x["effective"] for x in acts.values() if x.get("repeal")]
-    return (*max(rows), max(ended)) if rows and ended else None
+    history = json.JSONDecoder().raw_decode(source[source.index("{\n") :])[0]
+    build.archive = forarbeten.archives(ROOT, {"lbf": history})
+    for name, acts in history["history"].items():
+        rows = sorted((x["effective"], bool(x.get("repeal"))) for x in acts.values() if x.get("effective") and not x.get("superseded"))
+        if rows and rows[-1][1]:
+            build.ended[name] = rows[-1][0]
+    # Paragrafer ur SFS 2014:981 och 2014:991, som gällde till och med 2017.
+    source = (ROOT / "hanvisningar.js").read_text("utf-8")
+    old = json.JSONDecoder().raw_decode(source[source.index("{") :])[0]
+    for sfs, name, url in (
+        ("2004:46", "K2P10", "14/140981.PDF#page=1"), ("2004:46", "K2P10a", "14/140981.PDF#page=1"),
+        ("2013:561", "K7P6", "14/140991.PDF#page=4"), ("2013:561", "K7P6a", "14/140991.PDF#page=4"),
+    ):
+        _, lines, act, *_ = old[sfs][name]
+        build.archive.setdefault(sfs, {})[name] = [("2014-08-02", act, "\n".join(lines), "https://rkrattsdb.gov.se/SFSdoc/" + url, "2018-01-01")]
+    return build
 
 
-def passages(data):
-    """[(text, paragraf, propositionens SFS, är författningskommentar)] utan dubbletter."""
+# Utredningar och utskottsbetänkanden med den ändringsförfattning som de ledde till.
+LED_TO = {"SOU 2013:65": "2014:968", "SOU 2020:12": "2021:481", "Bet. 2025/26:FiU41": "2026:1072", "Fi2025/01199": "2026:1072"}
+
+
+def passages(data, start_of):
+    """[(text, paragraf, propositionens SFS, är författningskommentar, …, dag)] utan dubbletter."""
     laws, out = {}, {}
     for name, rows in data["legacy_comments"].items():
         for x in rows:
-            laws.setdefault(x["prop"], x["sfs"])
-            out.setdefault(x["text"], (name, x["sfs"], True, x.get("eu") or [], x["prop"], False))
+            laws[x["prop"]] = min(x["sfs"], laws.get(x["prop"], x["sfs"]), key=start_of.get)
+    for name, rows in data["legacy_comments"].items():
+        for x in rows:
+            out.setdefault(x["text"], (name, x["sfs"], True, x.get("eu") or [], x["prop"], "kommentar", x["sfs"]))
     number = lambda x: (re.search(r"\d{4}/\d{2}:\d+", x.get("prop") or x.get("source") or "") or [""])[0]
     for x in data["comment_source_entries"].values():
         if x["kind"] == "comment":
-            out.setdefault(x["text"], (x.get("targetLawId") or "", x.get("targetSfs"), bool(x.get("targetLawId")), x.get("eu") or [], number(x), False))
+            out.setdefault(x["text"], (x.get("targetLawId") or "", x.get("targetSfs"), bool(x.get("targetLawId")), x.get("eu") or [], number(x), "kommentar", x.get("targetSfs") or laws[number(x)]))
     for x in [*data["comment_source_entries"].values(), *data["prep_material"].values(), *data["comment_reason_sections"].values()]:
         prop = number(x)
         council = x.get("kind") == "council" or "agråd" in json.dumps([x.get(k) for k in ("kind", "label", "title", "heading", "source")], ensure_ascii=False) or "Lagrådet föreslår" in (x.get("text") or "")
+        origin = json.dumps(x, ensure_ascii=False)
+        act = laws.get(prop) or next((sfs for name, sfs in LED_TO.items() if name in origin), None)
         for field in ("text", "excerpt"):
             if x.get(field):
-                out.setdefault(x[field], ("", laws.get(prop), False, x.get("eu") or [], prop, council))
+                out.setdefault(x[field], ("", laws.get(prop), False, x.get("eu") or [], prop, "lagrådet" if council else "förslag" if x.get("kind") == "bill" else "skäl", act))
     return [(text, *rest) for text, rest in out.items()]
 
 
@@ -179,7 +307,7 @@ def main():
     cli.add_argument("--lista", action="store_true")
     options = cli.parse_args()
     options.cache.mkdir(parents=True, exist_ok=True)
-    tool, acts = portal(options.portal.resolve())
+    tool, acts, forarbeten = portal(options.portal.resolve())
     source = (ROOT / "data.js").read_text("utf-8")
     data = json.loads(source[source.index("=") + 1 : source.rindex("}") + 1])
     build = tool.Builder(options.cache, options.day, acts.Texts(options.cache))
@@ -213,32 +341,82 @@ def main():
     prep = (ROOT / "law-citations-prep.js").read_text("utf-8")
     regulations = json.JSONDecoder().raw_decode(prep.split("TILLSYN_PREP_REGULATIONS=", 1)[1])[0]["rows"]
     start_of = {v["sfs"]: v["from"] for row in data["lawrecords"] for v in row["versions"]}
-    first = {row["id"]: min(v["from"] for v in row["versions"]) for row in data["lawrecords"] if row["versions"]}
+    versions = {row["id"]: row["versions"] for row in data["lawrecords"]}
     every = tool.Law.__new__(tool.Law)
     every.sfs, every.chapters = OWN, {row["c"]: 1 for row in data["lawrecords"]}
     every.order = [row["id"] for row in data["lawrecords"]]
-    prepared = 0
-    for text, name, sfs, comment, eu, prop, council in passages(data):
+    extracts = json.loads((ROOT / "granskning" / "utdrag.json").read_text("utf-8"))
+    aid = preparations(forarbeten, options.portal.resolve(), options.cache, options.day, build.texts, data)
+    prepared, used = 0, set()
+
+    def dated(ident, day, reasons):
+        """Paragrafen i lydelsen den dagen. En ny paragraf som skälen nämner visas i sin första lydelse."""
+        name, _, fixed = ident.split("#")[-1].partition("@")
+        at = lambda x: any(v["from"] <= x < (v.get("until") or "9999") and v.get("text") and v.get("change") != "repeal" for v in versions[name])
+        eve = str(date.fromisoformat(day) - timedelta(days=1))
+        early = reasons or name.endswith("<")
+        found = next((x for x in ([fixed] if fixed else [eve, day] if early else [day]) if at(x)), None)
+        later = [v["from"] for v in versions[name] if v["from"] > day and v.get("text")]
+        # En paragraf kan träda i kraft senare än resten av ändringslagen.
+        found = found or (min(later) if later and not fixed else None)
+        return found and f"{OWN}#{name}@{found}"
+
+    for text, name, sfs, comment, eu, prop, kind, act in passages(data, start_of):
+        council = kind == "lagrådet"
         key = fingerprint(text)
         taken = [(a, b) for a, b, *_ in [*eu, *regulations.get(key, [])]]
         links, context, at, named = [], {}, 0, set()
         chapter = (re.match(r"K(\w+?)P", name) or ["", ""])[1]
+        if not act:
+            raise SystemExit("Ändringsförfattning saknas för: " + text[:80])
+        day = start_of[act]
+        forarbeten.names("tillsyn", day)
+        if day >= "2018-07-01":
+            tool.NAMED["FL"] = "2018:672"
+        # Kommentarerna till andra lagar beskriver, liksom lagförslagen, den nya lydelsen.
+        reasons = kind in ("skäl", "lagrådet")
+        aid.moment(day, reasons)
+        aid.before = chapter == "1a" and sfs == "2026:1072"
         for part in re.split(r"(\n{2,})", text):
+            flat = part.replace("[", "(").replace("]", ")")
             place = {"id": name or "förarbete", "chapter": "K" + chapter, "text": part}
-            hits = build.line(part.replace("[", "(").replace("]", ")"), place, every, options.day, context)
-            for low, high, better in bracketed(tool, build, part, options.day):
-                hits = [x for x in hits if not low < x[0] < high] + better
+            hits = aid.line(flat, place, every, options.day, context)
+            sure = set()
+            for low, high, better in bracketed(tool, aid, flat, every, council):
+                hits = [x for x in hits if not low < x[0] < high or "#" in x[2][0] and not better] + better
+                sure.update(start for start, _, ids in better if ids[0].startswith(OWN + "#"))
+            fixed = list(given(aid, flat, used, extracts))
+            hits = [x for x in hits if not any(a < x[0] + len(x[1]) and x[0] < a + len(p) for a, p, _ in fixed)] + fixed
+            settled = {a for a, _, _ in fixed}
             for start, phrase, ids in sorted(hits, key=lambda x: (x[0], -len(x[1]))):
                 low, high = at + start, at + start + len(phrase)
-                own = any("#" not in i or i.startswith(OWN) for i in ids)
+                own = any("#" not in i or re.match(OWN + r"[^#]*#K\w+P", i) for i in ids)
                 if own:
-                    if any("#" in i for i in ids) or not sfs or sfs not in start_of or not (
+                    if not (start in settled or start in sure or sfs in start_of and (
                         comment or named_own(tool, text[high:]) or lettered(tool, text, low, high, ids, council)
-                    ):
+                    )):
                         continue
-                    # En paragraf kan träda i kraft senare än resten av ändringslagen.
-                    ids = [f"{OWN}#{i}@{max(start_of[sfs], first[i])}" for i in ids]
-                if any(prop[:7] < FIRST.get(i.split("#")[0], "") for i in ids):
+                    early = start not in settled and (reasons or bool(re.search(r"[Nn]uvarande $", text[:low])))
+                    marks = ["<" if i.endswith("<") else "" for i in ids]
+                    ids = [dated(i.rstrip("<"), day, early or bool(m)) for i, m in zip(ids, marks)]
+                    if re.search(r"\d(?: ?[a-z])?\s*[-–]\s*\d", phrase) and ids[0] and ids[-1]:
+                        # Paragrafer som inte fanns inom intervallet den dagen utelämnas.
+                        ids = [i for i in ids if i]
+                    if not all(ids):
+                        continue
+                if start in settled and all(re.match(OWN + r"#K\w+<?$", i) and "P" not in i for i in ids):
+                    # Hela kapitel i lydelsen den dagen. Läsaren visar ett senare kapitel från dess första dag.
+                    at_day = str(date.fromisoformat(day) - timedelta(days=1)) if ids[0].endswith("<") else day
+                    ids = [f"{i.rstrip('<')}@{at_day}" for i in ids]
+                    empty = [i for i in ids if not any(
+                        name.startswith(i[len(OWN) + 1 :].partition("@")[0] + "P") and at_day < (v.get("until") or "9999") and v.get("text")
+                        for name, rows in versions.items() for v in rows
+                    )]
+                    if empty:
+                        raise SystemExit(f"Kapitlet finns inte från {at_day}: {empty}")
+                elif any(i.startswith(OWN) and not re.search("#K.+P", i) for i in ids):
+                    continue
+                if any(prop[:7] < FIRST.get(re.sub("^not ", "", i)[:8], "") for i in ids) and start not in settled:
                     continue
                 if any(a < high and low < b for a, b in taken):
                     continue
@@ -253,8 +431,11 @@ def main():
             at += len(part)
         if links:
             found[key] = links
-            shown[text] = ("förarbete " + name, links)
+            shown[text] = ("förarbete " + name + " " + act, links)
             prepared += len(links)
+    unused = [place for place, _, _ in GIVEN if place not in used]
+    if unused or aid.lost:
+        raise SystemExit("\n".join(["Oanvända rader i hanvisade.py:", *unused, *dict.fromkeys(aid.lost)]))
     print(prepared, "i förarbetena")
     ident = build.section(*RESOLUTION)
     if not ident or not ident.endswith("@" + RESOLUTION[2]):
@@ -264,11 +445,7 @@ def main():
     for ident in sorted(seen):
         if ident.startswith(OWN + "#"):
             continue
-        label, state, text, url = build.external[ident]
-        if ident.startswith("2004:297#") and text.startswith("Har upphävts"):
-            old = last_wording(options.portal.resolve(), ident.split("#")[1])
-            if old:
-                state, text = f"upphävd {old[3]}, sista lydelse enligt SFS {old[1]}", old[2]
+        label, state, text, url = (build.external.get(ident) or aid.external[ident])
         external[ident] = [label, state, text, url if url.startswith("http") else SITE + url]
     out = {"rader": found, "utdrag": external}
     (ROOT / "akter.js").write_text(
@@ -277,7 +454,7 @@ def main():
         "utf-8", newline="\n",
     )
     print(sum(map(len, found.values())), "hänvisningar,", len(external), "utdrag")
-    print("\n".join(dict.fromkeys(build.missing)))
+    print("\n".join(dict.fromkeys(build.missing + aid.missing)))
     if options.lista:
         for ident, links in shown.values():
             for start, _, phrase, ids in links:

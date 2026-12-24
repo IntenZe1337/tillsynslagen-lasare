@@ -10,7 +10,8 @@ function prepActs(text,taken){
    const date=own.map(m=>m[2]).sort().at(-1),targets=own.map(m=>m[1]).filter(id=>showVersion(lookup.get(id),date)?.text);
    return targets.length?[[lo,hi,refAnchor(phrase,['sw',phrase,date,targets],dateLink(targets[0],'~global',date),'act-cite')]]:[];
   }
-  if(ids[0].startsWith('2014:968#'))return [];
+  const chapters=ids.map(x=>x.match(/^(2014:968#(K\w+))@(.+)$/));
+  if(chapters[0])return [[lo,hi,refAnchor(phrase,['akt',phrase,chapters[0][3],chapters.map(m=>m[1])],dateLink(chapters[0][2],'~global',chapters[0][3]),'act-cite')]];
   return [[lo,hi,refAnchor(phrase,['akt',phrase,'',ids],acts.utdrag[ids[0]][3],'act-cite')]];
  });
 }
@@ -425,12 +426,12 @@ function actPreview([phrase,date,ids]){
    return {label:name,html:'<h4>'+e(name)+'</h4><div class="eu-law">'+rows.map(([row,v])=>'<p><a data-law-go href="'+e(dateLink(row.id,'~global',day))+'">'+e(row.n)+' §</a>'+(v.h?' · '+e(v.h):'')+'</p>').join('')+'</div>'};
   }
   const [name,state,text,url]=acts.utdrag[key];
-  const site=url.includes('riksdagen')?'hos riksdagen':url.includes('eur-lex')?'i EUR-Lex':'i Bankrätt';
-  const older=!date?'<p class="eu-note">Förarbetet kan avse en annan lydelse än den som visas.</p>':date<TODAY?'<p class="eu-note">Utdraget visar den angivna lydelsen, inte lydelsen den '+e(date)+'.</p>':'';
+  const site=url.includes('riksdagen')?'hos riksdagen':url.includes('eur-lex')?'i EUR-Lex':url.includes('fi.se')?'hos Finansinspektionen':url.includes('rkrattsdb')||url.includes('svenskforfattningssamling')?'i SFS':'i Bankrätt';
+  const older=!date?!/^\d{4}:\d+#/.test(key)||state.includes('upphävd')?'':'<p class="eu-note">Förarbetet kan avse en annan lydelse än den som visas.</p>':date<TODAY?'<p class="eu-note">Utdraget visar den angivna lydelsen, inte lydelsen den '+e(date)+'.</p>':'';
   return {label:name,html:'<h4>'+e(name)+'</h4><p class="eu-meta">'+e(/^\d{4}-/.test(state)?'lydelse '+state:state)+'</p>'+older+
    '<div class="eu-law">'+text.split('\n').filter(Boolean).map(x=>'<p>'+e(x)+'</p>').join('')+'</div><p>'+orig(url,'Öppna '+site)+'</p>'};
  });
- return {citation:phrase,meta:ids[0].includes('P')&&!ids[0].startsWith('3')?'Hänvisad paragraf':ids[0].startsWith('2014:968#')?'Tillsynslagen · '+formatDate(date):'Hänvisad rättsakt',notes:'',options};
+ return {citation:phrase,meta:ids[0].startsWith('remiss')?'Förslag i lagrådsremiss':/^(not |FFFS )?\d{4}:\S*P/.test(ids[0])?'Hänvisad paragraf':ids[0].startsWith('2014:968#')?'Tillsynslagen · '+formatDate(date):'Hänvisad rättsakt',notes:'',options};
 }
 function rawLawText(t,date,provisionId){
  const refs=sourceReferences(t,date,provisionId);

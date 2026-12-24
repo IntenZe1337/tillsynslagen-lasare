@@ -354,6 +354,14 @@ def main():
     every.sfs, every.chapters = OWN, {row["c"]: 1 for row in data["lawrecords"]}
     every.order = [row["id"] for row in data["lawrecords"]]
     extracts = json.loads((ROOT / "granskning" / "utdrag.json").read_text("utf-8"))
+    for _, targets, _ in GIVEN:
+        for act, *names in targets:
+            if act.startswith("tillsynslagen "):
+                # En egen paragraf som förarbetet anger med fel nummer. Lydelsen är den som gällde den dagen.
+                day = act.split()[1]
+                for name in names:
+                    text = next(v["text"] for v in versions[name] if v["from"] == day)
+                    extracts[f"{act}#{name}"] = [f"{tool.number(name)} tillsynslagen", f"lydelse från {day}", text, "https://data.riksdagen.se/dokument/sfs-2014-968.html"]
     aid = preparations(forarbeten, options.portal.resolve(), options.cache, options.day, build.texts, data)
     prepared, used = 0, set()
     pages, own_text = forarbetssidor.Sources(options.cache), {}

@@ -11,21 +11,24 @@ import re
 import subprocess
 import sys
 
-# Riksdagens beteckning för riksmötet.
-SESSION = {
-    "1993/94": "GH", "1995/96": "GJ", "2002/03": "GQ", "2004/05": "GS", "2005/06": "GT", "2006/07": "GU",
-    "2007/08": "GV", "2008/09": "GW", "2009/10": "GX", "2010/11": "GY", "2011/12": "GZ", "2012/13": "H0",
-    "2013/14": "H1", "2014/15": "H2", "2015/16": "H3", "2016/17": "H4", "2017/18": "H5", "2018/19": "H6",
-    "2019/20": "H7", "2020/21": "H8", "2021/22": "H9", "2022/23": "HA", "2023/24": "HB", "2024/25": "HC", "2025/26": "HD",
-}
+
+
+def session(year):
+    """Riksdagens beteckning för riksmötet: 1975/76 är FZ, 1976/77 är G0 och 2025/26 är HD.
+    Riksmöten före 1975/76 följer kalenderåret: 1973 är FW."""
+    n = int(year[:4]) - 1975 + 15 * 36 + 35 - ("/" not in year)
+    signs = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    return signs[n // 36] + signs[n % 36]
+
+
 # Propositioner som riksdagen har delat upp i flera filer.
 PARTS = {"2002/03:139": ["", "d2", "d3"]}
 PAGES = r"\d+(?:\s?[–-]\s?\d+)?(?:\s+ff?\b\.?)?"
 LIST = rf"{PAGES}(?:(?:,\s+|\s+(?:och|samt)\s*){PAGES}(?!\d|/|:|\s+(?:§|kap\.)))*"
 SEC = r"\d+(?:\.\d+)*"
 SECS = rf"{SEC}(?:(?:,\s+|\s+(?:och|samt|eller)\s+|\s?[–-]\s?){SEC}(?!\s*(?:§|kap\.)))*"
-NUMBER = r"\d{4}/\d{2}:\d+"
-WHERE = rf"(?:\s+s\.\s*(?P<pages>{LIST})|,?\s+avsnitt\s+(?P<secs>{SECS}))?"
+NUMBER = r"\d{4}(?:/(?:\d{4}|\d{2}))?:\d+"
+WHERE = rf"(?:\s+\(?s\.\s*(?P<pages>{LIST})|,?\s+avsnitt\s+(?P<secs>{SECS}))?"
 PROP = re.compile(rf"(?P<kind>[Pp]rop\.\s+)(?P<number>{NUMBER}){WHERE}")
 NEXT = re.compile(rf"(?P<kind>\s+(?:och|samt)\s+)(?P<number>{NUMBER}){WHERE}")
 OTHER = re.compile(r"(?:bet\.\s+\d{4}/\d{2}:\w+|rskr\.\s+\d{4}/\d{2}:\d+|SOU\s+\d{4}:\d+(?:\s+s\.\s*" + PAGES + r")?|FFFS\s+\d{4}:\d+)")
@@ -127,11 +130,14 @@ class Sources:
         return path
 
     def files(self, number):
-        session, serial = number.split(":")
-        name = f"{SESSION[session]}03{int(serial)}"
-        return [name + part for part in PARTS.get(f"{session}:{int(serial)}", [""])]
+        year, serial = number.split(":")
+        name = f"{session(year)}03{int(serial)}"
+        return [name + part for part in PARTS.get(f"{year}:{int(serial)}", [""])]
 
     def paper(self, name):
+        if name < "GG":
+            # Tryck före 1992/93 är inskannade. Webbtexten används i stället för de stora filerna.
+            return None
         if name not in self.papers:
             path = self.fetch(name, "pdf")
             try:
@@ -159,24 +165,38 @@ class Sources:
                 if rows:
                     self.external[ident] = [ident, "riksdagens webbtext, inskannad", "\n".join(rows), f"https://data.riksdagen.se/dokument/{name}.html"]
                     return ident
+            if name < "GG" and self.whole(title, files):
+                _, note, text, url = self.external[title]
+                self.external[ident] = [ident, note + f". Sidan {number} finns bara inskannad i riksdagens PDF", text, url]
+                return ident
         self.missing.append("Sidan saknas: " + ident)
         return None
 
-    def webpage(self, name, number):
-        """Äldre propositioner finns bara som webbtext, där sidnumren står på egna rader."""
+    def webtext(self, name):
+        """Styckena i riksdagens webbtext."""
         raw = self.fetch(name, "html").read_text("utf-8", "replace")
         rows = []
         for part in re.findall(r"(?s)<(?:p|h\d)>(.*?)</(?:p|h\d)>", raw):
-            part = re.sub(r"Prop\.\s*\d{4}/\d{2}:\d+", " ", html.unescape(re.sub(r"<(?!br)[^>]+>", " ", part)))
+            part = re.sub(r"Prop\.\s*\d{4}/\d{2,4}:\d+", " ", html.unescape(re.sub(r"<(?!br)[^>]+>", " ", part)))
             part = re.sub(r"(?<=[a-zåäö])-\s*<br>\s*(?!och\b|eller\b)(?=[a-zåäö])", "", part)
             rows.append(re.sub(r"\s+", " ", part.replace("<br>", " ")).strip())
+        if len(rows) < 5:
+            # Av riksdagstrycket före 1975/76 finns ofta bara inledningen, med radbrytningar i stället för stycken.
+            rows = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip() for x in re.split(r"<br\s*/?>", raw)]
+        return rows
+
+    def webpage(self, name, number):
+        """Äldre propositioner finns bara som webbtext, där sidnumren står på egna rader."""
+        rows = self.webtext(name)
         marks = {}
         for n, x in enumerate(rows):
             if re.fullmatch(r"\d{1,3}", x) and int(x) not in marks:
                 marks[int(x)] = n
         if number not in marks or number - 1 not in marks or marks[number] < marks[number - 1]:
             return None
-        return [x for x in rows[marks[number - 1] + 1 : marks[number]] if x]
+        # Sidnumret och tryckarkets nummer står först på sidan.
+        body = [re.sub(rf"^{number}\b\s*", "", x) for x in rows[marks[number - 1] + 1 : marks[number]]]
+        return [x for x in body if x and not re.match(r"\d* ?Riksdagen \d{4}.*saml", x)]
 
     def whole(self, title, files):
         """Titeln och "Propositionens huvudsakliga innehåll"."""
@@ -184,7 +204,7 @@ class Sources:
             return title
         for name in files[:1]:
             paper = self.paper(name)
-            rows = [x for i in range(4) for x in paper.paragraphs(i)] if paper else []
+            rows = [x for i in range(4) for x in paper.paragraphs(i)] if paper else self.webtext(name)
             at = next((n for n, x in enumerate(rows) if re.match(r"Propositionens huvudsakliga", x)), None)
             if at is None:
                 self.missing.append("Innehållet saknas: " + title)
@@ -193,8 +213,10 @@ class Sources:
             for x in rows[at + 1 :]:
                 if re.match(r"(?:Innehållsförteckning|1 Förslag till|Innehåll$|\d+ (?:Förslag|Författning))", x):
                     break
-                body.append(x)
-            self.external[title] = [title, "propositionens huvudsakliga innehåll", "\n".join(body), f"https://data.riksdagen.se/dokument/{name}.pdf"]
+                if not re.match(r"\d* ?Riksdagen \d{4}", x):
+                    body.append(x)
+            note = "propositionens huvudsakliga innehåll" + ("" if paper else ", riksdagens webbtext, inskannad")
+            self.external[title] = [title, note, "\n".join(body), f"https://data.riksdagen.se/dokument/{name}.{'pdf' if paper else 'html'}"]
         return title
 
     @functools.cache
@@ -222,9 +244,19 @@ class Sources:
             paper, body = self.paper(name), []
             clean = lambda x: re.sub(r"\W+", "", x).lower()
             for page in range(first, (following[2] if following else first) + 1):
-                i = paper.index(page)
-                i = page + paper.shift if i is None else i
-                body += paper.paragraphs(i)
+                # Innehållsförteckningen i den första filen gäller alla delar.
+                for other in self.files(prop):
+                    part = self.paper(other)
+                    i = part.index(page)
+                    if i is not None:
+                        break
+                else:
+                    other, part, i = name, paper, page + paper.shift
+                if not 0 <= i < len(part.pdf):
+                    continue
+                if not body:
+                    source, begins = other, i
+                body += part.paragraphs(i)
                 if sum(map(len, body)) > 3 * LONGEST:
                     break
             found = lambda n, heading, size: clean(" ".join(body[n : n + 3])).startswith(clean(heading)[:size])
@@ -256,8 +288,7 @@ class Sources:
                 text.append(x)
             if cut:
                 state = "utdrag, avsnittet fortsätter i propositionen"
-            i = first + paper.shift
-            self.external[ident] = [f"Prop. {prop} avsnitt {number} · {title}", state, "\n".join(text), f"https://data.riksdagen.se/dokument/{name}.pdf#page={i + 1}"]
+            self.external[ident] = [f"Prop. {prop} avsnitt {number} · {title}", state, "\n".join(text), f"https://data.riksdagen.se/dokument/{source}.pdf#page={begins + 1}"]
             return ident
         self.missing.append("Avsnittet saknas: " + ident)
         return None

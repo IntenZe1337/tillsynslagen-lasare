@@ -532,7 +532,7 @@ function actPreview([phrase,date,ids]){
   return {label:name,html:'<h4>'+e(name)+'</h4><p class="eu-meta">'+e(/^\d{4}-/.test(state)?'lydelse '+state:state||'ordagrant ur originalet')+'</p>'+older+
    '<div class="eu-law">'+text.split('\n').filter(Boolean).map(x=>'<p>'+e(x)+'</p>').join('')+'</div><p>'+orig(url,'Öppna '+site)+'</p>'};
  });
- return {citation:phrase,meta:/^(Prop|avsnitt|SOU|bet|rskr)/.test(ids[0].replace('not ',''))?'Hänvisat förarbete':/^lagrådet/.test(ids[0])?'Lagrådets förslag':/^SOU-förslag/.test(ids[0])?'Utredningens förslag':ids[0].startsWith('remiss')?'Förslag i lagrådsremiss':/^(not |FFFS )?\d{4}:\S*P/.test(ids[0])?'Hänvisad paragraf':ids[0].startsWith('2014:968#')?'Tillsynslagen · '+formatDate(date):'Hänvisad rättsakt',notes:'',options};
+ return {citation:phrase,meta:/^(Prop|avsnitt|SOU|bet|rskr)/.test(ids[0].replace('not ',''))?'Hänvisat förarbete':/^lagrådet/.test(ids[0])?'Lagrådets förslag':/^SOU-förslag/.test(ids[0])?'Utredningens förslag':ids[0].startsWith('remiss')?'Förslag i lagrådsremiss':/^(?:(?:not |FFFS )?\d{4}:\S*P|not tillsynslagen )/.test(ids[0])?'Hänvisad paragraf':ids[0].startsWith('2014:968#')?'Tillsynslagen · '+formatDate(date):'Hänvisad rättsakt',notes:'',options};
 }
 function rawLawText(t,date,provisionId){
  const refs=sourceReferences(t,date,provisionId);

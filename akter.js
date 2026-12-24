@@ -22383,116 +22383,116 @@ window.TILLSYN_AKTER={
 ],
 "2004:297#K10P19": [
 "10 kap. 19 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Vid fusion med ett bankaktiebolag tillämpas inte 23 kap. 19–21, 22– 24, 45, 45 a och 45 c–45 e §§ aktiebolagslagen (2005:551). I stället tillämpas 20–22 §§ i detta kapitel. I 24 och 25 §§ finns det särskilda bestämmelser om fusion genom absorption av ett helägt dotterbolag.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P19"
 ],
 "2004:297#K10P20": [
 "10 kap. 20 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"När fusionsplanen har blivit gällande i samtliga bolag, ska såväl det eller de överlåtande bolagen som det övertagande bolaget ansöka hos Finans- inspektionen om tillstånd att verkställa planen. Vid en gränsöverskridande fu- sion ska ansökan göras av det eller de svenska bolag som deltar i fusionen. Vid fusion genom kombination ska bolagen dessutom ansöka om tillstånd enligt 3 kap. 2 § och godkännande av bolagsordningen enligt 3 kap. 3 § för det övertagande bolaget. Vid gränsöverskridande fusion gäller detta bara om det övertagande bolaget ska ha sin hemvist i Sverige. En ansökan enligt första stycket ska ges in inom en månad efter det att fusionsplanen har blivit gällande i samtliga bolag. Om planen har registrerats enligt 23 kap. 14 § första stycket aktiebolagslagen (2005:551), gäller dess- utom att ansökan ska ges in senast två år efter det att en uppgift om att planen har registrerats har kungjorts enligt 27 kap. 3 § samma lag. Finansinspektionen ska underrätta Bolagsverket om ansökningar enligt första stycket och om beslut som har meddelats med anledning av sådana ansökningar.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P20"
 ],
 "2004:297#K10P21": [
 "10 kap. 21 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2005:932",
+"Vid behandlingen av en ansökan om tillstånd att verkställa en fu- sionsplan skall prövas att bolagens borgenärer tillförsäkras en betryggande säkerhet, om ett sådant skydd behövs med hänsyn till de fusionerande bola- gens ekonomiska förhållanden och om borgenärerna inte redan har en sådan säkerhet.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P21"
 ],
 "2004:297#K10P22": [
 "10 kap. 22 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Finansinspektionen ska avslå en ansökan enligt 20 §, om 1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot bolagsordningen, 2. fusionen har förbjudits enligt konkurrenslagen (2008:579) eller enligt rå- dets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av före- tagskoncentrationer eller om prövning av fusionen pågår enligt konkurrens- lagen eller den nämnda förordningen, 3. vid kombination, revisorsyttrandena enligt 23 kap. 11 § aktiebolagslagen (2005:551) inte utvisar att de överlåtande bolagens sammanlagda verkliga värde för det övertagande bolaget uppgår till minst aktiekapitalet i detta, 4. bolagens borgenärer inte har tillförsäkrats en sådan betryggande säker- het som avses i 21 § eller de fusionerande bolagens ekonomiska förhållan- den i övrigt är sådana att fusionen inte kan anses förenlig med insättares eller andra fordringsägares intressen, 5. det är motiverat av hänsyn till allmänintresset, 6. det enligt 23 kap. 36 c § aktiebolagslagen finns hinder mot att ett eller flera av de svenska bolagen deltar i en gränsöverskridande fusion, 7. fusionen genomförs för otillbörliga eller bedrägliga ändamål som leder till att unionsrätten eller nationell rätt undgås eller kringgås eller som syftar till detta, eller för brottsliga ändamål, eller 8. fusionen förutsätter ett förfarande enligt lagen (2008:9) om arbetstagares medverkan vid gränsöverskridande fusioner, delningar och ombildningar men något sådant förfarande inte har inletts. Om ansökan inte kan bifallas på grund av att prövning pågår enligt kon- kurrenslagen eller rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får tillståndsfrågan förklaras vilande under högst sex månader.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P22"
 ],
 "2004:297#K10P23": [
 "10 kap. 23 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2013:455",
+"I stället för det som föreskrivs i 23 kap. 25 § andra stycket aktiebo- lagslagen (2005:551) om tidpunkten för anmälan av fusionen för registrering ska anmälan göras senast två månader från det att Finansinspektionens till- stånd att verkställa fusionsplanen har vunnit laga kraft.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P23"
 ],
 "2004:297#K10P24": [
 "10 kap. 24 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2005:932",
+"Fusion genom absorption av ett helägt dotterbolag får ske även om det i dotterbolaget finns egendom som bankaktiebolaget inte får förvärva en- ligt denna lag. Sådan egendom måste avyttras senast ett år från registre- ringen. Om det finns särskilda skäl, får Finansinspektionen förlänga denna frist.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P24"
 ],
 "2004:297#K10P25": [
 "10 kap. 25 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Vid absorption av ett helägt dotterbolag tillämpas inte 23 kap. 32 och 33 §§ aktiebolagslagen (2005:551). I stället ska moderbolaget ansöka om till- stånd att verkställa fusionsplanen hos Finansinspektionen. Ansökan ska ges in inom en månad efter det att fusionsplanen har blivit gällande hos moderbola- get. Om fusionsplanen har registrerats enligt 23 kap. 30 § aktiebolagslagen, ska ansökan dessutom ges in senast två år efter det att en uppgift om att planen har registrerats har kungjorts enligt 27 kap. 3 § samma lag. I ett ärende som avser absorption av ett helägt dotterbolag gäller 21 och 22 §§ i tillämpliga delar. Det som anges om överlåtande bolag ska avse dotter- bolag och det som anges om övertagande bolag ska avse moderbolag. Finansinspektionen ska underrätta Bolagsverket om ansökningar enligt första stycket och om beslut som har meddelats med anledning av sådana an- sökningar. Bolagsverket ska efter en sådan underrättelse registrera tillståndet enligt 23 kap. 34 § aktiebolagslagen.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P25"
 ],
 "2004:297#K10P25a": [
 "10 kap. 25 a § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Det som anges i 23 kap. 56 § tredje stycket aktiebolagslagen (2005:551) om att väcka talan tillämpas inte. I stället gäller, utöver det som anges i 7 kap. 51 § första stycket aktiebolagslagen och 23 kap. 56 § första stycket samma lag, att talan inte får väckas efter det att Finansinspektionen eller en domstol genom ett beslut som har fått laga kraft har lämnat tillstånd enligt 20–22 §§ att verkställa fusionsplanen.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P25a"
 ],
 "2004:297#K10P26": [
 "10 kap. 26 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"När ett bankaktiebolag deltar i en inhemsk delning tillämpas 27– 30 §§. Ett bankaktiebolag får inte genom inhemsk delning överlåta verksamhet som bara får drivas efter tillstånd eller registrering till ett bolag som inte har tillstånd eller inte har registrerats.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P26"
 ],
 "2004:297#K10P27": [
 "10 kap. 27 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2005:932",
+"Ett bankaktiebolag behöver inte underrätta sina kända borgenärer en- ligt 24 kap. 21 § aktiebolagslagen (2005:551).",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P27"
 ],
 "2004:297#K10P28": [
 "10 kap. 28 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2005:932",
+"Bolagsverket skall inte kalla ett bankaktiebolags borgenärer enligt 24 kap. 24 § aktiebolagslagen (2005:551). I stället skall verket inhämta ett yttrande från Finansinspektionen. Av yttrandet skall det framgå om 1. bankaktiebolagets borgenärer tillförsäkrats en betryggande säkerhet, om ett sådant skydd behövs med hänsyn till de deltagande bolagens ekono- miska förhållanden och borgenärerna inte redan har en sådan säkerhet, och 2. de deltagande bolagens ekonomiska förhållanden i övrigt är sådana att delningen kan anses förenlig med insättares eller andra fordringsägares in- tressen.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P28"
 ],
 "2004:297#K10P29": [
 "10 kap. 29 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2005:932",
+"När Finansinspektionen kommit in med sitt yttrande och den tid inom vilken borgenärerna kan motsätta sig ansökan enligt 24 kap. 25 § aktie- bolagslagen (2005:551) har gått ut, skall Bolagsverket överlämna ärendet till tingsrätten i den ort där styrelsen i det överlåtande bolaget har sitt säte.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P29"
 ],
 "2004:297#K10P30": [
 "10 kap. 30 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2005:932",
+"I stället för bestämmelsen i 24 kap. 26 § aktiebolagslagen (2005:551) gäller att allmän domstol skall avslå en ansökan om tillstånd att verkställa delningsplanen om 1. det inte av Finansinspektionens yttrande framgår att a) bankaktiebolagets borgenärer har tillförsäkrats en sådan betryggande säkerhet som avses i 28 § 1, eller b) de deltagande bolagens ekonomiska förhållanden i övrigt är sådana att delningen kan anses förenlig med insättares eller andra fordringsägares in- tressen, och 2. det inte visas att de borgenärer som har motsatt sig ansökan har fått full betalning eller har betryggande säkerhet för sina fordringar. Att någon av bankaktiebolagets borgenärer motsätter sig ansökan innebär inte att ansökan skall avslås, om Finansinspektionens yttrande ger grund för att ge tillstånd. Om domstolen anser det nödvändigt får den begära att Finansinspektionen kompletterar sitt yttrande.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P30"
 ],
 "2004:297#K10P30a": [
 "10 kap. 30 a § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"När ett bankaktiebolag genomför en gränsöverskridande delning tillämpas inte 24 kap. 21–26, 45, 46, 48 och 49 §§ aktiebolagslagen (2005:551). I stället tillämpas 30 b–30 d §§ i detta kapitel.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P30a"
 ],
 "2004:297#K10P30b": [
 "10 kap. 30 b § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"När delningsplanen har blivit gällande i bolaget, ska bolaget ansöka hos Finansinspektionen om tillstånd att verkställa planen. Ansökan ska ges in inom en månad efter det att delningsplanen har blivit gällande i bolaget. Om delningsplanen har registrerats enligt 24 kap. 16 § första stycket aktiebolagslagen (2005:551), gäller dessutom att ansökan ska ges in senast två år efter det att en uppgift om att planen har registrerats har kungjorts enligt 27 kap. 3 § samma lag. Finansinspektionen ska underrätta Bolagsverket om ansökningarna och om beslut som har meddelats med anledning av sådana ansökningar.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P30b"
 ],
 "2004:297#K10P30c": [
 "10 kap. 30 c § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Vid behandlingen av en ansökan om tillstånd att verkställa en del- ningsplan ska det prövas om bolagets borgenärer tillförsäkras en betryggan- de säkerhet, om ett sådant skydd behövs med hänsyn till bolagets ekonom- iska förhållanden och om borgenärerna inte redan har en sådan säkerhet.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P30c"
 ],
 "2004:297#K10P30d": [
 "10 kap. 30 d § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Finansinspektionen ska avslå en ansökan enligt 30 b §, om 1. delningsplanen inte har godkänts i behörig ordning eller till sitt inne- håll strider mot lag eller annan författning eller mot bolagsordningen, 2. delningen har förbjudits enligt konkurrenslagen (2008:579) eller rådets förordning (EG) nr 139/2004 om kontroll av företagskoncentrationer eller om prövning av delningen pågår enligt konkurrenslagen eller den nämnda förordningen, 3. revisorsyttrandena enligt 24 kap. 13 § aktiebolagslagen (2005:551) inte visar att den del av det överlåtande bolaget som ska övertas av det nybildade bolaget har ett verkligt värde för detta bolag som uppgår till minst dess aktie- kapital, 4. revisorsyttrandena enligt 24 kap. 13 § aktiebolagslagen vid partiell del- ning eller delning genom separation inte visar att det överlåtande bolaget har full täckning för det bundna egna kapitalet, 5. bolagets borgenärer inte har tillförsäkrats en sådan betryggande säkerhet som avses i 30 c § eller bolagets ekonomiska förhållanden i övrigt är sådana att delningen inte kan anses förenlig med insättares eller andra fordringsägares intressen, 6. det är motiverat av hänsyn till allmänintresset, 7. det enligt 24 kap. 32 § aktiebolagslagen finns hinder mot att det över- låtande bolaget deltar i en gränsöverskridande delning, 8. delningen genomförs för otillbörliga eller bedrägliga ändamål som le- der till att unionsrätten eller nationell rätt undgås eller kringgås eller som syftar till detta, eller för brottsliga ändamål, eller 9. delningen förutsätter ett förfarande enligt lagen (2008:9) om arbets- tagares medverkan vid gränsöverskridande fusioner, delningar och ombild- ningar men något sådant förfarande inte har inletts. Om ansökan inte kan bifallas på grund av att prövning pågår enligt kon- kurrenslagen eller enligt rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får tillståndsfrågan förklaras vilande under högst sex månader.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P30d"
 ],
 "2004:297#K10P30e": [
 "10 kap. 30 e § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Om ett övertagande bolag som ska ha sin hemvist i Sverige ska be- driva bank- eller finansieringsrörelse enligt denna lag gäller utöver det som anges i 24 kap. 53 § aktiebolagslagen (2005:551) att Bolagsverket får regi- strera det övertagande bolaget endast om Finansinspektionen eller en domstol genom ett beslut som har fått laga kraft har gett bolaget tillstånd att driva sådan rörelse.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P30e"
 ],
 "2004:297#K10P30f": [
 "10 kap. 30 f § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Det som anges i 24 kap. 61 § tredje stycket aktiebolagslagen (2005:551) om att väcka talan tillämpas inte. I stället gäller, utöver det som anges i 7 kap. 51 § första stycket aktiebolagslagen och 24 kap. 61 § första stycket samma lag, att talan inte får väckas efter det att Finansinspektionen eller en domstol genom ett beslut som har fått laga kraft har lämnat tillstånd enligt 30 b–30 d §§ att verkställa delningsplanen.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K10P30f"
 ],
 "2004:297#K10P6": [
@@ -22557,38 +22557,38 @@ window.TILLSYN_AKTER={
 ],
 "2004:297#K12P13": [
 "12 kap. 13 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Vid fusion med en kreditmarknadsförening tillämpas inte 16 kap. 17– 19, 21–23, 41, 41 a och 41 c–41 e §§ lagen (2018:672) om ekonomiska före- ningar. I stället tillämpas 14–16 §§ i detta kapitel. När fusionen avser en kreditmarknadsförening och ett helägt dotteraktiebolag gäller 14–16 §§ i tillämpliga delar. Det som där anges om överlåtande förening ska då i stället avse dotteraktiebolaget.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K12P13"
 ],
 "2004:297#K12P14": [
 "12 kap. 14 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"När fusionsplanen har blivit gällande i samtliga föreningar, ska såväl den eller de överlåtande föreningarna som den övertagande föreningen ansöka hos Finansinspektionen om tillstånd att verkställa planen. Vid en gränsöver- skridande fusion ska ansökan göras av den eller de svenska föreningar som deltar i fusionen. Vid fusion genom kombination ska föreningarna dessutom ansöka om till- stånd enligt 3 kap. 2 § och godkännande av stadgarna enligt 3 kap. 3 § för den övertagande föreningen. Vid gränsöverskridande fusion gäller detta bara om den övertagande föreningen ska ha sin hemvist i Sverige. En ansökan enligt första stycket ska lämnas in inom en månad efter det att fusionsplanen gäller i samtliga föreningar. Om fusionsplanen har registrerats enligt 16 kap. 12 § lagen (2018:672) om ekonomiska föreningar, gäller dess- utom att ansökan ska lämnas in senast två år efter det att en uppgift om att planen har registrerats har kungjorts enligt 19 kap. 5 § samma lag. Finansinspektionen ska underrätta Bolagsverket om ansökningar enligt första stycket och om beslut som har meddelats med anledning av sådana an- sökningar.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K12P14"
 ],
 "2004:297#K12P15": [
 "12 kap. 15 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2009:711",
+"Vid behandlingen av en ansökan om tillstånd att verkställa en fusionsplan ska Finansinspektionen pröva att föreningarnas borgenärer till- försäkras en betryggande säkerhet, om ett sådant skydd behövs med hänsyn till de fusionerande föreningarnas ekonomiska förhållanden och om borge- närerna inte redan har en sådan säkerhet.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K12P15"
 ],
 "2004:297#K12P16": [
 "12 kap. 16 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2022:1649",
+"Finansinspektionen ska avslå en ansökan enligt 14 §, om 1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot stadgarna, 2. fusionen har förbjudits enligt konkurrenslagen (2008:579) eller enligt rådets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av företagskoncentrationer eller om prövning av fusionen pågår enligt konkur- renslagen eller den nämnda förordningen, 3. föreningarnas borgenärer inte har tillförsäkrats en sådan betryggande säkerhet som avses i 15 § eller de fusionerande föreningarnas ekonomiska för- hållanden i övrigt är sådana att fusionen inte kan anses förenlig med insättares eller andra fordringsägares intressen, 4. det är motiverat av hänsyn till allmänintresset, 5. det enligt 16 kap. 30 b § lagen (2018:672) om ekonomiska föreningar finns hinder mot att en eller flera av de svenska föreningarna deltar i en gräns- överskridande fusion, 6. fusionen genomförs för otillbörliga eller bedrägliga ändamål som leder till att unionsrätten eller nationell rätt undgås eller kringgås eller som syftar till detta, eller för brottsliga ändamål, eller 7. fusionen förutsätter ett förfarande enligt lagen (2008:9) om arbetstagares medverkan vid gränsöverskridande fusioner, delningar och ombildningar men något sådant förfarande inte har inletts. Om ansökan inte kan bifallas på grund av att prövning pågår enligt kon- kurrenslagen eller rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får Finansinspektionen besluta att tillstånds- frågan ska vila under högst sex månader.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K12P16"
 ],
 "2004:297#K12P17": [
 "12 kap. 17 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2018:725",
+"I stället för det som föreskrivs i 16 kap. 24 § andra stycket lagen (2018:672) om ekonomiska föreningar om tidpunkten för anmälan av fusio- nen för registrering ska anmälan göras senast två månader från det att Finansinspektionens tillstånd att verkställa fusionsplanen har fått laga kraft.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K12P17"
 ],
 "2004:297#K12P19": [
 "12 kap. 19 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2009:711",
+"Fusion mellan en kreditmarknadsförening och ett helägt dotteraktiebolag får ske även om det i dotteraktiebolaget finns egendom som kredit- marknadsföreningen inte får förvärva enligt denna lag. Sådan egendom måste avyttras senast ett år från registreringen. Om det finns särskilda skäl får Finans- inspektionen förlänga denna frist.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K12P19"
 ],
 "2004:297#K12P4": [
@@ -23007,8 +23007,8 @@ window.TILLSYN_AKTER={
 ],
 "2004:297#K7P12": [
 "7 kap. 12 § lag (2004:297) om bank- och finansieringsrörelse",
-"lydelse t.o.m. SFS 2026:2211",
-"Har upphävts genom lag (2026:1064).",
+"upphävd 2026-07-01, sista lydelse enligt SFS 2004:297",
+"Ett kreditinstitut får bara efter tillstånd av Finansinspektionen för- värva egendom om institutets motprestation motsvarar mer än 25 procent av dess kapitalbas. Tillstånd skall inhämtas före förvärvet. Tillstånd skall ges om det inte kan antas att förvärvet leder till överträ- delse av denna lag eller andra författningar.",
 "https://intenze1337.github.io/bankrattsportalen/lagar.html#lbf/K7P12"
 ],
 "2004:46#": [

@@ -136,6 +136,15 @@ def portal(path):
     return tool, eurattsakter
 
 
+def last_wording(portal, name):
+    """[SFS, ikraftträdande, text] för en upphävd paragraf i LBF, ur portalens SFS-utdrag."""
+    source = (portal / "lagar" / "lbf.kallor.js").read_text("utf-8")
+    acts = json.JSONDecoder().raw_decode(source[source.index("{\n") :])[0]["history"].get(name, {})
+    rows = [(x["effective"], act, x["extract"]) for act, x in acts.items() if x.get("extract") and x.get("effective") and not x.get("superseded")]
+    ended = [x["effective"] for x in acts.values() if x.get("repeal")]
+    return (*max(rows), max(ended)) if rows and ended else None
+
+
 def passages(data):
     """[(text, paragraf, propositionens SFS, är författningskommentar)] utan dubbletter."""
     laws, out = {}, {}
@@ -256,6 +265,10 @@ def main():
         if ident.startswith(OWN + "#"):
             continue
         label, state, text, url = build.external[ident]
+        if ident.startswith("2004:297#") and text.startswith("Har upphävts"):
+            old = last_wording(options.portal.resolve(), ident.split("#")[1])
+            if old:
+                state, text = f"upphävd {old[3]}, sista lydelse enligt SFS {old[1]}", old[2]
         external[ident] = [label, state, text, url if url.startswith("http") else SITE + url]
     out = {"rader": found, "utdrag": external}
     (ROOT / "akter.js").write_text(

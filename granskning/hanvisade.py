@@ -317,6 +317,10 @@ GIVEN = [
     ("⟦6 §⟧ Paragrafen, som i nuvarande lydelse betecknas 6 a §", [[LAIF, "K7P6"]], ""),
     ("⟦7 §⟧ I paragrafen görs endast en följdändring", [[LAIF, "K7P7"]], ""),
     ("⟦4 kap. 4 § andra stycket 2⟧ i utredningens förslag", [["SOU-förslag 2013:65", "K4P4"]], ""),
+    ("förutsättningarna enligt ⟦32 § första stycket 1, 3 och 4⟧ inte är uppfyllda", [["tillsynslagen 2026-07-01", "K1aP30"]],
+     "propositionen skriver 32 §; 33 § första stycket 5 hänvisar till 30 § första stycket 1, 3 eller 4"),
+    ("kraven som anges i ⟦2 kap. 2 § första stycket 1⟧ lagen om särskild tillsyn", [["tillsynslagen 2014-08-02", "K2P1"]],
+     "propositionen skriver 2 kap. 2 §, som inte har några punkter; grunden står i 2 kap. 1 § första stycket 1"),
     ("LVM samt ⟦prop. 2018/19:140 avsnitt 11.2⟧", [["avsnitt 2018/19:150", "11.2"]], "propositionen skriver 2018/19:140, som är en skrivelse om statligt ägda bolag"),
     # Delar, avdelningar och kapitel i EU-akter
     ("kraven i ⟦del ett, avdelning II kapitel 2⟧ i den förordningen", [["32013R0575", "h|prt_I.tis_II.cpt_2"]], ""),

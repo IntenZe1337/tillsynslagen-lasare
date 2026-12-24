@@ -1,9 +1,9 @@
 name: Kontrollera granskningsindex
 on:
   push:
-    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
+    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'akter.js', 'hanvisningar.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
   pull_request:
-    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
+    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'akter.js', 'hanvisningar.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
   workflow_dispatch:
     inputs:
       kontrollera_register:
@@ -22,6 +22,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s granskning -v
       - name: Bygg granskningspaket
         env:

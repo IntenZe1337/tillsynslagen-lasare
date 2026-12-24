@@ -4,6 +4,10 @@
 
 ### Tillagt
 
+- 2026-12-24. Omkring 1 100 hänvisningar till som saknade förhandsvisning har fått det. Det gäller stycken och punkter ("andra stycket", "punkt 3"), sidor i äldre propositioner, avsnitt i samma proposition, skäl och bilagor i EU-akter, SOU 2013:65, FFFS och Lagrådets egna lagförslag. Propositionernas sidor och avsnitt visas ordagrant ur riksdagens original. Även övergångsbestämmelserna har fått förhandsvisningar. En felskriven hänvisning i prop. 2020/21:36 (prop. 2018/19:140) leder till rätt proposition med en upplysning om skrivfelet.
+
+- 2026-12-24. Testet `granskning/test_olankade.py` söker igenom hela läsaren efter hänvisningar utan länk, även i offlinefilen.
+
 - 2026-12-24. Drygt 400 hänvisningar i förarbetena som saknade förhandsvisning har fått det, framför allt paragrafer utan lagnamn i propositionernas skäl och i Lagrådets yttranden. Hänvisningar till tillsynslagen och andra lagar visar lydelsen vid förarbetets tid när den finns hos utgivaren. Annars anges vilken lydelse som visas. Lagrådets hänvisningar till det remitterade förslaget visar lagrådsremissens text, märkt som förslag. Även hänvisningar till hela kapitel och till regeringsformen har fått förhandsvisning.
 
 - 2026-12-24. Hänvisningar till hela lagar, kapitel, EU-akter och kommande lydelser i lagtexten har fått förhandsvisning. Detsamma gäller paragrafer, lagar och EU-akter som nämns i författningskommentarer och övriga förarbeten. Rutan visar ordagrann text och anger lydelse. Upphävda paragrafer i LBF visas i sin sista lydelse enligt SFS.

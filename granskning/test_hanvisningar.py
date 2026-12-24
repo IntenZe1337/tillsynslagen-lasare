@@ -35,7 +35,7 @@ class Hanvisningar(unittest.TestCase):
                 for x in node.values() if isinstance(node, dict) else node if isinstance(node, list) else ():
                     walk(x)
 
-        for name in ("lawrecords", "legacy_comments", "comment_source_entries", "prep_material", "comment_reason_sections"):
+        for name in ("lawrecords", "legacy_comments", "comment_source_entries", "prep_material", "comment_reason_sections", "transition_rules"):
             walk(cls.data[name])
 
     def test_varje_lank_traffar_sina_ord(self):
@@ -53,6 +53,13 @@ class Hanvisningar(unittest.TestCase):
         for links in self.acts["rader"].values():
             for _, _, phrase, ids in links:
                 for ident in ids:
+                    section = ident.removeprefix("avsnitt ")
+                    if section != ident and ident not in self.acts["utdrag"]:
+                        # Avsnittet finns redan bland läsarens förarbeten.
+                        rows = [self.data[group].get(section, {}) for group in ("comment_reason_sections", "prep_material")]
+                        self.assertTrue(any(x.get("text") or x.get("excerpt") or x.get("unverified") for x in rows), ident)
+                        self.assertTrue(any(x.get("url") or x.get("unverified") for x in rows), ident)
+                        continue
                     own = re.fullmatch(r"2014:968#(K\w+?)(P\w+)?(?:@([\d-]+))?", ident)
                     if not own:
                         label, _, text, url = self.acts["utdrag"][ident]
@@ -84,6 +91,9 @@ class Hanvisningar(unittest.TestCase):
         self.assertEqual(links["4 kap. 1 §"], ["2014:968#K4P1@2021-06-25"])
 
     def test_forslag_ar_markta(self):
+        for ident, (_, state, _, _) in self.acts["utdrag"].items():
+            if ident.startswith(("lagrådet ", "SOU-förslag ")):
+                self.assertIn("inte gällande rätt", state, ident)
         proposals = {k: v for k, v in self.acts["utdrag"].items() if k.startswith("remiss ")}
         self.assertTrue(proposals)
         for ident, (label, state, _, url) in proposals.items():

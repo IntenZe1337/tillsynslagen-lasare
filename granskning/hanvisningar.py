@@ -21,7 +21,8 @@ from pathlib import Path
 import re
 import sys
 
-from hanvisade import GIVEN
+import forarbetssidor
+from hanvisade import GIVEN, OWNERS
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://intenze1337.github.io/"
@@ -62,6 +63,8 @@ SPECIAL = {
     "2009/78/EG": "32009D0078#",
     "bilaga I, avsnitt A": "32014L0065#h|bilaga I A",
     "bilaga I, avsnitt B": "32014L0065#h|bilaga I B",
+    "bilaga 1": "32013L0036#bI",
+    "avdelning I, del 6": "32013R0575#h|prt_VI.tis_I",
 }
 # Den kommande lydelsen av 8 kap. 12 § lagen om resolution, som 5 b kap. 7 § hänvisar till.
 RESOLUTION = ("2015:1016", "K8P12", "2027-01-11")
@@ -290,6 +293,11 @@ def passages(data, start_of):
         for field in ("text", "excerpt"):
             if x.get(field):
                 out.setdefault(x[field], ("", laws.get(prop), False, x.get("eu") or [], prop, "lagrådet" if council else "förslag" if x.get("kind") == "bill" else "skäl", act))
+    # Övergångsbestämmelserna. Paragraferna avser den lag som ändras.
+    for key, x in data["transition_rules"].items():
+        sfs = key.rpartition("-")[0]
+        sfs = "2014:968" if sfs == "2014:969" else sfs
+        out.setdefault(x["text"], ("", sfs, True, [], "", "kommentar", sfs))
     return [(text, *rest) for text, rest in out.items()]
 
 
@@ -321,14 +329,14 @@ def main():
             hits = build.line(text, place, own, options.day, context)
             for phrase, ident in SPECIAL.items():
                 for m in re.finditer(r"(?<![\w/])" + re.escape(phrase) + r"(?!\w)", text):
-                    card = annex(build.texts, ident[-1]) if "|" in ident else build.texts.card(*ident.split("#"))
+                    card = annex(build.texts, ident[-1]) if "h|bilaga" in ident else build.texts.card(*ident.split("#"))
                     if not card:
                         raise SystemExit("Saknas i källan: " + phrase)
                     build.external[ident] = card
                     hits.append((m.start(), phrase, [ident]))
             for start, phrase, ids in sorted(hits, key=lambda x: (x[0], -len(x[1]))):
                 # Paragrafer och artiklar har redan daterade länkar i läsaren.
-                if start < end or not all(re.search(r"#(?:K\d+[a-z]?|h\|.*)?$", i) for i in ids):
+                if start < end or not all(re.search(r"#(?:K\d+[a-z]?|h\|.*|b[IVX]+)?$", i) for i in ids):
                     continue
                 ids = list(dict.fromkeys(ids))
                 links.append([start, start + len(phrase), phrase, ids])
@@ -348,6 +356,20 @@ def main():
     extracts = json.loads((ROOT / "granskning" / "utdrag.json").read_text("utf-8"))
     aid = preparations(forarbeten, options.portal.resolve(), options.cache, options.day, build.texts, data)
     prepared, used = 0, set()
+    pages, own_text = forarbetssidor.Sources(options.cache), {}
+    known = {key for group in ("prep_material", "comment_reason_sections") for key, x in data[group].items() if x.get("text") or x.get("excerpt") or x.get("unverified")}
+    # Målet för en felskriven hänvisning i prop. 2020/21:36, se hanvisade.py.
+    extracts["avsnitt 2018/19:150#11.2"] = pages.external[pages.section("2018/19:150", "11.2", known)]
+    entries = {**data["comment_source_entries"], **data["prep_material"]}
+    owned = {entries[key]["text"]: target for key, target in OWNERS.items()}
+    for row in data["lawrecords"]:
+        # En ändring som ersattes innan den trädde i kraft.
+        for v in row["superseded"]:
+            for x in data["legacy_comments"].get(row["id"], []):
+                if x["sfs"] == v["sfs"] and not any(o["sfs"] == v["sfs"] for o in row["versions"]):
+                    name = re.sub(r"K(\d+)([a-z]?)P(\d+)([a-z]?)", lambda m: f"{m[1]} {m[2]} kap. {m[3]} {m[4]} §".replace("  ", " "), row["id"])
+                    extracts[f"ersatt {row['id']}@{v['sfs']}"] = [f"{name} tillsynslagen enligt SFS {v['sfs']}", "trädde inte i kraft i denna lydelse", v["text"], x["url"]]
+                    owned[x["text"]] = ("ersatt", f"{row['id']}@{v['sfs']}")
 
     def dated(ident, day, reasons):
         """Paragrafen i lydelsen den dagen. En ny paragraf som skälen nämner visas i sin första lydelse."""
@@ -429,7 +451,33 @@ def main():
                 links.append([low, high, text[low:high], list(dict.fromkeys(ids))])
                 seen.update(ids)
             at += len(part)
+        # Lagen själv nämnd med nummer visas med sin första paragraf.
+        for m in re.finditer(r"[Ll]agen\s+\(2014:968\)", text):
+            if not any(a < m.end() and m.start() < b for a, b in taken):
+                taken.append(m.span())
+                links.append([*m.span(), m[0], [dated("K1P1", day, reasons)]])
+        for start, phrase, ids in pages.links(text, prop, known, extracts):
+            low, high = start, start + len(phrase)
+            if not any(a < high and low < b for a, b in taken):
+                taken.append((low, high))
+                links.append([low, high, phrase, ids])
+                seen.update(i for i in ids if i in pages.external)
+        if text in owned:
+            act_of, target = owned[text]
+            if ":" in act_of and " " not in act_of:
+                now = aid.section(act_of, target, day)
+                with aid.on(aid.eve):
+                    before = aid.section(act_of, target, day)
+                idents = [now, before]
+            else:
+                idents = [f"{act_of}{' ' if act_of == 'ersatt' else '#'}{target}"]
+                aid.external[idents[0]] = extracts[idents[0]]
+            if not idents[0]:
+                raise SystemExit(f"Paragrafen saknas: {act_of} {target}")
+            own_text[key] = [i for i in idents if i]
+            seen.update(own_text[key])
         if links:
+            links.sort()
             found[key] = links
             shown[text] = ("förarbete " + name + " " + act, links)
             prepared += len(links)
@@ -445,16 +493,16 @@ def main():
     for ident in sorted(seen):
         if ident.startswith(OWN + "#"):
             continue
-        label, state, text, url = (build.external.get(ident) or aid.external[ident])
+        label, state, text, url = (build.external.get(ident) or aid.external.get(ident) or pages.external[ident])
         external[ident] = [label, state, text, url if url.startswith("http") else SITE + url]
-    out = {"rader": found, "utdrag": external}
+    out = {"rader": found, "egna": own_text, "utdrag": external}
     (ROOT / "akter.js").write_text(
         "// Skapad av granskning/hanvisningar.py. Utdragen är ordagranna.\nwindow.TILLSYN_AKTER="
         + json.dumps(out, ensure_ascii=False, indent=0) + ";\n",
         "utf-8", newline="\n",
     )
     print(sum(map(len, found.values())), "hänvisningar,", len(external), "utdrag")
-    print("\n".join(dict.fromkeys(build.missing + aid.missing)))
+    print("\n".join(dict.fromkeys(build.missing + aid.missing + pages.missing)))
     if options.lista:
         for ident, links in shown.values():
             for start, _, phrase, ids in links:

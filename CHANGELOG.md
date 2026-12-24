@@ -4,7 +4,7 @@
 
 ### Tillagt
 
-- 2026-12-24. Hänvisningar till hela lagar, kapitel, EU-akter och kommande lydelser i lagtexten har fått förhandsvisning. Detsamma gäller paragrafer, lagar och EU-akter som nämns i författningskommentarer och övriga förarbeten. Rutan visar ordagrann text och anger lydelse.
+- 2026-12-24. Hänvisningar till hela lagar, kapitel, EU-akter och kommande lydelser i lagtexten har fått förhandsvisning. Detsamma gäller paragrafer, lagar och EU-akter som nämns i författningskommentarer och övriga förarbeten. Rutan visar ordagrann text och anger lydelse. Upphävda paragrafer i LBF visas i sin sista lydelse enligt SFS.
 
 - 2026-12-23. Arbetsflödet Källkontroll jämför varje morgon med Regeringskansliets SFS-register och larmar vid nya eller ändrade poster.
 

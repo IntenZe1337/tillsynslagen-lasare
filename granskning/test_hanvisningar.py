@@ -1,0 +1,70 @@
+import json
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def value(name):
+    source = (ROOT / name).read_text("utf-8")
+    return json.loads(source[source.index("={") + 1 : source.rindex("}") + 1])
+
+
+def fingerprint(text):
+    number = 2166136261
+    raw = text.encode("utf-16-le")
+    for i in range(0, len(raw), 2):
+        number = (number ^ int.from_bytes(raw[i : i + 2], "little")) * 16777619 & 0xFFFFFFFF
+    return number
+
+
+class Hanvisningar(unittest.TestCase):
+    """Länkarna i akter.js ska träffa rätt ord och alltid ha ett innehåll att visa."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data, cls.acts = value("data.js"), value("akter.js")
+        cls.texts = {}
+
+        def walk(node):
+            if isinstance(node, str):
+                for text in {node, *node.split("\n")}:
+                    cls.texts[f"{len(text)}-{fingerprint(text)}"] = text
+            else:
+                for x in node.values() if isinstance(node, dict) else node if isinstance(node, list) else ():
+                    walk(x)
+
+        for name in ("lawrecords", "legacy_comments", "comment_source_entries", "prep_material", "comment_reason_sections"):
+            walk(cls.data[name])
+
+    def test_varje_lank_traffar_sina_ord(self):
+        for key, links in self.acts["rader"].items():
+            text, end = self.texts[key], 0
+            for start, stop, phrase, ids in links:
+                self.assertGreaterEqual(start, end, text[:60])
+                self.assertEqual(text[start:stop], phrase)
+                self.assertTrue(ids)
+                end = stop
+
+    def test_varje_mal_har_innehall(self):
+        versions = {row["id"]: row["versions"] for row in self.data["lawrecords"]}
+        chapters = {"K" + row["c"] for row in self.data["lawrecords"]}
+        for links in self.acts["rader"].values():
+            for _, _, phrase, ids in links:
+                for ident in ids:
+                    own = re.fullmatch(r"2014:968#(K\w+?)(P\w+)?(?:@([\d-]+))?", ident)
+                    if not own:
+                        label, _, text, url = self.acts["utdrag"][ident]
+                        self.assertTrue(label and text.strip(), ident)
+                        self.assertTrue(url.startswith("https://"), ident)
+                    elif own[2]:
+                        self.assertTrue(any(v["from"] <= own[3] for v in versions[own[1] + own[2]]), (phrase, ident))
+                    else:
+                        self.assertIn(own[1], chapters)
+
+    def test_hanvisning_i_parentes_foljer_lagen_som_namns(self):
+        rows = [x for name, xs in self.data["legacy_comments"].items() if name == "K1aP26" for x in xs]
+        ids = {i for x in rows for link in self.acts["rader"].get(f"{len(x['text'])}-{fingerprint(x['text'])}", []) for i in link[3]}
+        self.assertIn("2004:297#K10P19", ids)
+        self.assertFalse([i for i in ids if i.startswith(("2014:968#K10", "2014:968#K12"))])

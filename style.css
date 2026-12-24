@@ -207,8 +207,8 @@ dialog:has(.reading-history) #dialog-body>h2{font-size:clamp(1.35rem,3.8vw,1.9re
 .reading-reused,.reading-brief .notice{font-size:.86rem;margin:.3rem 0;color:var(--muted)}
 .reading-law{font-size:.84rem;margin-top:.45rem;color:var(--green)}
 .reading-law .legal{padding:.5rem .75rem;margin:.4rem 0 0;border-left:2px solid var(--line);color:var(--ink);background:var(--bg)}
-.eu-cite{color:var(--green);text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:.16em}
-.eu-cite:hover,.eu-cite:focus-visible{text-decoration-style:solid}
+.eu-cite,.act-cite{color:var(--green);text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:.16em}
+.eu-cite:hover,.eu-cite:focus-visible,.act-cite:hover,.act-cite:focus-visible{text-decoration-style:solid}
 #eu-peek{position:fixed;inset:auto;margin:0;padding:0;width:min(36rem,calc(100vw - 16px));max-height:calc(100dvh - 16px);border:1px solid var(--line);border-radius:.7rem;background:var(--surface);color:var(--ink);box-shadow:0 .45rem 1.65rem #102a203a;overflow:hidden;font: .94rem/1.48 system-ui,sans-serif}
 #eu-peek .eu-head{height:auto;min-height:0;padding:.58rem .8rem;align-items:flex-start;border-radius:.7rem .7rem 0 0;background:var(--wash);gap:.45rem}
 .eu-head h3{margin:0 0 .22rem;color:var(--green);font:680 1.02rem/1.24 system-ui,sans-serif}

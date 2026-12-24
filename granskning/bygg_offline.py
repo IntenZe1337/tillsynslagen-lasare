@@ -1,7 +1,7 @@
 """Bygg offline.html av index.html och de filer som sidan laddar.
 
 Körs efter ändringar i index.html, style.css, data.js, law-citations-data.js,
-law-citations.js, app.js, utredningar.js eller underlag.dat samt vid ändringar av reservkopior i sfs/:
+law-citations.js, akter.js, app.js, utredningar.js eller underlag.dat samt vid ändringar av reservkopior i sfs/:
 
     python granskning/bygg_offline.py
     python granskning/bygg_offline.py --kontrollera   # avvikelse ger felkod 1

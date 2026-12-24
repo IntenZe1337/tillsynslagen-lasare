@@ -1,6 +1,18 @@
 const lawCitations=window.TILLSYN_LAW_CITATIONS;
 const acts=window.TILLSYN_AKTER||{rader:{},utdrag:{}},actLines=acts.rader;
 // Samma textnyckel som regulationLinks i app.js.
+// "avsnitt 2020/21:36/7.6" finns ofta redan bland läsarens förarbeten.
+function prepExtract(id){
+ if(acts.utdrag[id])return acts.utdrag[id];
+ const key=id.replace(/^avsnitt /,''),rows=[data.comment_reason_sections?.[key],data.prep_material[key]],x=rows.find(x=>x?.text||x?.excerpt)||rows.find(Boolean);
+ const [,prop,sec]=key.match(/^(.+)\/([\d.]+)$/),full=data.prep_material[key];
+ if(x.unverified){
+  const sibling=Object.values(data.comment_reason_sections).find(y=>y.prop===prop&&y.url);
+  return ['Prop. '+prop+' avsnitt '+sec,'avsnittsnumret kunde inte beläggas i propositionen',x.note||'Avsnittsnumret står i författningskommentaren men kunde inte beläggas i den publicerade propositionen.',sibling.url.split('#')[0]];
+ }
+ const text=full?.text||x.excerpt||x.text||'',title=x.title||x.heading?.replace(/^Avsnitt [\d.]+ · /,'')||'';
+ return ['Prop. '+prop+' avsnitt '+sec+(title?' · '+title:''),x.excerptTruncated&&!full?.text?'utdrag, avsnittet fortsätter i propositionen':'',text,x.url];
+}
 // Hänvisningar i förarbetena som inte redan har en länk. Lydelsen anges alltid i rutan.
 function prepActs(text,taken){
  return (actLines[textKey(text)]||[]).flatMap(([lo,hi,phrase,ids])=>{
@@ -12,7 +24,95 @@ function prepActs(text,taken){
   }
   const chapters=ids.map(x=>x.match(/^(2014:968#(K\w+))@(.+)$/));
   if(chapters[0])return [[lo,hi,refAnchor(phrase,['akt',phrase,chapters[0][3],chapters.map(m=>m[1])],dateLink(chapters[0][2],'~global',chapters[0][3]),'act-cite')]];
-  return [[lo,hi,refAnchor(phrase,['akt',phrase,'',ids],acts.utdrag[ids[0]][3],'act-cite')]];
+  return [[lo,hi,refAnchor(phrase,['akt',phrase,'',ids],prepExtract(ids[0])[3],'act-cite')]];
+ });
+}
+// Stycken och punkter. "4 § första stycket 2" blir en länk. Ett stycke eller en punkt
+// utan paragraf hör till den egna paragrafen, om inte nästa hänvisning tar vid direkt.
+const ORDINAL='(?:första|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde|nionde|tionde|sista)';
+const PART_NUMBER='\\d+(?!\\d)(?:[a-z](?![a-zåäö])| (?!i [a-zåäö])[a-z](?![a-zåäö]))?';
+const PART_LIST=PART_NUMBER+'(?:(?:[–-]|, | och | eller | samt | respektive )'+PART_NUMBER+'(?! ?(?:§|kap\\.)))*';
+const styckePattern=ORDINAL+'(?:(?:[–-]|, | och | eller | samt | respektive )'+ORDINAL+')* stycke(?:t|na|n)(?![a-zåäö])(?: '+PART_LIST+'(?! ?(?:§|kap\\.|(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)))(?![\\d:/.]\\d))?(?: '+ORDINAL+' (?:meningen|strecksatsen))?';
+const punktPattern='(?:[Pp]unkt(?:en|erna)? '+PART_LIST+'(?![\\d:/]))';
+const attachedPart=new RegExp('^,? (?:'+styckePattern+'|'+punktPattern+')');
+const ownPart=new RegExp('(?<![\\wåäö])(?:'+styckePattern+'|'+punktPattern+')','gi');
+function partLinks(text,refs,own){
+ refs=[...refs].sort((a,b)=>a[0]-b[0]).map(r=>[...r]);
+ const out=[];let pos=0;
+ refs.forEach((r,i)=>{
+  if(r[0]<pos)return;
+  const tail=/<\/a>$/.test(r[2])&&/(?:§|\d|\d ?[a-z]|§§)$/.test(text.slice(r[0],r[1]))&&!/\d{4}[:/]\d+$|\/\d+$/.test(text.slice(r[0],r[1]))&&attachedPart.exec(text.slice(r[1],Math.min(r[1]+160,refs[i+1]?.[0]??Infinity)));
+  if(tail&&!refs.some(([a,b],j)=>j!==i&&a<r[1]+tail[0].length&&b>r[1])){r[2]=r[2].replace(/<\/a>$/,e(tail[0])+'</a>');r[1]+=tail[0].length;}
+  out.push(r);pos=r[1];
+ });
+ const extra=[];
+ for(const m of text.matchAll(ownPart)){
+  const lo=m.index,hi=lo+m[0].length;
+  if(out.some(([a,b])=>a<hi&&lo<b))continue;
+  // "första stycket i 3 §" och "punkt 2 i artikel 4" följer den angivna bestämmelsen.
+  const next=out.find(([a])=>a>=hi),gap=next&&text.slice(hi,next[0]);
+  if(next&&/^ i (?:den |samma )?$/.test(gap)&&/^<a /.test(next[2])){extra.push([lo,hi,next[2].replace(/>[^<]*<\/a>$/,'>'+e(m[0])+'</a>')]);continue;}
+  // "artikel 27j.1 första stycket a och andra stycket i direktivet" gäller samma artikel.
+  const before=text.slice(0,lo),last=out.filter(([,b])=>b<=lo).at(-1),link=last&&text.slice(last[1],lo);
+  if(last&&/^<a /.test(last[2])&&/^(?: [a-z]\b)?(?:(?:, | och | eller |[–-])[a-z]\b)*(?:,| och| eller| samt) $/.test(link)&&/^(?:[).,;]| i (?!paragrafen|denna))/.test(text.slice(hi))){extra.push([lo,hi,last[2].replace(/>[^<]*<\/a>$/,'>'+e(m[0])+'</a>')]);continue;}
+  // En artikel som saknar länk får inte ge stycket ett mål i den egna paragrafen.
+  if(/artik(?:el|eln|larna|lar) [\da-z.,–\- ]{1,60}$/.test(before)&&!last)continue;
+  const target=own&&own(text,lo,hi,/(?:nuvarande|hittillsvarande) $/i.test(before));
+  if(target)extra.push([lo,hi,target(m[0])]);
+ }
+ return out.concat(extra).sort((a,b)=>a[0]-b[0]);
+}
+const ownLaw=(ids,date)=>phrase=>refAnchor(phrase,['sw',phrase,date,[].concat(ids)],dateLink([].concat(ids)[0],'~global',date),'act-cite');
+// Vilken paragraf en kommentar eller ett yttrande gäller. Lydelsen är den som ändringen gav.
+let prepOwners,commentCopies;
+const oneLine=s=>s.replace(/\s+/g,' ');
+function readPrepOwners(){
+ prepOwners=new Map();commentCopies=[];
+ const add=(text,id,sfs)=>{
+  if(!text)return;
+  const v=(lookup.get(id)?.versions||[]).find(x=>x.sfs===sfs&&x.text&&x.change!=='repeal');
+  if(!v)return;
+  // Samma kommentar kan gälla två paragrafer. Då visas båda.
+  const [ids=[]]=prepOwners.get(text)||[];
+  prepOwners.set(text,[[...new Set([...ids,id])],v.from]);
+ };
+ for(const [key,rows] of Object.entries(data.legacy_comments))for(const s of rows){
+  // "Avser dåvarande 1 kap. 5 §": paragrafen hade ett annat nummer när kommentaren skrevs.
+  const then=/dåvarande (\d+) kap\. (\d+) §/.exec(s.label||'');
+  add(s.text,then?'K'+then[1]+'P'+then[2]:key.replace(/-.*/,''),s.sfs);commentCopies.push(s);
+ }
+ for(const [key,x] of Object.entries(data.comment_source_entries)){
+  if(x.targetLawId)add(x.text,x.targetLawId,x.targetSfs);
+  // Ett lagförslag som antogs med samma lydelse, till exempel bill:H103228:2.1:K2P1p3.
+  const bill=x.kind==='bill'&&x.enacted?.text===x.text&&/:(K\w+?P\d+)p\d+$/.exec(key);
+  if(bill)add(x.text,bill[1],x.enacted.source.replace('SFS ',''));
+ }
+}
+function prepOwner(text){
+ if(!prepOwners)readPrepOwners();
+ const act=acts.egna?.[textKey(text)];
+ if(act)return (t,lo,hi,earlier)=>{
+  const target=earlier?act[1]:act[0];
+  return target?phrase=>refAnchor(phrase,['akt',phrase,'',[target]],acts.utdrag[target][3],'act-cite'):null;
+ };
+ const [ids,date]=prepOwners.get(text)||[];
+ return ids?.length<3?(t,lo,hi,earlier)=>{
+  const day=earlier?dateBefore(date):date;
+  return ids.every(id=>showVersion(lookup.get(id),day)?.text)?ownLaw(ids,day):null;
+ }:null;
+}
+// En kommentar som öppnas från en annan paragraf har samma EU-länkar som på sin egen plats.
+function copiedEu(text){
+ if(!prepOwners)readPrepOwners();
+ const flat=oneLine(text);
+ const s=commentCopies.find(s=>s.eu?.length&&oneLine(s.text).includes(flat));
+ if(!s)return [];
+ // Läget räknas i tecken utan blanktecken, som är det enda som skiljer texterna åt.
+ const bare=t=>t.replace(/\s/g,''),shift=bare(s.text).indexOf(bare(text)),places=[];
+ for(let i=0;i<text.length;i++)if(/\S/.test(text[i]))places.push(i);
+ return s.eu.flatMap(([lo,hi,k])=>{
+  const a=bare(s.text.slice(0,lo)).length-shift,b=a+bare(s.text.slice(lo,hi)).length;
+  return a>=0&&b<=places.length?[[places[a],places[b-1]+1,k]]:[];
  });
 }
 const textKey=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return s.length+'-'+(h>>>0);};
@@ -409,7 +509,8 @@ function sourceReferences(t,date,provisionId){
   const href=own[0]?dateLink('K'+own[0],'~global',date):acts.utdrag[ids[0]][3];
   refs.push([lo,hi,refAnchor(phrase,['akt',phrase,date,ids],href,'act-cite')]);
  }
- return refs.sort((a,b)=>a[0]-b[0]);
+ const own=lookup.has(provisionId)&&(()=>ownLaw(provisionId,date));
+ return partLinks(t,refs,own);
 }
 function chapterRows(chapter,date){
  return data.lawrecords.filter(row=>row.c===chapter).map(row=>[row,showVersion(row,date)]).filter(([,v])=>v?.text&&v.change!=='repeal');
@@ -425,13 +526,13 @@ function actPreview([phrase,date,ids]){
    const name=chapterTitle(chapter,day)+(day===date?'':' · från '+day);
    return {label:name,html:'<h4>'+e(name)+'</h4><div class="eu-law">'+rows.map(([row,v])=>'<p><a data-law-go href="'+e(dateLink(row.id,'~global',day))+'">'+e(row.n)+' §</a>'+(v.h?' · '+e(v.h):'')+'</p>').join('')+'</div>'};
   }
-  const [name,state,text,url]=acts.utdrag[key];
-  const site=url.includes('riksdagen')?'hos riksdagen':url.includes('eur-lex')?'i EUR-Lex':url.includes('fi.se')?'hos Finansinspektionen':url.includes('rkrattsdb')||url.includes('svenskforfattningssamling')?'i SFS':'i Bankrätt';
+  const [name,state,text,url]=prepExtract(key);
+  const site=url.includes('riksdagen')?'hos riksdagen':url.includes('eur-lex')?'i EUR-Lex':url.includes('fi.se')?'hos Finansinspektionen':url.includes('eba.europa')?'hos EBA':url.includes('rkrattsdb')||url.includes('svenskforfattningssamling')?'i SFS':'i Bankrätt';
   const older=!date?!/^\d{4}:\d+#/.test(key)||state.includes('upphävd')?'':'<p class="eu-note">Förarbetet kan avse en annan lydelse än den som visas.</p>':date<TODAY?'<p class="eu-note">Utdraget visar den angivna lydelsen, inte lydelsen den '+e(date)+'.</p>':'';
-  return {label:name,html:'<h4>'+e(name)+'</h4><p class="eu-meta">'+e(/^\d{4}-/.test(state)?'lydelse '+state:state)+'</p>'+older+
+  return {label:name,html:'<h4>'+e(name)+'</h4><p class="eu-meta">'+e(/^\d{4}-/.test(state)?'lydelse '+state:state||'ordagrant ur originalet')+'</p>'+older+
    '<div class="eu-law">'+text.split('\n').filter(Boolean).map(x=>'<p>'+e(x)+'</p>').join('')+'</div><p>'+orig(url,'Öppna '+site)+'</p>'};
  });
- return {citation:phrase,meta:ids[0].startsWith('remiss')?'Förslag i lagrådsremiss':/^(not |FFFS )?\d{4}:\S*P/.test(ids[0])?'Hänvisad paragraf':ids[0].startsWith('2014:968#')?'Tillsynslagen · '+formatDate(date):'Hänvisad rättsakt',notes:'',options};
+ return {citation:phrase,meta:/^(Prop|avsnitt|SOU|bet|rskr)/.test(ids[0].replace('not ',''))?'Hänvisat förarbete':/^lagrådet/.test(ids[0])?'Lagrådets förslag':/^SOU-förslag/.test(ids[0])?'Utredningens förslag':ids[0].startsWith('remiss')?'Förslag i lagrådsremiss':/^(not |FFFS )?\d{4}:\S*P/.test(ids[0])?'Hänvisad paragraf':ids[0].startsWith('2014:968#')?'Tillsynslagen · '+formatDate(date):'Hänvisad rättsakt',notes:'',options};
 }
 function rawLawText(t,date,provisionId){
  const refs=sourceReferences(t,date,provisionId);

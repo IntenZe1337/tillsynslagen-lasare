@@ -176,7 +176,7 @@ function transitionHtml(r,open=false){
   const attrs=older?.id===r.id?' data-act="edition" data-id="'+r.id+'" data-version="'+e(older.key)+'"':'';
   const labelLink=link?(older?'Visa tidigare lydelse':'Visa dåvarande lydelse')+' av '+label(lookup.get(link.id)):'';
   return '<section class="transition-rule"><h4>'+e(tr.title)+'</h4><p>'+e(tr.summary)+'</p>'+
-   '<blockquote>'+e(tr.text)+'</blockquote>'+
+   '<blockquote>'+linkedReasonText(tr.text)+'</blockquote>'+
    '<p class="transition-links">'+orig(tr.url,tr.source)+[].concat(tr.prop||[]).map(p=>' · '+orig(p.url,p.label)).join('')+
    (href?' · <a href="'+e(href)+'"'+attrs+'>'+e(labelLink)+'</a>':'')+'</p></section>';
  }).join('')+'</div></details>';
@@ -494,12 +494,12 @@ function regulationPreview(ref){
   options:ref.items.map(item=>({label:'Artikel '+item.id.split('/')[1],get html(){return regulationArticle(ref,item);}}))};
 }
 function euLinks(text,refs=[]){
- const directives=refs.flatMap(([lo,hi,k])=>{
+ const directives=(refs?.length?refs:copiedEu(text)).flatMap(([lo,hi,k])=>{
   const ref=data.directive_previews[k],first=ref?.items?.[0],source=first?data.directive_articles[first.id]?.url:ref?.url;
   return source?[[lo,hi,'<a class="eu-cite" data-eu-ref="'+e(k)+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(text.slice(lo,hi))+'</a>']]:[];
  });
  const known=directives.concat(regulationLinks(text));
- return known.concat(prepActs(text,known)).sort((a,b)=>a[0]-b[0]);
+ return partLinks(text,known.concat(prepActs(text,known)),prepOwner(text));
 }
 function linkedRange(text,lo,hi,refs){
  let html='',pos=lo;
@@ -525,12 +525,13 @@ function linkedReasonText(text,eu,from=0){
  return html;
 }
 function linkedComment(s){
- const eu=euLinks(s.text,s.eu);
  const reasons=[...(s.reasonRefs||[]),...(s.sourceRefs||[])].map(([lo,hi,keys])=>{
   const panel='comment-reason-'+ ++reasonPanelSerial;
   const tag='<button type="button" class="reason-cite" aria-expanded="false" aria-controls="'+panel+'" data-reason-panel="'+panel+'">'+e(s.text.slice(lo,hi))+'</button>';
   return [lo,hi,tag,panel,keys];
  });
+ // Knappar till överväganden och kommentarer går före en länk på samma plats.
+ const eu=euLinks(s.text,s.eu).filter(([a,b])=>!reasons.some(([lo,hi])=>lo<b&&a<hi));
  const refs=[...eu,...reasons].sort((a,b)=>a[0]-b[0]);
  const render=(lo,hi,rs)=>linkedRange(s.text,lo,hi,rs);
  if(!reasons.length)return render(0,s.text.length,refs);

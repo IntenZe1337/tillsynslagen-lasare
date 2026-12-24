@@ -498,7 +498,8 @@ function euLinks(text,refs=[]){
   const ref=data.directive_previews[k],first=ref?.items?.[0],source=first?data.directive_articles[first.id]?.url:ref?.url;
   return source?[[lo,hi,'<a class="eu-cite" data-eu-ref="'+e(k)+'" href="'+e(source)+'" aria-haspopup="dialog">'+e(text.slice(lo,hi))+'</a>']]:[];
  });
- return directives.concat(regulationLinks(text)).sort((a,b)=>a[0]-b[0]);
+ const known=directives.concat(regulationLinks(text));
+ return known.concat(prepActs(text,known)).sort((a,b)=>a[0]-b[0]);
 }
 function linkedRange(text,lo,hi,refs){
  let html='',pos=lo;
@@ -1412,7 +1413,7 @@ function showEU(anchor,pin=false){
  let preview=regulation?regulationPreview(regulation):row?tablePreview(row):null;
  if(anchor.dataset.lawCite){
   const [kind,...bits]=JSON.parse(anchor.dataset.lawCite);
-  preview=kind==='eu'?lawEUPreview(bits):kind==='definition'?termPreview(bits):swLawPreview(bits);
+  preview=kind==='eu'?lawEUPreview(bits):kind==='akt'?actPreview(bits):kind==='definition'?termPreview(bits):swLawPreview(bits);
  }
  if(!ref&&!preview)return;
  const host=anchor.closest('dialog[open]')||document.body;

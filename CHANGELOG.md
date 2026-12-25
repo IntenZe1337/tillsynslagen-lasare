@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-25. Menyn har fått posten **Lexikon**, som leder till sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) i Bankrätt.
+
 - 2026-12-25. Hänvisningen till SFS 2013:1112 i prop. 2013/14:228 avsnitt 6.5 har fått förhandsvisning. Den visar 4 § i instruktionen för Finansinspektionen i den lydelsen, hämtad från lagen.nu.
 
 - 2026-12-25. Fler äldre lydelser av paragrafer i andra lagar visas i förhandsvisningen. Rutan anger proposition och sida, eller lagen.nu när lydelsen inte har kunnat jämföras med en proposition.

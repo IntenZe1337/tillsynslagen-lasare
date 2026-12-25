@@ -117,7 +117,7 @@ aside{position:sticky;top:7rem;max-height:calc(100vh - 8rem);overflow:auto;paddi
 }
 @media(max-width:555px){
  .identity{width:100%;justify-content:space-between}
- header .portal{order:0;gap:4px 10px;font-size:.81rem;justify-content:space-between}
+ header .portal{order:0;gap:4px 6px;font-size:.81rem;justify-content:space-between}
  header nav:last-child{width:100%;justify-content:space-between}
  header nav button{flex:auto}
  .mast{padding-block:8px}

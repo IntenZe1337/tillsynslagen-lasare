@@ -243,8 +243,8 @@ def preparations(forarbeten, portal, cache, day, texts, data):
             with self.on(self.eve if self.before and sfs == "2004:297" else None):
                 ident = super().section(sfs, name, day)
             end = self.ended.get(name)
-            if ident and sfs == "2004:297" and "@" in ident and end and "upphävd" not in self.external[ident][1]:
-                self.external[ident][1] += f", upphävd {end}"
+            if ident and sfs == "2004:297" and "@" in ident and end:
+                self.external[ident][1] = self.external[ident][1].split(", upphävd ")[0] + f", upphävd {end}"
             return ident
 
     build = Builder(cache, day, texts)

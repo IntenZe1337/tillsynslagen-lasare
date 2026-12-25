@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-25. Menyn har fått posten **Lexikon**, som leder till sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) i Bankrätt.
+
 - 2026-12-25. Paragrafer i andra lagar som har upphävts eller ändrats sedan förarbetet skrevs visas i den lydelse som gällde då. Flera texter som tidigare var hämtade från lagen.nu är ersatta med SFS-trycken. En hänvisning till flera paragrafer omfattar inte paragrafer som infördes senare.
 
 - 2026-12-25. Rättat: 19 § förordningen (2014:993) visas i lydelsen enligt SFS 2026:220 för tiden från den 1 april 2026. 6 kap. 2 c § LBF visades med texten från 2 b §.

@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-25. Fler äldre lydelser av paragrafer i andra lagar visas i förhandsvisningen. Rutan anger proposition och sida, eller lagen.nu när lydelsen inte har kunnat jämföras med en proposition.
+
 - 2026-12-24. Äldre lydelser av paragrafer i andra lagar visas i förhandsvisningen av hänvisningar i förarbetena när en proposition återger dem. Rutan anger propositionen och länkar till sidan.
 
 - 2026-12-24. Två paragrafer som förarbetena anger med fel nummer visar rätt bestämmelse med en upplysning. Det gäller 32 § i kommentaren till 1 a kap. 33 § (30 §) och 2 kap. 2 § i prop. 2013/14:228 avsnitt 11.3.1 (2 kap. 1 §).

@@ -129,7 +129,7 @@ class Filialer22(unittest.TestCase):
     def test_exakt_stycke_och_resolutionslag(self):
         script = r"""
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const box={window:{},e:s=>s,lookup:new Map(),orig:(url,label)=>url+label};
+const box={window:{},e:s=>s,lookup:new Map(),showVersion:()=>null,orig:(url,label)=>url+label};
 for(const file of ['data.js','law-citations-data.js','law-citations.js'])
   vm.runInNewContext(fs.readFileSync(file,'utf8'),box);
 const d=box.window.TILLSYN_LAW_CITATIONS;

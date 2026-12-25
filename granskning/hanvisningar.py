@@ -167,15 +167,20 @@ def given(build, text, used, extracts):
                     yield m.start(2 * n + 2), m[2 * n + 2], ids
 
 
-def annex(texts, section):
-    """Ett avsnitt i bilaga I till direktiv 2014/65/EU."""
+def annex(build, section, row, day):
+    """Ett avsnitt i bilaga I till direktiv 2014/65/EU, i den lydelse som lagen anger."""
+    import eurattsakter
+
     code = "32014L0065"
+    name = eurattsakter.locked(OWN, code, row, day)
+    texts = build.edition(code, name) if name else build.texts
     rows = [t for _, t in texts.load(code)[1]["bI"]]
     start = next(i for i, t in enumerate(rows) if re.match(rf"(?i)avsnitt {section}\b", t))
     end = next(i for i, t in enumerate(rows) if i > start and re.match(r"(?i)avsnitt [A-D]\b", t))
-    url = "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:" + SOURCES[code]
-    name = f"Bilaga I, avsnitt {section}, till direktiv 2014/65/EU"
-    return [name, texts.state(code), "\n".join(rows[start + 1 : end]), url]
+    label = f"Bilaga I, avsnitt {section}, till direktiv 2014/65/EU"
+    state = f"lydelse {texts.state(code)}, som lagen hänvisar till" if name else texts.state(code)
+    url = "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:" + texts.current(code)
+    return [label, state, "\n".join(rows[start + 1 : end]), url]
 
 
 def fingerprint(text):
@@ -248,7 +253,6 @@ def preparations(forarbeten, portal, cache, day, texts, data):
             return ident
 
     build = Builder(cache, day, texts)
-    build.original, build.editions = forarbeten.Original(cache), {}
     source = (portal / "lagar" / "lbf.kallor.js").read_text("utf-8")
     history = json.JSONDecoder().raw_decode(source[source.index("{\n") :])[0]
     build.archive = forarbeten.archives(ROOT, {"lbf": history})
@@ -304,7 +308,7 @@ def passages(data, start_of):
 def lines(data):
     for row in data["lawrecords"]:
         for version in row["versions"] + row["superseded"]:
-            yield row, (version.get("text") or "").split("\n")
+            yield row, version, (version.get("text") or "").split("\n")
 
 
 def main():
@@ -313,26 +317,37 @@ def main():
     cli.add_argument("--cache", type=Path, required=True)
     cli.add_argument("--day", default="2026-12-24")
     cli.add_argument("--lista", action="store_true")
+    cli.add_argument("--behov", type=Path, help="samla kapitel och dagar till portalens aldre_innehall.py")
     options = cli.parse_args()
     options.cache.mkdir(parents=True, exist_ok=True)
     tool, acts, forarbeten = portal(options.portal.resolve())
     source = (ROOT / "data.js").read_text("utf-8")
     data = json.loads(source[source.index("=") + 1 : source.rindex("}") + 1])
-    build = tool.Builder(options.cache, options.day, acts.Texts(options.cache))
+    build = tool.Builder(options.cache, options.day, acts.Texts(options.cache, day=options.day))
     own = tool.Law(OWN, tool.download(OWN, options.cache))
+    # Äldre lagtext avser andra författningar i lydelsen när paragrafen fick sin lydelse.
+    # Gällande och kommande lagtext avser dem i dagens lydelse, om lagen inte anger en annan.
+    aid = preparations(forarbeten, options.portal.resolve(), options.cache, options.day, build.texts, data)
     found, seen, shown = {}, set(), {}
-    for row, texts in lines(data):
+    for row, version, texts in lines(data):
         context = {}
+        old = (version.get("until") or "9999") <= options.day
+        source = aid if old else build
+        if old:
+            aid.moment(version["from"], False)
+        source.place = (OWN, row["id"], version["from"])
         for text in texts:
             place = {"id": row["id"], "chapter": "K" + row["c"], "text": text}
             links, end = [], 0
-            hits = build.line(text, place, own, options.day, context)
+            hits = source.line(text, place, own, options.day, context)
             for phrase, ident in SPECIAL.items():
                 for m in re.finditer(r"(?<![\w/])" + re.escape(phrase) + r"(?!\w)", text):
-                    card = annex(build.texts, ident[-1]) if "h|bilaga" in ident else build.texts.card(*ident.split("#"))
-                    if not card:
-                        raise SystemExit("Saknas i källan: " + phrase)
-                    build.external[ident] = card
+                    if "h|bilaga" in ident:
+                        source.external[ident] = annex(source, ident[-1], row["id"], version["from"])
+                    else:
+                        ident = source.eu_target(*ident.split("#"))
+                        if not ident:
+                            raise SystemExit("Saknas i källan: " + phrase)
                     hits.append((m.start(), phrase, [ident]))
             for start, phrase, ids in sorted(hits, key=lambda x: (x[0], -len(x[1]))):
                 # Paragrafer och artiklar har redan daterade länkar i läsaren.
@@ -343,8 +358,13 @@ def main():
                 end = start + len(phrase)
                 seen.update(ids)
             if links:
-                found[fingerprint(text)] = links
-                shown[text] = (row["id"], links)
+                # Samma text kan stå i flera lydelser. Länkarna följer då den lydelse som visas.
+                key = fingerprint(text)
+                if key in found and found[key] != links:
+                    key += "@" + version["from"]
+                found[key] = links
+                shown[key] = (row["id"] + "@" + version["from"], links)
+    build.place = aid.place = None
     # Förarbetena. Utan lagnamn är målet säkert bara i författningskommentaren till lagen själv.
     prep = (ROOT / "law-citations-prep.js").read_text("utf-8")
     regulations = json.JSONDecoder().raw_decode(prep.split("TILLSYN_PREP_REGULATIONS=", 1)[1])[0]["rows"]
@@ -362,7 +382,6 @@ def main():
                 for name in names:
                     text = next(v["text"] for v in versions[name] if v["from"] == day)
                     extracts[f"{act}#{name}"] = [f"{tool.number(name)} tillsynslagen", f"lydelse från {day}", text, "https://data.riksdagen.se/dokument/sfs-2014-968.html"]
-    aid = preparations(forarbeten, options.portal.resolve(), options.cache, options.day, build.texts, data)
     prepared, used = 0, set()
     pages, own_text = forarbetssidor.Sources(options.cache), {}
     known = {key for group in ("prep_material", "comment_reason_sections") for key, x in data[group].items() if x.get("text") or x.get("excerpt") or x.get("unverified")}
@@ -492,6 +511,8 @@ def main():
     unused = [place for place, _, _ in GIVEN if place not in used]
     if unused or aid.lost:
         raise SystemExit("\n".join(["Oanvända rader i hanvisade.py:", *unused, *dict.fromkeys(aid.lost)]))
+    if options.behov:
+        forarbeten.note_wanted(aid, options.behov)
     print(prepared, "i förarbetena")
     ident = build.section(*RESOLUTION)
     if not ident or not ident.endswith("@" + RESOLUTION[2]):

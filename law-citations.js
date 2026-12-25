@@ -116,29 +116,6 @@ function copiedEu(text){
  });
 }
 const textKey=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return s.length+'-'+(h>>>0);};
-// CRR i EU:s svenska XHTML. I några av utgåvorna står definitionens
-// term direkt i tabellcellen, utanför första stycket i samma cell.
-for(const [id,terms] of Object.entries({
- 130:{18:'anknutet företag'},
- 151:{20:'finansiellt holdingföretag',26:'finansiellt institut',
-  '26a':'renodlat industriellt holdingföretag','52a':'legal risk',
-  75:'bostadsfastighet',152:'exponering mot transaktionsparter'}
-})){
- const lines=lawCitations.articles[id]?.[1];
- if(!lines)continue;
- for(const [number,term] of Object.entries(terms)){
-  const prefix='('+number+') ',index=lines.findIndex(x=>x.startsWith(prefix));
-  if(index<0||lines[index].startsWith(prefix+term))continue;
-  const rest=lines[index].slice(prefix.length);
-  const intro=number==='18'?'ett företag vars huvudsakliga verksamhet, oavsett om den tillhandahålls företag inom gruppen eller kunder utanför gruppen, utgörs av någon av följande: ':'';
-  lines[index]=prefix+term+' : '+intro+rest;
- }
-}
-// Dessa kontrolltecken anger ändringsakter och ingår inte i brödtexten.
-for(const id of [50,59,60,61,63,72,76,77,137,144,152]){
- const article=lawCitations.articles[id];
- if(article)article[1]=article[1].map(t=>t.replace(/\b(?:C2|C3|M17) /g,''));
-}
 for(const [sfs,entries] of Object.entries(window.TILLSYN_UTDRAG||{})){
  lawCitations.sw[sfs]={...lawCitations.sw[sfs],...entries};
 }
@@ -198,18 +175,30 @@ function presentLaw(raw){
  return raw?'<p class="eu-meta">Till jämförelse · '+(raw[2]?'Riksdagens fulltext till SFS '+raw[2]+', hämtad 2026-12-19':'utdrag från 2026-12-18')+'. Det kan avvika från lydelsen vid valt datum.</p><div class="eu-law">'+
   raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':'';
 }
+// Lagen anger själv vilken lydelse av vissa direktiv som avses: definitionerna i 1 kap. 1 och 2 §§
+// samt hänvisningen till konglomeratdirektivet. Utgåvan är den sista som innehåller den angivna
+// ändringsakten men inga senare ändringar.
+const lockedEU={
+ CRD:[['2020-12-29','02013L0036-20201229','enligt direktiv (EU) 2019/878'],
+  ['2021-06-26','02013L0036-20210628','enligt direktiv (EU) 2019/2034'],
+  ['2026-07-01','02013L0036-20260711','enligt direktiv (EU) 2024/1619'],
+  ['2027-01-11','02013L0036-20270111','enligt direktiv (EU) 2024/1619']],
+ IFD:[['2021-06-26','32019L2034',''],['2030-01-10','02019L2034-20240109','enligt direktiv (EU) 2023/2864']],
+ FiCo:[['2014-08-02','32002L0087','']]
+};
 function findEUEdition(code,date,raw=''){
  const [name,versions]=lawCitations.acts[code];
  const editions=crrRange(code,raw)?.editions||versions;
- const pinned=['FiCo','SE','SCE'].includes(code);
- return [name,pinned?editions[0]:editions.findLast(row=>row[0]<=date)||editions[0],editions,pinned];
+ const locked=lockedEU[code]?.findLast(row=>row[0]<=date);
+ return [name,locked?editions.find(row=>row[1]===locked[1]):editions.findLast(row=>row[0]<=date)||editions[0],editions,locked];
 }
 function lawEUPreview([code,tokens,raw,date]){
  // The statutory reference is printed as 4.1.26. Keep that reference, show
  // the original act named by 1:1 and label the separate comparison explicitly.
  const mixedHolding=code==='IFD'&&raw==='4.1.26';
- const [name,row,editions,pinned]=findEUEdition(code,mixedHolding?'2019-12-05':date,raw);
+ const [name,row,editions,locked]=findEUEdition(code,mixedHolding?'2019-12-05':date,raw);
  const [stamp,celex,arts,available]=row;
+ const newer=locked&&code!=='FiCo'&&editions.findLast(v=>v[0]<=date&&v[0]>stamp);
  const range=crrRange(code,raw),removed=new Map();
  let notice='';
  if(range){
@@ -250,9 +239,10 @@ function lawEUPreview([code,tokens,raw,date]){
  const broad=/^(\d+)[–-](\d+)$/.exec(raw);
  const notes=notice+(mixedHolding?editorialNote('I lagtexten står 4.1.26. Artikel 4 gäller behöriga myndigheter och saknar ett sådant led. Definitionen finns i artikel 3.1.26. Välj artikel 4 för att kontrollera originalhänvisningen.','deviation'):'')+
   (code==='FiCo'?'<p class="eu-note">Lagtexten hänvisar uttryckligen till direktivets ursprungliga lydelse. '+orig(refUrl+'02002L0087-20240109','Se även den senare konsolideringen hos EUR-Lex')+'.</p>':'')+
+  (locked&&newer?'<p class="eu-note">'+orig(refUrl+newer[1],'Senare konsolidering hos EUR-Lex · '+formatDate(newer[0]))+'</p>':'')+
   (code==='SCE'?'<p class="eu-note">Lagtexten anger 1435/2010. Datumet och titeln i bestämmelsen motsvarar förordning (EG) nr 1435/2003. Lagtexten är återgiven oförändrad.</p>':'')+
   (broad&&+broad[2]-+broad[1]>30?'<p class="eu-note">Första och sista artikelnumret visas här. '+orig(refUrl+celex,'Se hela intervallet i rättsakten')+'.</p>':'');
- return {citation:name+' · '+raw,meta:mixedHolding?'Ursprunglig lydelse · redaktionell jämförelse':pinned?'Originalakt · '+formatDate(stamp):'EUR-Lex · '+(celex.startsWith('3')?'originalakt ':'konsolidering ')+formatDate(stamp),notes,options};
+ return {citation:name+' · '+raw,meta:mixedHolding?'Ursprunglig lydelse · redaktionell jämförelse':locked?(celex.startsWith('3')?'Ursprunglig lydelse, som lagen hänvisar till':'Lydelsen '+locked[2]+', som lagen hänvisar till · konsolidering '+formatDate(stamp)):'EUR-Lex · '+(celex.startsWith('3')?'originalakt ':'konsolidering ')+formatDate(stamp),notes,options};
 }
 
 const terrorAct=[/terroristbrottslagen\s*\(2022:666\)/i,'2022:666','Terroristbrottslagen'];
@@ -378,6 +368,23 @@ function branchResolution(sfs,target,date){
  return sfs==='2015:1016'&&target==='K8P12'&&date>='2027-01-11'?
   'https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1073.pdf#page=5':'';
 }
+const swNumber=target=>target.replace(/^K(\w+)P(\w+)$/,'$1 kap. $2 §').replace(/^P/,'')+(target.startsWith('P')?' §':'');
+function comparisonLbf(target,date,published){
+ const renumbered=historicalSw('2004:297',target,date)&&/^K6P2[ab]$/.test(target);
+ const key=renumbered?(target==='K6P2a'?'K6P2b':'K6P2c'):target;
+ return '<p><button data-lbf="'+e(key)+'">Visa LBF intill'+(renumbered?' · nytt nummer '+e(published[key][0]):'')+' · 2026-12-18</button></p>';
+}
+// Paragrafen i den lydelse som gäller den dag läsaren visar, ur svenska-lydelser.js.
+function datedSw(sfs,target,date){
+ const rows=window.TILLSYN_SVENSKA_LYDELSER?.[sfs]?.[target]||[],n=rows.findIndex(([from,end])=>from<=date&&(!end||date<end));
+ if(n<0)return '';
+ const [from,end,act,url,text]=rows[n],next=rows[n+1],print=historicalSw(sfs,target,date);
+ const first=from==='2014-08-02'?'Gällde den 2 augusti 2014':'Från '+formatDate(from);
+ const later=next?' Ändras från '+formatDate(next[0])+' genom SFS '+next[2]+'.':'';
+ const site=url.includes('riksdagen')?'Öppna författningen hos Riksdagen':url.includes('lagen.nu')?'Öppna lydelsen hos lagen.nu':url.includes('svenskforfattningssamling')?'Öppna SFS '+act:'Öppna i Bankrätt';
+ return '<p class="eu-meta">Lydelse den '+e(formatDate(date))+' · '+(act===sfs?'ursprunglig lydelse':'SFS '+e(act))+'</p><p class="eu-note">'+e(first+(end?' till '+formatDate(dateBefore(end)):'')+'.'+later)+'</p>'+
+  '<div class="eu-law">'+text.map(t=>'<p>'+e(t)+'</p>').join('')+'</div><p>'+orig(url,site)+(print?' · '+orig(print.url,'SFS '+print.number+' · s. '+print.page):'')+' · '+orig('https://rkrattsbaser.gov.se/sfsr?bet='+encodeURIComponent(sfs),'SFS-register och ändringar')+'</p>';
+}
 function swLawPreview([scope,date,targets,sfs,name]){
  const resolution=targets.length===1&&branchResolution(sfs,targets[0],date);
  if(resolution){
@@ -399,6 +406,8 @@ function swLawPreview([scope,date,targets,sfs,name]){
      orig('https://rkrattsbaser.gov.se/sfsr?bet=2004%3A46','Kontrollera SFS 2017:1143')+'</p>'};
    }
    const lbf=sfs==='2004:297'&&raw;
+   const dated=datedSw(sfs,target,date);
+   if(dated)return {label:raw?.[0]||swNumber(target),html:dated+(lbf?comparisonLbf(target,date,published):'')};
    const haveText=raw&&!['2014:981','2014:991'].includes(raw[2])&&
     (sfs==='1986:223'?date<'2018-07-01':date===TODAY||lbf&&date==='2026-12-18');
    const notice=lbf?'Utdrag för jämförelse med LBF den 18 december 2026.':
@@ -408,8 +417,7 @@ function swLawPreview([scope,date,targets,sfs,name]){
    const previous=historicalSw(sfs,target,date);
    const renumbered=previous&&sfs==='2004:297'&&/^K6P2[ab]$/.test(target);
    const compareKey=renumbered?(target==='K6P2a'?'K6P2b':'K6P2c'):target;
-   const comparison=lbf?'<p><button data-lbf="'+e(compareKey)+'">Visa LBF intill'+
-    (renumbered?' · nytt nummer '+e(published[compareKey][0]):'')+' · 2026-12-18</button></p>':'';
+   const comparison=lbf?comparisonLbf(target,date,published):'';
    if(previous){
     const oldAif=raw?.[2]==='2014:991';
     const status=oldAif?(target==='K7P6'?'Paragrafen upphävdes.':
@@ -423,7 +431,7 @@ function swLawPreview([scope,date,targets,sfs,name]){
    }
    const expired=sfs==='1986:223';
    const datedNote=expired?'Förvaltningslagen (1986:223) upphävdes 2018-07-01.':notice;
-   return {label:raw?.[0]||target.replace(/^K(\w+)P(\w+)$/,'$1 kap. $2 §').replace(/^P/,'')+(target.startsWith('P')?' §':''),
+   return {label:raw?.[0]||swNumber(target),
     html:(haveText?'<p class="eu-note">'+datedNote+'</p><div class="eu-law">'+raw[1].map(t=>'<p>'+e(t)+'</p>').join('')+'</div>':
      '<p class="eu-note">Uppslagsdatum '+e(date)+'. Kontrollera lydelsen och övergångsreglerna. Riksdagens fulltext visar inte en separat version för valt datum.</p>'+(['2014:981','2014:991'].includes(raw?.[2])?'':presentLaw(raw)))+
      comparison+'<p>'+orig(link,'Öppna författningen hos Riksdagen')+' · '+register+'</p>'};
@@ -502,12 +510,14 @@ function sourceReferences(t,date,provisionId){
   refs.push([lo,lo+'(EG) nr 1435/2010'.length,refAnchor('(EG) nr 1435/2010',['eu','SCE',['37','38','39','40','41'],'37–41',date],refUrl+'32003R1435','eu-cite')]);
  }
  const taken=(lo,hi)=>refs.some(([a,b])=>a<hi&&lo<b);
- for(const [lo,hi,phrase,ids] of actLines[textKey(t)]||[]){
+ // Samma text kan stå i flera lydelser av paragrafen och då avse olika lydelser av en akt.
+ const version=showVersion(lookup.get(provisionId)||{versions:[]},date),shown=version?.from,old=!!version?.until&&version.until<=TODAY;
+ for(const [lo,hi,phrase,ids] of actLines[textKey(t)+'@'+shown]||actLines[textKey(t)]||[]){
   if(t.slice(lo,hi)!==phrase||taken(lo,hi))continue;
   const own=ids.map(x=>x.match(/^2014:968#K(\w+)$/)?.[1]);
   if(own[0]&&!own.some(c=>chapterRows(c,date).length))continue;
   const href=own[0]?dateLink('K'+own[0],'~global',date):acts.utdrag[ids[0]][3];
-  refs.push([lo,hi,refAnchor(phrase,['akt',phrase,date,ids],href,'act-cite')]);
+  refs.push([lo,hi,refAnchor(phrase,['akt',phrase,date,ids,old],href,'act-cite')]);
  }
  const own=lookup.has(provisionId)&&(()=>ownLaw(provisionId,date));
  return partLinks(t,refs,own);
@@ -516,7 +526,7 @@ function chapterRows(chapter,date){
  return data.lawrecords.filter(row=>row.c===chapter).map(row=>[row,showVersion(row,date)]).filter(([,v])=>v?.text&&v.change!=='repeal');
 }
 // Hela lagar, kapitel och rättsakter. Utdragen skapas av granskning/hanvisningar.py.
-function actPreview([phrase,date,ids]){
+function actPreview([phrase,date,ids,old]){
  const options=ids.map(key=>{
   const chapter=key.match(/^2014:968#K(\w+)$/)?.[1];
   if(chapter){
@@ -528,7 +538,7 @@ function actPreview([phrase,date,ids]){
   }
   const [name,state,text,url]=prepExtract(key);
   const site=url.includes('riksdagen')?'hos riksdagen':url.includes('eur-lex')?'i EUR-Lex':url.includes('fi.se')?'hos Finansinspektionen':url.includes('eba.europa')?'hos EBA':url.includes('rkrattsdb')||url.includes('svenskforfattningssamling')?'i SFS':'i Bankrätt';
-  const older=!date?!/^\d{4}:\d+#/.test(key)||state.includes('upphävd')?'':'<p class="eu-note">Förarbetet kan avse en annan lydelse än den som visas.</p>':date<TODAY?'<p class="eu-note">Utdraget visar den angivna lydelsen, inte lydelsen den '+e(date)+'.</p>':'';
+  const older=!date?!/^\d{4}:\d+#/.test(key)||state.includes('upphävd')?'':'<p class="eu-note">Förarbetet kan avse en annan lydelse än den som visas.</p>':date<TODAY?'<p class="eu-note">'+(old?'Utdraget visar lydelsen när paragrafen fick den här ordalydelsen, om inget annat anges.':'Utdraget visar den angivna lydelsen, inte lydelsen den '+e(date)+'.')+'</p>':'';
   return {label:name,html:'<h4>'+e(name)+'</h4><p class="eu-meta">'+e(/^\d{4}-/.test(state)?'lydelse '+state:state||'ordagrant ur originalet')+'</p>'+older+
    '<div class="eu-law">'+text.split('\n').filter(Boolean).map(x=>'<p>'+e(x)+'</p>').join('')+'</div><p>'+orig(url,'Öppna '+site)+'</p>'};
  });

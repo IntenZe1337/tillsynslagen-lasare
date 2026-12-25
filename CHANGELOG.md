@@ -33,6 +33,8 @@
 
 ### Ändrat
 
+- 2026-12-25. Hänvisningar visar bestämmelsen i den lydelse som avsågs när texten skrevs. Hänvisningar till hela lagar och kapitel i förarbetena visar dåtidens innehåll. I lagtexten följer hänvisningar till andra lagar och EU-akter den valda dagen. Rättat: 18 artiklar i kapitaltäckningsdirektivet som prop. 2020/21:173 hänvisar till visades i lydelsen före värdepappersbolagsreglerna.
+
 - 2026-12-23. Sidfoten i webbversionen och offlinefilen är kortare. Hänvisningen till originalkällorna finns kvar.
 
 - 2026-12-22. Länkarna till Bankrätt följer portalens nya adress https://intenze1337.github.io/bankrattsportalen/ även i offlinefilen.

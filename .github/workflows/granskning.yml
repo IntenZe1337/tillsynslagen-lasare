@@ -1,9 +1,9 @@
 name: Kontrollera granskningsindex
+# Publicerar main på gh-pages när testerna är gröna.
 on:
   push:
-    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'akter.js', 'hanvisningar.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
+    branches: [main]
   pull_request:
-    paths: ['data.js', 'app.js', 'index.html', 'tabeller.js', 'style.css', 'law-citations*.js', 'akter.js', 'hanvisningar.js', 'offline.html', 'granskning/**', '.github/workflows/granskning.yml']
   workflow_dispatch:
     inputs:
       kontrollera_register:
@@ -42,3 +42,16 @@ jobs:
           name: tillsynslagen-granskningspaket
           path: granskningspaket/
           if-no-files-found: error
+  publicera:
+    name: Publicera
+    # Hoppas över om något av testerna faller.
+    needs: index
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    uses: IntenZe1337/bankrattsportalen/.github/workflows/publicera.yml@main
+    permissions:
+      contents: write
+      pages: write
+    with:
+      sidor: |
+        #K2P1 #K2P1
+        ?date=2027-01-11#K5bP8 #K5bP8

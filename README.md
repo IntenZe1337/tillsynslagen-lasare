@@ -11,6 +11,10 @@ Under **Tabeller** finns propositionernas parallelluppställningar och rättsdat
 
 [Parallelluppställningar i Bankrätt](https://intenze1337.github.io/bankrattsportalen/#parallelluppstallningar) använder samma underlag i `tabeller.js`. Välj LBF, tillsynslagen eller förvaltningslagen för att se rader med hänvisningar till lagen. Avmarkera kryssrutan för att läsa hela tabellen. **Samtliga** omfattar också de svenska jämförelsetabellerna och länkar till originalet när tabellrader saknas.
 
+## Tester och publicering
+
+GitHub Pages ska visa grenen `gh-pages`. Varje ändring på main testas av arbetsflödet [Kontrollera granskningsindex](https://github.com/IntenZe1337/tillsynslagen-lasare/actions/workflows/granskning.yml), som kör proven i `granskning/`. När alla är gröna flyttar jobbet **Publicera** `gh-pages` till samma commit, jämför webbplatsen med den testade versionen och öppnar den i Chromium och WebKit. Faller ett test ligger den tidigare versionen kvar. Publiceringen är gemensam för alla fyra kodförråden och beskrivs i [portalens dokumentation](https://github.com/IntenZe1337/bankrattsportalen/blob/main/dokument/drift.md). Flytta inte `gh-pages` för hand.
+
 ## Läsfunktioner 2026-12-19
 
 Prova **Tillsynslagen 5:2**, **11:1 andra stycket**, **1 kap. 2 § första stycket punkt 7 led a** och **1:2 rad 2**. Ett radnummer anger en rad i läsarens källstruktur. **Citera** visar hela paragrafen, enskilda rader, stycken, punkter och led. En punkt kan sträcka sig över flera rader. Kontrollera alltid avgränsningen i SFS-originalet.

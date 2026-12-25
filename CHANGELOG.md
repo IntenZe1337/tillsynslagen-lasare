@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-25. En ändring publiceras först när alla tester är gröna. Därefter jämförs och öppnas den publicerade sidan i Chromium och WebKit.
 - 2026-12-25. Menyn har fått posten **Lexikon**, som leder till sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) i Bankrätt.
 
 - 2026-12-25. Paragrafer i andra lagar som har upphävts eller ändrats sedan förarbetet skrevs visas i den lydelse som gällde då. Flera texter som tidigare var hämtade från lagen.nu är ersatta med SFS-trycken. En hänvisning till flera paragrafer omfattar inte paragrafer som infördes senare.

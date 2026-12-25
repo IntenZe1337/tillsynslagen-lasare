@@ -11,9 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 # (del av läsaren, sammanhang med träffen inom ⟦ ⟧, skäl)
-UNDANTAG = [
-    (r"avsnitt 2013/14:228/6\.5", r"⟦SFS 2013:1112⟧", "Ändringsförfattningen finns bara i det tryckta SFS-registret"),
-]
+UNDANTAG = []
 SAMLA = r"""()=>{
   const out=[],errors=[];let units=0;
   const scan=(name,html)=>{const d=document.createElement('div');d.innerHTML=html;units++;for(const x of olankade(d,'sv'))out.push([name,x.c])};

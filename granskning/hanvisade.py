@@ -16,6 +16,7 @@ BET, BUFF, CRD5 = "32009R0924", "2014:966", "32019L0878"
 R13, R20, R25 = "remiss 2013/14:228", "remiss 2020/21:173", "remiss 2025/26:253"
 
 GIVEN = [
+    ("artikel 458 i tillsynsförordningen (⟦SFS 2013:1112⟧)", [["SFS 2013:1112", "P4"]], ""),
     # Författningskommentarerna
     ("i ⟦artiklarna 4⟧ och ⟦7⟧ i kommissionens delegerade", [["32015R0061", "4"], ["32015R0061", "7"]], ""),
     ("enligt ⟦lagen (2014:000) om en databas för övervakning av och tillsyn över finansmarknaderna⟧", [["2014:484", ""]], "propositionen skriver 2014:000"),

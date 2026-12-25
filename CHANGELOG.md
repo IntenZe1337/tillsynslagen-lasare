@@ -4,6 +4,10 @@
 
 ### Tillagt
 
+- 2026-12-25. Paragrafer i andra lagar som har upphävts eller ändrats sedan förarbetet skrevs visas i den lydelse som gällde då. Flera texter som tidigare var hämtade från lagen.nu är ersatta med SFS-trycken. En hänvisning till flera paragrafer omfattar inte paragrafer som infördes senare.
+
+- 2026-12-25. Rättat: 19 § förordningen (2014:993) visas i lydelsen enligt SFS 2026:220 för tiden från den 1 april 2026. 6 kap. 2 c § LBF visades med texten från 2 b §.
+
 - 2026-12-25. Hänvisningen till SFS 2013:1112 i prop. 2013/14:228 avsnitt 6.5 har fått förhandsvisning. Den visar 4 § i instruktionen för Finansinspektionen i den lydelsen, hämtad från lagen.nu.
 
 - 2026-12-25. Fler äldre lydelser av paragrafer i andra lagar visas i förhandsvisningen. Rutan anger proposition och sida, eller lagen.nu när lydelsen inte har kunnat jämföras med en proposition.

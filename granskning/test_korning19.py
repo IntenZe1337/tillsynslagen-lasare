@@ -113,7 +113,7 @@ class Sakprovning19(unittest.TestCase):
         # Kör samma funktion som skapar laglänkarna, på enbart offentliga lagtexter.
         script = r"""
 const assert = require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const box={window:{},e:s=>s,lookup:new Map()};
+const box={window:{},e:s=>s,lookup:new Map(),showVersion:()=>null};
 for(const file of ['data.js','law-citations-data.js','law-citations.js'])
   vm.runInNewContext(fs.readFileSync(file,'utf8'),box);
 for (const n of [11,30,40,49,58]){

@@ -40,7 +40,7 @@ class Hanvisningar(unittest.TestCase):
 
     def test_varje_lank_traffar_sina_ord(self):
         for key, links in self.acts["rader"].items():
-            text, end = self.texts[key], 0
+            text, end = self.texts[key.split("@")[0]], 0
             for start, stop, phrase, ids in links:
                 self.assertGreaterEqual(start, end, text[:60])
                 self.assertEqual(text[start:stop], phrase)
@@ -81,7 +81,7 @@ class Hanvisningar(unittest.TestCase):
         return {
             link[2]: link[3]
             for key, links in self.acts["rader"].items()
-            if part in self.texts[key]
+            if part in self.texts[key.split("@")[0]]
             for link in links
         }
 
@@ -89,6 +89,24 @@ class Hanvisningar(unittest.TestCase):
         # Prop. 2020/21:173 beskriver 4 kap. före SFS 2021:481, som gäller från 2021-06-26.
         links = self.links("Hänvisningen omfattar dock inte 4 kap. 1 §")
         self.assertEqual(links["4 kap. 1 §"], ["2014:968#K4P1@2021-06-25"])
+
+    def test_kommentaren_avser_direktivet_i_den_genomforda_lydelsen(self):
+        # Prop. 2020/21:173 genomför direktiv (EU) 2019/2034 och avser direktiv 2013/36/EU med de ändringarna.
+        text = (ROOT / "data.js").read_text("utf-8")
+        data = json.JSONDecoder().raw_decode(text[text.index("{"):])[0]
+        articles, seen = data["directive_articles"], 0
+        for ident in ("3", "51", "53", "66", "76", "84", "86", "98", "110", "111", "114", "116", "125",
+                      "128", "129", "130", "131", "143"):
+            self.assertIn("02013L0036-20210628", articles["C21/" + ident]["url"], ident)
+        for key, preview in data["directive_previews"].items():
+            for item in preview["items"]:
+                if item["id"] not in articles or not item.get("extract"):
+                    continue
+                lines = " ".join(" ".join(articles[item["id"]]["lines"]).split())
+                for part in item["extract"]:
+                    self.assertIn(" ".join(part.split()), lines, f"{key} {item['id']}")
+                    seen += 1
+        self.assertGreater(seen, 500)
 
     def test_forslag_ar_markta(self):
         for ident, (_, state, _, _) in self.acts["utdrag"].items():
